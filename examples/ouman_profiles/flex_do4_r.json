@@ -1,0 +1,226 @@
+{
+  "model": "FLEX_DO4_R",
+  "source": "https://ouman.fi/wp-content/uploads/2025/09/YM0105_Modbus-guide_FIN.pdf",
+  "source_pages": "26",
+  "expected_device_type": 2,
+  "hardware_validated": false,
+  "registers": [
+    {
+      "key": "do1_auto",
+      "name": "Channel 1 automatic command",
+      "address": 1,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do2_auto",
+      "name": "Channel 2 automatic command",
+      "address": 2,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do3_auto",
+      "name": "Channel 3 automatic command",
+      "address": 3,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do4_auto",
+      "name": "Channel 4 automatic command",
+      "address": 4,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do1_switch",
+      "name": "Channel 1 local auto/manual switch",
+      "address": 201,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do2_switch",
+      "name": "Channel 2 local auto/manual switch",
+      "address": 202,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do3_switch",
+      "name": "Channel 3 local auto/manual switch",
+      "address": 203,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do4_switch",
+      "name": "Channel 4 local auto/manual switch",
+      "address": 204,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do1_manual",
+      "name": "Channel 1 local manual setting",
+      "address": 301,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do2_manual",
+      "name": "Channel 2 local manual setting",
+      "address": 302,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do3_manual",
+      "name": "Channel 3 local manual setting",
+      "address": 303,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do4_manual",
+      "name": "Channel 4 local manual setting",
+      "address": 304,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do1_safe",
+      "name": "Channel 1 configured fallback value",
+      "address": 401,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do2_safe",
+      "name": "Channel 2 configured fallback value",
+      "address": 402,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do3_safe",
+      "name": "Channel 3 configured fallback value",
+      "address": 403,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do4_safe",
+      "name": "Channel 4 configured fallback value",
+      "address": 404,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do1_actual",
+      "name": "Channel 1 actual output",
+      "address": 501,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do2_actual",
+      "name": "Channel 2 actual output",
+      "address": 502,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do3_actual",
+      "name": "Channel 3 actual output",
+      "address": 503,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "do4_actual",
+      "name": "Channel 4 actual output",
+      "address": 504,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "device_type",
+      "name": "Device type code",
+      "address": 2206,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "hardware_version_raw",
+      "name": "Hardware version raw code",
+      "address": 2207,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "software_version",
+      "name": "Software version",
+      "address": 2208,
+      "kind": "u16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "safe_state_delay",
+      "name": "Communication timeout setting",
+      "address": 2209,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "s",
+      "writable": false
+    }
+  ]
+}

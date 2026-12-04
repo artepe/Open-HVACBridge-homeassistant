@@ -1,0 +1,546 @@
+{
+  "model": "S105 / CS-105",
+  "firmware": "1.0.0",
+  "source": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S105/v100/S-105_1.0.0_Modbus_fi-FI.pdf",
+  "source_pages": "printed 2, 4–5",
+  "hardware_validated": false,
+  "note": "Partial read-only map. Some points depend on active AHU configuration; compare display and exact version.",
+  "registers": [
+    {
+      "key": "ui1",
+      "name": "Universal input 1 (check configured sensor)",
+      "address": 201,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui2",
+      "name": "Universal input 2 (check configured sensor)",
+      "address": 202,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui3",
+      "name": "Universal input 3 (check configured sensor)",
+      "address": 203,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui4",
+      "name": "Universal input 4 (check configured sensor)",
+      "address": 204,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui5",
+      "name": "Universal input 5 (check configured sensor)",
+      "address": 205,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui6",
+      "name": "Universal input 6 (check configured sensor)",
+      "address": 206,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui7",
+      "name": "Universal input 7 (check configured sensor)",
+      "address": 207,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui8",
+      "name": "Universal input 8 (check configured sensor)",
+      "address": 208,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui9",
+      "name": "Universal input 9 (check configured sensor)",
+      "address": 209,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui10",
+      "name": "Universal input 10 (check configured sensor)",
+      "address": 210,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui11",
+      "name": "Universal input 11 (check configured sensor)",
+      "address": 211,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui12",
+      "name": "Universal input 12 (check configured sensor)",
+      "address": 212,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui13",
+      "name": "Universal input 13 (check configured sensor)",
+      "address": 213,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui14",
+      "name": "Universal input 14 (check configured sensor)",
+      "address": 214,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui15",
+      "name": "Universal input 15 (check configured sensor)",
+      "address": 215,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui16",
+      "name": "Universal input 16 (check configured sensor)",
+      "address": 216,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "di1",
+      "name": "Digital input 1",
+      "address": 217,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "di2",
+      "name": "Digital input 2",
+      "address": 218,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "pfi",
+      "name": "PFI input status",
+      "address": 219,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao1",
+      "name": "Analog output 1 command",
+      "address": 220,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao2",
+      "name": "Analog output 2 command",
+      "address": 221,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao3",
+      "name": "Analog output 3 command",
+      "address": 222,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao4",
+      "name": "Analog output 4 command",
+      "address": 223,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao5",
+      "name": "Analog output 5 command",
+      "address": 224,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao6",
+      "name": "Analog output 6 command",
+      "address": 225,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "tr1",
+      "name": "TR 1 output status",
+      "address": 226,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "tr2",
+      "name": "TR 2 output status",
+      "address": 227,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "tr3",
+      "name": "TR 3 output status",
+      "address": 228,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "tr4",
+      "name": "TR 4 output status",
+      "address": 229,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "tr5",
+      "name": "TR 5 output status",
+      "address": 230,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "tr6",
+      "name": "TR 6 output status",
+      "address": 231,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "sounder",
+      "name": "Sounder status",
+      "address": 232,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "room_bus",
+      "name": "Room temperature from bus",
+      "address": 288,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "unit": "°C",
+      "writable": false
+    },
+    {
+      "key": "room_rh_bus",
+      "name": "Room humidity from bus",
+      "address": 289,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "supply_target",
+      "name": "Calculated supply air target",
+      "address": 394,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "unit": "°C",
+      "writable": false
+    },
+    {
+      "key": "heat_summer_stop",
+      "name": "Heating summer-stop raw code",
+      "address": 395,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "running_hours",
+      "name": "Total operating hours",
+      "address": 396,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "h",
+      "writable": false
+    },
+    {
+      "key": "service_hours",
+      "name": "Service interval counter",
+      "address": 666,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "h",
+      "writable": false
+    },
+    {
+      "key": "supply_temp",
+      "name": "Supply air temperature",
+      "address": 400,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "unit": "°C",
+      "writable": false
+    },
+    {
+      "key": "season",
+      "name": "Season code",
+      "address": 401,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "room_target",
+      "name": "Current room target",
+      "address": 408,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "unit": "°C",
+      "writable": false
+    },
+    {
+      "key": "room_exhaust_temp",
+      "name": "Room or extract temperature",
+      "address": 413,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "unit": "°C",
+      "writable": false
+    },
+    {
+      "key": "room_exhaust_temp_2",
+      "name": "Room or extract temperature (second mode)",
+      "address": 418,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "unit": "°C",
+      "writable": false
+    },
+    {
+      "key": "remaining_hours",
+      "name": "Remaining operating hours",
+      "address": 1645,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "h",
+      "writable": false
+    },
+    {
+      "key": "remaining_minutes",
+      "name": "Remaining operating minutes",
+      "address": 1646,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "min",
+      "writable": false
+    },
+    {
+      "key": "fan_request_one_speed",
+      "name": "Fan request code (one_speed mode)",
+      "address": 427,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "fan_request_two_speed",
+      "name": "Fan request code (two_speed mode)",
+      "address": 424,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "fan_request_continuous",
+      "name": "Fan request code (continuous mode)",
+      "address": 425,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "fan_request_pressure",
+      "name": "Fan request code (pressure mode)",
+      "address": 428,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "fan_request_flow",
+      "name": "Fan request code (flow mode)",
+      "address": 426,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "stage_cooling",
+      "name": "Control stage cooling",
+      "address": 435,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "stage_recovery",
+      "name": "Control stage recovery",
+      "address": 437,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "stage_damper",
+      "name": "Control stage damper",
+      "address": 439,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "stage_heating",
+      "name": "Control stage heating",
+      "address": 441,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "stage_fan",
+      "name": "Control stage fan",
+      "address": 443,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "stage_heating_pid",
+      "name": "Control stage heating_pid",
+      "address": 1836,
+      "kind": "s16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "fan_speed_setting",
+      "name": "Single-speed fan setting",
+      "address": 434,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "checked": "2026-12-04",
+  "source": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/",
+  "note": "Directory names are exact vendor path labels, not normalized firmware claims. Files listed, not downloaded or parsed; do not activate unverified templates.",
+  "version_directories": [
+    {
+      "model": "A203",
+      "version_directory": "v102",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/A203/v102/"
+    },
+    {
+      "model": "A203",
+      "version_directory": "v202",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/A203/v202/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v132",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v132/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v133",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v133/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v134",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v134/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v136",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v136/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v139",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v139/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v140",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v140/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v150",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v150/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v151",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v151/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v152",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v152/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v153",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v153/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v154",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v154/"
+    },
+    {
+      "model": "C203",
+      "version_directory": "v3010",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/C203/v3010/"
+    },
+    {
+      "model": "H23",
+      "version_directory": "v101",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/H23/v101/"
+    },
+    {
+      "model": "H23",
+      "version_directory": "v110",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/H23/v110/"
+    },
+    {
+      "model": "H23",
+      "version_directory": "v120",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/H23/v120/"
+    },
+    {
+      "model": "H23",
+      "version_directory": "v202",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/H23/v202/"
+    },
+    {
+      "model": "H23",
+      "version_directory": "v210",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/H23/v210/"
+    },
+    {
+      "model": "H23",
+      "version_directory": "v405",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/H23/v405/"
+    },
+    {
+      "model": "S105",
+      "version_directory": "v100",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S105/v100/"
+    },
+    {
+      "model": "S203",
+      "version_directory": "v200",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S203/v200/"
+    },
+    {
+      "model": "S203",
+      "version_directory": "v210",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S203/v210/"
+    },
+    {
+      "model": "S203",
+      "version_directory": "v212",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S203/v212/"
+    },
+    {
+      "model": "S203",
+      "version_directory": "v213",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S203/v213/"
+    },
+    {
+      "model": "S203",
+      "version_directory": "v215",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S203/v215/"
+    },
+    {
+      "model": "S203",
+      "version_directory": "v3010",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/S203/v3010/"
+    }
+  ],
+  "template_files": [
+    {
+      "model": "EC-104",
+      "filename": "EC-104_v212.xml",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EC-104/EC-104_v212.xml"
+    },
+    {
+      "model": "EC-104",
+      "filename": "EC-104_v212.sdev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EC-104/EC-104_v212.sdev"
+    },
+    {
+      "model": "EC-104",
+      "filename": "Ouflex_M_BA_EC_104_v211.xml",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EC-104/Ouflex_M_BA_EC_104_v211.xml"
+    },
+    {
+      "model": "EC-104",
+      "filename": "Ouflex_M_BA_EC_104_v211.sdev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EC-104/Ouflex_M_BA_EC_104_v211.sdev"
+    },
+    {
+      "model": "EH-Controllers",
+      "filename": "EH-105.xml",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EH-Controllers/EH-105.xml"
+    },
+    {
+      "model": "EH-Controllers",
+      "filename": "EH-105.dev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EH-Controllers/EH-105.dev"
+    },
+    {
+      "model": "EH-Controllers",
+      "filename": "EH-203.xml",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EH-Controllers/EH-203.xml"
+    },
+    {
+      "model": "EH-Controllers",
+      "filename": "EH-203.dev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/EH-Controllers/EH-203.dev"
+    },
+    {
+      "model": "HYCO",
+      "filename": "OUMAN_HYCO_floor_heat_system_RTU_ver1.sdev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/HYCO/OUMAN_HYCO_floor_heat_system_RTU_ver1.sdev"
+    },
+    {
+      "model": "Other",
+      "filename": "OUMAN_5_CDPT_RTU.sdev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/Other/OUMAN_5_CDPT_RTU.sdev"
+    },
+    {
+      "model": "Other",
+      "filename": "TCR-10.xml",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/Other/TCR-10.xml"
+    },
+    {
+      "model": "Other",
+      "filename": "TCR-10.dev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/Other/TCR-10.dev"
+    },
+    {
+      "model": "Other",
+      "filename": "WL_BaseModbusRTU.xml",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/Other/WL_BaseModbusRTU.xml"
+    },
+    {
+      "model": "Other",
+      "filename": "WL_BaseModbusRTU.sdev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/Other/WL_BaseModbusRTU.sdev"
+    },
+    {
+      "model": "Other",
+      "filename": "WL_BaseModbusTCP.xml",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/Other/WL_BaseModbusTCP.xml"
+    },
+    {
+      "model": "Other",
+      "filename": "WL_BaseModbusTCP.sdev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/Other/WL_BaseModbusTCP.sdev"
+    },
+    {
+      "model": "RU23 touch screen",
+      "filename": "RU23_RTU_v105_RTU.sdev",
+      "url": "https://ouflextool.ouman.net/downloads/DeviceTemplates/Ouman/RU23%20touch%20screen/RU23_RTU_v105_RTU.sdev"
+    }
+  ]
+}

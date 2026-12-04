@@ -1,0 +1,344 @@
+{
+  "model": "FLEX_UI8",
+  "source": "https://ouman.fi/wp-content/uploads/2025/09/YM0105_Modbus-guide_FIN.pdf",
+  "source_pages": "22–23",
+  "expected_device_type": 0,
+  "hardware_validated": false,
+  "registers": [
+    {
+      "key": "ui1_scaled",
+      "name": "UI 1 scaled reading (unit depends on configuration)",
+      "address": 1,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui2_scaled",
+      "name": "UI 2 scaled reading (unit depends on configuration)",
+      "address": 3,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui3_scaled",
+      "name": "UI 3 scaled reading (unit depends on configuration)",
+      "address": 5,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui4_scaled",
+      "name": "UI 4 scaled reading (unit depends on configuration)",
+      "address": 7,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui5_scaled",
+      "name": "UI 5 scaled reading (unit depends on configuration)",
+      "address": 9,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui6_scaled",
+      "name": "UI 6 scaled reading (unit depends on configuration)",
+      "address": 11,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui7_scaled",
+      "name": "UI 7 scaled reading (unit depends on configuration)",
+      "address": 13,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui8_scaled",
+      "name": "UI 8 scaled reading (unit depends on configuration)",
+      "address": 15,
+      "kind": "s32",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "internal_temperature",
+      "name": "Internal temperature",
+      "address": 100,
+      "kind": "s16",
+      "decimals": 1,
+      "area": "holding",
+      "unit": "°C",
+      "writable": false
+    },
+    {
+      "key": "ui1_sensor_type",
+      "name": "UI 1 sensor configuration code",
+      "address": 101,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui2_sensor_type",
+      "name": "UI 2 sensor configuration code",
+      "address": 102,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui3_sensor_type",
+      "name": "UI 3 sensor configuration code",
+      "address": 103,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui4_sensor_type",
+      "name": "UI 4 sensor configuration code",
+      "address": 104,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui5_sensor_type",
+      "name": "UI 5 sensor configuration code",
+      "address": 105,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui6_sensor_type",
+      "name": "UI 6 sensor configuration code",
+      "address": 106,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui7_sensor_type",
+      "name": "UI 7 sensor configuration code",
+      "address": 107,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui8_sensor_type",
+      "name": "UI 8 sensor configuration code",
+      "address": 108,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui1_raw",
+      "name": "UI 1 raw reading",
+      "address": 501,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui2_raw",
+      "name": "UI 2 raw reading",
+      "address": 503,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui3_raw",
+      "name": "UI 3 raw reading",
+      "address": 505,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui4_raw",
+      "name": "UI 4 raw reading",
+      "address": 507,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui5_raw",
+      "name": "UI 5 raw reading",
+      "address": 509,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui6_raw",
+      "name": "UI 6 raw reading",
+      "address": 511,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui7_raw",
+      "name": "UI 7 raw reading",
+      "address": 513,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui8_raw",
+      "name": "UI 8 raw reading",
+      "address": 515,
+      "kind": "u32",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui1_polarity",
+      "name": "UI 1 polarity code",
+      "address": 801,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui2_polarity",
+      "name": "UI 2 polarity code",
+      "address": 802,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui3_polarity",
+      "name": "UI 3 polarity code",
+      "address": 803,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui4_polarity",
+      "name": "UI 4 polarity code",
+      "address": 804,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui5_polarity",
+      "name": "UI 5 polarity code",
+      "address": 805,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui6_polarity",
+      "name": "UI 6 polarity code",
+      "address": 806,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui7_polarity",
+      "name": "UI 7 polarity code",
+      "address": 807,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ui8_polarity",
+      "name": "UI 8 polarity code",
+      "address": 808,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "device_type",
+      "name": "Device type code",
+      "address": 2206,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "hardware_version_raw",
+      "name": "Hardware version raw code",
+      "address": 2207,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "software_version",
+      "name": "Software version",
+      "address": 2208,
+      "kind": "u16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "safe_state_delay",
+      "name": "Communication timeout setting",
+      "address": 2209,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "s",
+      "writable": false
+    }
+  ]
+}

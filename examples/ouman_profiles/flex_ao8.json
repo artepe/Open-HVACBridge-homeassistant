@@ -1,0 +1,438 @@
+{
+  "model": "FLEX_AO8",
+  "source": "https://ouman.fi/wp-content/uploads/2025/09/YM0105_Modbus-guide_FIN.pdf",
+  "source_pages": "24–25",
+  "expected_device_type": 1,
+  "hardware_validated": false,
+  "registers": [
+    {
+      "key": "ao1_auto",
+      "name": "Channel 1 automatic command",
+      "address": 1,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao2_auto",
+      "name": "Channel 2 automatic command",
+      "address": 2,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao3_auto",
+      "name": "Channel 3 automatic command",
+      "address": 3,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao4_auto",
+      "name": "Channel 4 automatic command",
+      "address": 4,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao5_auto",
+      "name": "Channel 5 automatic command",
+      "address": 5,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao6_auto",
+      "name": "Channel 6 automatic command",
+      "address": 6,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao7_auto",
+      "name": "Channel 7 automatic command",
+      "address": 7,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao8_auto",
+      "name": "Channel 8 automatic command",
+      "address": 8,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao1_switch",
+      "name": "Channel 1 local auto/manual switch",
+      "address": 201,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao2_switch",
+      "name": "Channel 2 local auto/manual switch",
+      "address": 202,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao3_switch",
+      "name": "Channel 3 local auto/manual switch",
+      "address": 203,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao4_switch",
+      "name": "Channel 4 local auto/manual switch",
+      "address": 204,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao5_switch",
+      "name": "Channel 5 local auto/manual switch",
+      "address": 205,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao6_switch",
+      "name": "Channel 6 local auto/manual switch",
+      "address": 206,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao7_switch",
+      "name": "Channel 7 local auto/manual switch",
+      "address": 207,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao8_switch",
+      "name": "Channel 8 local auto/manual switch",
+      "address": 208,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "ao1_manual",
+      "name": "Channel 1 local manual setting",
+      "address": 301,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao2_manual",
+      "name": "Channel 2 local manual setting",
+      "address": 302,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao3_manual",
+      "name": "Channel 3 local manual setting",
+      "address": 303,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao4_manual",
+      "name": "Channel 4 local manual setting",
+      "address": 304,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao5_manual",
+      "name": "Channel 5 local manual setting",
+      "address": 305,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao6_manual",
+      "name": "Channel 6 local manual setting",
+      "address": 306,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao7_manual",
+      "name": "Channel 7 local manual setting",
+      "address": 307,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao8_manual",
+      "name": "Channel 8 local manual setting",
+      "address": 308,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao1_safe",
+      "name": "Channel 1 configured fallback value",
+      "address": 401,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao2_safe",
+      "name": "Channel 2 configured fallback value",
+      "address": 402,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao3_safe",
+      "name": "Channel 3 configured fallback value",
+      "address": 403,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao4_safe",
+      "name": "Channel 4 configured fallback value",
+      "address": 404,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao5_safe",
+      "name": "Channel 5 configured fallback value",
+      "address": 405,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao6_safe",
+      "name": "Channel 6 configured fallback value",
+      "address": 406,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao7_safe",
+      "name": "Channel 7 configured fallback value",
+      "address": 407,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao8_safe",
+      "name": "Channel 8 configured fallback value",
+      "address": 408,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao1_actual",
+      "name": "Channel 1 actual output",
+      "address": 501,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao2_actual",
+      "name": "Channel 2 actual output",
+      "address": 502,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao3_actual",
+      "name": "Channel 3 actual output",
+      "address": 503,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao4_actual",
+      "name": "Channel 4 actual output",
+      "address": 504,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao5_actual",
+      "name": "Channel 5 actual output",
+      "address": 505,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao6_actual",
+      "name": "Channel 6 actual output",
+      "address": 506,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao7_actual",
+      "name": "Channel 7 actual output",
+      "address": 507,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "ao8_actual",
+      "name": "Channel 8 actual output",
+      "address": 508,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "%",
+      "writable": false
+    },
+    {
+      "key": "device_type",
+      "name": "Device type code",
+      "address": 2206,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "hardware_version_raw",
+      "name": "Hardware version raw code",
+      "address": 2207,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "software_version",
+      "name": "Software version",
+      "address": 2208,
+      "kind": "u16",
+      "decimals": 1,
+      "area": "holding",
+      "writable": false
+    },
+    {
+      "key": "safe_state_delay",
+      "name": "Communication timeout setting",
+      "address": 2209,
+      "kind": "u16",
+      "decimals": 0,
+      "area": "holding",
+      "unit": "s",
+      "writable": false
+    }
+  ]
+}
