@@ -50,3 +50,9 @@ A-hälytys selittää katkenneen käyttöveden, jos se on edelleen aktiivinen. T
 ## Toteutuksen verifiointi
 
 Testasin simuloiduilla, osiin pilkotuilla vastauksilla FC01–04:n pyynnöt ja purun, negatiivisen signed 16-bit -lämpötilan, poikkeuksen 02 osoitetarkennuksen ja osittaisen tuloksen CSV-viennin. Tarkistin myös 100 pisteen osoitteiden yksikäsitteisyyden, monitorin kolme ryhmää, JSON-reitit testipalvelimella, MQTT Discovery -payloadit, Raksense-välidatan ja 12 pisteen OpenLVI-viennin. Käynnistin monitorin MacBookilla ja se näytti estyneen yhteyden sekä puuttuvat mittaukset oikein. MQTT-brokeria, Home Assistantia ja Raksense Gatewayta ei ajettu tässä istunnossa.
+
+## USB-liitännän tarkistus
+
+Laitteen USB-kaapelin kytkennän jälkeen tarkistin MacBookin USB-väylän komennolla `system_profiler SPUSBDataType -detailLevel mini` ja kahdesti `ioreg -p IOUSB`-komennolla. USB-puussa näkyivät vain Macin kaksi AppleT8103USBXHCI-ohjainta. `ioreg -r -c IOUSBHostDevice -l` ei listannut USB-laitetta. Thermialle tai USB–RS485-sovittimelle ei saatu USB-tunnisteita (VID/PID). `/dev/cu.*` ja `/dev/tty.*` sisälsivät Bluetooth- ja debug-portit. USB-sarjaporttia ei ilmestynyt. USB-tapahtumalokin lukuyritys päättyi virheeseen `Cannot run while sandboxed`.
+
+Thermia määrittelee Mega 2020:n näytön alapuolella olevan USB-portin ohjelmistopäivityksille. Paikallinen Modbus TCP käyttää näytön RJ45-liitäntää. Modbus RTU käyttää BM-kortin MBe-liitäntää, johon Mac tarvitsee USB–RS485-sovittimen. [Thermia Mega 2020, s. 17](https://www.thermia.dk/media/70528/thermia-light_commercial_heat_pumps_2020-web.pdf#page=17) · [Thermian Modbus-ohje, s. 4](https://www.thermia.fi/media/mgxiv3f0/modbus_mega_genesis_14_x029058en.pdf#page=4)
