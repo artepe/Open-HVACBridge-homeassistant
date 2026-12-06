@@ -41,6 +41,7 @@ automatically maintained from the main project and contain no unrelated modules.
 
 | Module | What you get | Validation | Download |
 |---|---|---|---|
+| **Thermia Genesis Diagnostics** | Read-only Modbus TCP, terminal, JSON and MQTT Discovery | Operator TCP read verified; register profile experimental | [Module guide](modules/thermia-genesis/README.md) |
 | **OpenLVI Bridge Core** | Ouman, Modbus, BACnet/IP, M-Bus, monitoring and selected controls | Experimental | [OpenLVI ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/openlvi-bridge) |
 | **Mango Tuya Local VILP** | Local Tuya 3.5; captured Mango heat pump profile and control panel | Beta / device-specific | [Tuya VILP ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/mango-tuya-local) |
 | **Ouman EH-800B Legacy** | Separate USB integration v0.1.2 | Hardware-tested on one device | [Ouman ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/ouman-eh800b-legacy) |
@@ -87,6 +88,7 @@ Support is tied to a **specific protocol and firmware**, not merely a brand name
 
 | Equipment | Interface / scope | Current validation |
 |---|---|---|
+| Thermia Mega S / Genesis | Standalone read-only Modbus TCP and MQTT Discovery | Operator TCP read verified; register mapping requires validation |
 | Ouman EH-800B | USB monitoring; legacy and experimental control paths | Legacy tested on one unit |
 | Mango Energy R290 heat pump | Captured Tuya 3.5 profile with 770 parameter routes | Partial device evidence; other routes experimental |
 | Ouman EH-800, A203, S203, C203, H23 | HTTP / limited model-specific Modbus profiles | Experimental |

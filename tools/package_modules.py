@@ -15,6 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "modules" / "catalog.json"
+SAFE_MODULE_PATHS = {"thermia-genesis": "modules/thermia-genesis"}
 SAFE_PREFIXES = ("custom_components/", "blueprints/", "www/", "examples/", "esp32_s3/")
 ZIP_TIMESTAMP = (2020, 1, 1, 0, 0, 0)
 
@@ -39,7 +40,9 @@ def module_catalog() -> list[dict]:
             raise ValueError(f"Missing paths: {slug}")
         for name in module["paths"]:
             safe_relative_path(name)
-            if not any(name == prefix.rstrip("/") or name.startswith(prefix) for prefix in SAFE_PREFIXES):
+            if name != SAFE_MODULE_PATHS.get(slug) and not any(
+                name == prefix.rstrip("/") or name.startswith(prefix) for prefix in SAFE_PREFIXES
+            ):
                 raise ValueError(f"Disallowed catalog path: {name}")
             if not (ROOT / name).exists():
                 raise ValueError(f"Missing module content: {name}")
@@ -66,7 +69,8 @@ def module_files(module: dict) -> list[Path]:
     collected: dict[str, Path] = {}
     for name in module["paths"]:
         target = ROOT / name
-        if target.is_symlink():
+        if any((ROOT / Path(*Path(name).parts[:i])).is_symlink()
+               for i in range(1, len(Path(name).parts) + 1)):
             raise ValueError(f"Symlink in catalog: {target}")
         candidates = target.rglob("*") if target.is_dir() else [target]
         for path in candidates:

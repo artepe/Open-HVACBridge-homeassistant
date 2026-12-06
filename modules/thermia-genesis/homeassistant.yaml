@@ -6,10 +6,11 @@ mqtt:
       unique_id: thermia_manual_local_mega_s_dhw_top
       state_topic: "openhvac/thermia/local/mega-s/state"
       value_template: "{{ value_json.registers.get('dhw_top', {}).get('value', none) }}"
+      expire_after: 45
       device_class: temperature
       unit_of_measurement: "°C"
       availability_mode: all
       availability:
         - topic: "openhvac/thermia/local/mega-s/bridge"
         - topic: "openhvac/thermia/local/mega-s/state"
-          value_template: "{{ 'online' if value_json.online and 'dhw_top' in value_json.registers else 'offline' }}"
+          value_template: "{{ 'online' if value_json.online and value_json.registers.get('dhw_top', {}).get('value') is not none else 'offline' }}"

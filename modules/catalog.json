@@ -5,15 +5,15 @@
     {
       "slug": "thermia-genesis",
       "name": "Thermia Genesis Diagnostics",
-      "kind": "integration",
-      "status": "manufacturer-documented / hardware-unverified",
+      "kind": "standalone",
+      "status": "operator TCP read verified / register profile unverified",
       "summary": "Read-only Thermia Mega diagnostics and local JSON/MQTT bridge.",
       "paths": [
         "modules/thermia-genesis"
       ],
       "documentation": "modules/thermia-genesis/README.md",
       "target": "manual",
-      "caution": "Genesis 9.01 firmware compatibility remains unverified. Pair the correct Modbus TCP settings with the documented register profile."
+      "caution": "Genesis 9.01 register-by-register compatibility remains unverified. Pair the correct Modbus TCP settings with the documented register profile."
     },
     {
       "slug": "openlvi-bridge",

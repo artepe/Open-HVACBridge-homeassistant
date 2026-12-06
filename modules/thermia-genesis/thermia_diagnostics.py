@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from thermia_discovery import endpoint
 from thermia_driver import MAPS, ThermiaDriver
+from thermia_quality import current_view
 
 LOGGER = logging.getLogger("thermia")
 VIEWS = {
@@ -27,10 +28,10 @@ VIEWS = {
 
 
 def monitor_keys(driver):
-    return {r["key"] for r in driver.profile["registers"] if r["monitor"]}
+    return {r["key"] for r in driver.profile["registers"] if r["monitor"]} | ({"return", "dhw_top_alarm", "supply_target"} & {r["key"] for r in driver.profile["registers"]})
 
 
-def poll(driver, keys, stop, callback, interval=5):
+def poll(driver, keys, stop, callback, interval=15):
     """Reconnect on each cycle, keep the target rate bounded, and log changes."""
     interval = max(5, interval)
     previous = None
@@ -78,7 +79,7 @@ def serve(drivers, history, port):
                 return
             entries = history.read()
             if path == "/status":
-                entries = list({(e["site"], e["device"]): e for e in entries}.values())
+                entries = [current_view(e) for e in {(e["site"], e["device"]): e for e in entries}.values()]
             body = json.dumps(entries, ensure_ascii=False).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -110,9 +111,9 @@ def print_screen(driver, result):
     print(f"THERMIA  {driver.site}/{driver.device}  {result['time']}")
     print("Modbus online" if result["online"] else f"Modbus unavailable: {result['error'] or 'no usable values'}")
     for row in driver.profile["registers"]:
-        if row["monitor"]:
+        if row["key"] in monitor_keys(driver):
             point = result["registers"].get(row["key"])
-            value = f"{point['value']:g} {row['unit']}" if point else "—"
+            value = f"{point['value']:g} {row['unit']}" if point and point["value"] is not None else "—"
             print(f"{row['label']:<38} {value}")
     sys.stdout.flush()
 
@@ -127,7 +128,7 @@ def export_csv(driver, result, stream):
     for row in driver.profile["registers"]:
         data = result["registers"].get(row["key"])
         if data:
-            writer.writerow(prefix + ["point", "ok", row["key"], row["fc"], row["address"],
+            writer.writerow(prefix + ["point", data.get("quality", "ok"), row["key"], row["fc"], row["address"],
                                       1, data["raw"], data["value"], row["unit"], "", ""])
     for request in result["requests"]:
         writer.writerow(prefix + ["request", "error" if "error" in request else "ok", "",

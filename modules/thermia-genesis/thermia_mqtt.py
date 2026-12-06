@@ -10,7 +10,7 @@ from thermia_diagnostics import History, monitor_keys, poll
 from thermia_driver import MAPS, ThermiaDriver
 
 
-def discovery_messages(driver, keys, discovery_prefix="homeassistant"):
+def discovery_messages(driver, keys, discovery_prefix="homeassistant", expire_after=45):
     for identifier in (driver.site, driver.device):
         if not re.fullmatch(r"[a-zA-Z0-9._-]+", identifier):
             raise ValueError("Site and device must use letters, numbers, dot, underscore or hyphen")
@@ -26,12 +26,13 @@ def discovery_messages(driver, keys, discovery_prefix="homeassistant"):
         config = {
             "name": row["label"], "unique_id": f"thermia_{identity}_{key}",
             "state_topic": base + "/state",
+            "expire_after": expire_after,
             "value_template": "{{ value_json.registers.get('" + key + "', {}).get('value', none) }}",
             "availability_mode": "all",
             "availability": [
                 {"topic": base + "/bridge"},
                 {"topic": base + "/state", "value_template":
-                 "{{ 'online' if value_json.online and '" + key + "' in value_json.registers else 'offline' }}"},
+                 "{{ 'online' if value_json.online and value_json.registers.get('" + key + "', {}).get('value') is not none else 'offline' }}"},
             ],
             "device": {"identifiers": [f"thermia_{identity}"], "manufacturer": "Thermia",
                        "name": f"Thermia {driver.site}/{driver.device}"},
@@ -71,7 +72,8 @@ def main():
         keys = monitor_keys(driver) | {"mix_alarm", "start_ok", "start_timer", "demands"}
         if args.full:
             keys = {r["key"] for r in driver.profile["registers"]}
-        messages = list(discovery_messages(driver, keys))
+        interval = max(30 if args.full else 15, args.interval)
+        messages = list(discovery_messages(driver, keys, expire_after=max(45, int(interval * 3))))
         history = History(args.history)
         base = f"openhvac/thermia/{args.site}/{args.device}"
 
@@ -106,7 +108,7 @@ def main():
                     logging.warning("MQTT publish result: %s", message.rc)
 
         try:
-            poll(driver, keys, Event(), publish, interval=max(30 if args.full else 5, args.interval))
+            poll(driver, keys, Event(), publish, interval=interval)
         finally:
             if client.is_connected():
                 message = client.publish(base + "/bridge", "offline", qos=1, retain=True)

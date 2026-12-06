@@ -7,6 +7,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from thermia_quality import validate
+
 ROOT = Path(__file__).resolve().parent
 MAPS = {"genesis-9-candidate": "thermia_genesis_9.json", "mega-v14": "thermia_registers.json"}
 EXCEPTIONS = {1: "Illegal Function", 2: "Illegal Data Address", 3: "Illegal Data Value",
@@ -130,8 +132,10 @@ class ThermiaDriver:
                             break
             except (OSError, ValueError) as exc:
                 result["error"] = str(exc)
-        result["online"] = bool(result["registers"]) and result["error"] is None
         self._derive(result)
+        validate(result["registers"])
+        result["online"] = any(r["value"] is not None for r in result["registers"].values()) and result["error"] is None
+        result["source"] = "gateway_poll"
         return result
 
     @staticmethod

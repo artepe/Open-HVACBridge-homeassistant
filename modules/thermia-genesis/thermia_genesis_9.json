@@ -4,7 +4,7 @@
   "verified": false,
   "base": "thermia_registers.json",
   "source": "https://www.thermia.fi/media/mgxiv3f0/modbus_mega_genesis_14_x029058en.pdf",
-  "note": "Virallista v9-karttaa tai laitevastausta ei saatu. Sallitut osoitteet ovat Mega v14 -ehdokkaita, eivät vahvistettua v9-karttaa.",
+  "note": "Käyttäjän Terminal-luku vahvisti Modbus TCP -vastaukset Genesis 9.01 -laitteella. Virallinen v9-kartta ja rekisterikohtainen tulkinta ovat edelleen vahvistamatta.",
   "keys": [
     "dhw_enable",
     "heat_enable",
@@ -106,5 +106,6 @@
     "control_minor",
     "control_micro",
     "expansion"
-  ]
+  ],
+  "transport_verified_by_operator": true
 }
