@@ -50,6 +50,15 @@ class OumanSensor(CoordinatorEntity, SensorEntity):
         return (self.coordinator.data or {}).get(self.point.key)
 
     @property
+    def available(self):
+        return super().available and self.native_value is not None
+
+    @property
+    def extra_state_attributes(self):
+        quality = getattr(self.coordinator.driver, "point_quality", {})
+        return dict(quality[self.point.key]) if self.point.key in quality else None
+
+    @property
     def device_info(self):
         entry = self.coordinator.config_entry
         return {
