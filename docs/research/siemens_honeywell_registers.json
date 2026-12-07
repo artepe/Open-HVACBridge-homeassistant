@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "description": "Research catalog; not a runtime driver. All entries read-only in project. No auto-discovery or automatic writes. Confirm exact application, firmware and address convention before deployment.",
+  "profiles": [
+    {
+      "id": "siemens_climatix_ahu_v33",
+      "manufacturer": "Siemens",
+      "scope": "AHU application V3.3x only; not generic POL controller",
+      "source": "https://covent.no/wp-content/uploads/2021/05/climatix_ahu_modbus_reference-addresses_y3961en.pdf",
+      "source_locator": "CB1Y3961en pp. 6, 17",
+      "transport": "configured Modbus server interface",
+      "status": "documented_not_hardware_tested",
+      "points": [
+        {
+          "id": "outdoor_temperature",
+          "address": 71,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0072"
+        },
+        {
+          "id": "supply_air_temperature",
+          "address": 72,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0073"
+        },
+        {
+          "id": "heating_frost_temperature",
+          "address": 73,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0074"
+        },
+        {
+          "id": "room_temperature",
+          "address": 74,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0075"
+        },
+        {
+          "id": "exhaust_air_temperature",
+          "address": 75,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0076"
+        },
+        {
+          "id": "extract_air_temperature",
+          "address": 76,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0077"
+        },
+        {
+          "id": "heat_recovery_supply_temperature",
+          "address": 77,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0078"
+        },
+        {
+          "id": "heat_recovery_water_temperature",
+          "address": 78,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0079"
+        },
+        {
+          "id": "supply_air_temperature_2",
+          "address": 79,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0080"
+        },
+        {
+          "id": "heating_2_frost_temperature",
+          "address": 80,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0081"
+        },
+        {
+          "id": "auxiliary_temperature",
+          "address": 81,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0082"
+        },
+        {
+          "id": "outdoor_relative_humidity",
+          "address": 83,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "%",
+          "reference": "3x0084"
+        },
+        {
+          "id": "supply_relative_humidity",
+          "address": 86,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "%",
+          "reference": "3x0087"
+        },
+        {
+          "id": "room_relative_humidity",
+          "address": 89,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "%",
+          "reference": "3x0090"
+        },
+        {
+          "id": "dew_point",
+          "address": 92,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0093"
+        },
+        {
+          "id": "supply_air_flow",
+          "address": 94,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "L/s",
+          "reference": "3x0095"
+        },
+        {
+          "id": "exhaust_air_flow",
+          "address": 95,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "L/s",
+          "reference": "3x0096"
+        },
+        {
+          "id": "supply_air_pressure",
+          "address": 96,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "Pa",
+          "reference": "3x0097"
+        },
+        {
+          "id": "exhaust_air_pressure",
+          "address": 97,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "Pa",
+          "reference": "3x0098"
+        },
+        {
+          "id": "heat_recovery_frost_pressure",
+          "address": 98,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "Pa",
+          "reference": "3x0099"
+        },
+        {
+          "id": "air_quality",
+          "address": 100,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 1,
+          "unit": "ppm",
+          "reference": "3x0101"
+        },
+        {
+          "id": "external_setpoint",
+          "address": 101,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0102"
+        },
+        {
+          "id": "heating_setpoint",
+          "address": 103,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0104"
+        },
+        {
+          "id": "cooling_setpoint",
+          "address": 104,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0105"
+        },
+        {
+          "id": "supply_heating_setpoint",
+          "address": 105,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0106"
+        },
+        {
+          "id": "supply_cooling_setpoint",
+          "address": 106,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "°C",
+          "reference": "3x0107"
+        }
+      ]
+    },
+    {
+      "id": "honeywell_c7355a1050_float",
+      "manufacturer": "Honeywell",
+      "scope": "C7355A1050",
+      "source": "https://hbtmkto.honeywell.com/rs/127-UCB-316/images/31-00437_A_C7355A%20Quick%20Start%20Guide.pdf",
+      "source_locator": "31-00437-01 p. 2",
+      "transport": "RTU",
+      "default_serial": {
+        "baud": 9600,
+        "parity": "N",
+        "data_bits": 8,
+        "stop_bits": 1
+      },
+      "status": "documented_not_hardware_tested",
+      "points": [
+        {
+          "id": "pm25_hour",
+          "address": 0,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "µg/m³",
+          "alternative_address": 1050
+        },
+        {
+          "id": "pm10_hour",
+          "address": 2,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "µg/m³",
+          "alternative_address": 1052
+        },
+        {
+          "id": "co2_hour",
+          "address": 8,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "ppm",
+          "alternative_address": 1058
+        },
+        {
+          "id": "tvoc_hour",
+          "address": 10,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": null,
+          "alternative_address": 1060,
+          "quality_note": "TVOC unit/range inconsistent between float and integer tables; verify against device before publishing engineering units."
+        },
+        {
+          "id": "pm25_minute",
+          "address": 12,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "µg/m³",
+          "alternative_address": 1000
+        },
+        {
+          "id": "pm10_minute",
+          "address": 14,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "µg/m³",
+          "alternative_address": 1002
+        },
+        {
+          "id": "temperature",
+          "address": 16,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "°C",
+          "alternative_address": 1004
+        },
+        {
+          "id": "humidity",
+          "address": 18,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "%RH",
+          "alternative_address": 1006
+        },
+        {
+          "id": "co2",
+          "address": 20,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "ppm",
+          "alternative_address": 1008
+        },
+        {
+          "id": "tvoc",
+          "address": 22,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": null,
+          "alternative_address": 1010,
+          "quality_note": "TVOC unit/range inconsistent between float and integer tables; verify against device before publishing engineering units."
+        },
+        {
+          "id": "pm25_day",
+          "address": 24,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "µg/m³",
+          "alternative_address": 1100
+        },
+        {
+          "id": "pm10_day",
+          "address": 26,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "µg/m³",
+          "alternative_address": 1102
+        },
+        {
+          "id": "co2_day",
+          "address": 32,
+          "fc": 4,
+          "type": "float32_be",
+          "words": 2,
+          "scale": 1,
+          "unit": "ppm",
+          "alternative_address": 1108
+        }
+      ]
+    },
+    {
+      "id": "honeywell_c7355a1050_integer",
+      "manufacturer": "Honeywell",
+      "scope": "C7355A1050 alternative integer register encoding; select instead of float profile",
+      "source": "https://hbtmkto.honeywell.com/rs/127-UCB-316/images/31-00437_A_C7355A%20Quick%20Start%20Guide.pdf",
+      "source_locator": "31-00437-01 pp. 4–5",
+      "transport": "RTU",
+      "default_serial": {
+        "baud": 9600,
+        "parity": "N",
+        "data_bits": 8,
+        "stop_bits": 1
+      },
+      "status": "documented_not_hardware_tested",
+      "points": [
+        {
+          "id": "pm25_minute",
+          "address": 56,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "µg/m³",
+          "alternative_address": 1150
+        },
+        {
+          "id": "pm10_minute",
+          "address": 57,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "µg/m³",
+          "alternative_address": 1151
+        },
+        {
+          "id": "temperature",
+          "address": 58,
+          "fc": 4,
+          "type": "int16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "°C",
+          "alternative_address": 1152
+        },
+        {
+          "id": "humidity",
+          "address": 59,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "%RH",
+          "alternative_address": 1153
+        },
+        {
+          "id": "co2",
+          "address": 60,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 1,
+          "unit": "ppm",
+          "alternative_address": 1154
+        },
+        {
+          "id": "tvoc",
+          "address": 61,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.001,
+          "unit": "mg/m³",
+          "alternative_address": 1155
+        },
+        {
+          "id": "pm25_day",
+          "address": 62,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "µg/m³",
+          "alternative_address": 1200
+        },
+        {
+          "id": "pm10_day",
+          "address": 63,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "µg/m³",
+          "alternative_address": 1201
+        },
+        {
+          "id": "co2_day",
+          "address": 66,
+          "fc": 4,
+          "type": "uint16",
+          "words": 1,
+          "scale": 1,
+          "unit": "ppm",
+          "alternative_address": 1204
+        }
+      ]
+    },
+    {
+      "id": "siemens_intelligent_valve",
+      "manufacturer": "Siemens",
+      "scope": "A6V12547886 covered Intelligent Valve products; control-mode dependent",
+      "source": "https://sid.siemens.com/r/A6V12547886/19639831819___en-US_19639967883",
+      "source_locator": "Operation",
+      "transport": "Modbus; verify installed interface",
+      "status": "reference_only_function_not_verified",
+      "points": [
+        {
+          "id": "requested_position",
+          "address": 0,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "%",
+          "vendor_writable": true,
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "actual_position",
+          "address": 4,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "%",
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "relative_setpoint",
+          "address": 5,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "%",
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "flow",
+          "address": 6,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "m³/h",
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "flow_setpoint",
+          "address": 7,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "m³/h",
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "thermal_power",
+          "address": 8,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "kW",
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "power_setpoint",
+          "address": 9,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "kW",
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "valve_differential_pressure",
+          "address": 10,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.1,
+          "unit": "kPa",
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "primary_supply_temperature",
+          "address": 11,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "°C",
+          "offset": -10,
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "primary_return_temperature",
+          "address": 12,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 0.01,
+          "unit": "°C",
+          "offset": -10,
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "setpoint_source",
+          "address": 16,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 1,
+          "unit": null,
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "control_state",
+          "address": 17,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 1,
+          "unit": null,
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        },
+        {
+          "id": "heating_cooling_state",
+          "address": 18,
+          "fc": null,
+          "type": "uint16",
+          "words": 1,
+          "scale": 1,
+          "unit": null,
+          "quality_note": "Confirm supported read function and control mode for installed version before enabling."
+        }
+      ]
+    }
+  ]
+}
