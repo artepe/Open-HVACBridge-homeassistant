@@ -27,3 +27,37 @@ The host above is a documentation-only address. Stop with Ctrl+C. Do not run com
 - For future integration: add per-firmware capability detection, raw and decoded values, quality flags, configurable slow polling, local event snapshots, and compare with independent power/flow measurements. Keep write functionality out of this tool.
 
 No live customer IPs, logs, serial numbers, or credentials should be committed to this public repository.
+
+## Flight Recorder and register inventory
+
+Python 3.9 or later. Run the commands from the repository root. Store output in a private directory outside the clone.
+
+```sh
+HOST=192.0.2.10
+thermia() { python3 tools/thermia_flight_recorder.py "$@"; }
+thermia --help
+thermia info "$HOST"
+thermia scan "$HOST" --map-version 14 > /tmp/thermia-scan.json
+thermia settings "$HOST" > /tmp/thermia-settings.json
+thermia record "$HOST" --db /tmp/thermia.sqlite --reports /tmp/thermia-events
+thermia export /tmp/thermia.sqlite --event 1 --format csv > /tmp/thermia-event.csv
+thermia report /tmp/thermia.sqlite /tmp/thermia-report.html
+python3 -m unittest discover -s tests -v
+```
+
+The `report` command accepts a PDF destination when the WeasyPrint executable is installed. `dashboard` creates the same offline HTML overview. `refrigerant --atmospheric-bar` accepts site atmospheric pressure for the pressure ratio. Add `--coolprop` with CoolProp installed to estimate cycle state coordinates and refrigerant COP. Check that the samples represent steady operation and that the sensors are present before using the results.
+
+The address inventory in `tools/thermia_register_index.json` uses the address-list tables from Thermia's Genesis 14.00 and [17.1 manuals](https://www.geotherma.be/wp-content/uploads/2026/02/Modbus-protocol-for-Genesis-platform-17.1-MEGA.pdf). The lists contain 455 and 484 addresses respectively. The scan reads each listed address once with at least 200 ms between requests. The output preserves raw words. The separate named service profile decodes selected quantities. Accessory hints in the inventory are partial and must be corroborated against the installation. Keep one poller per device.
+
+The recorder targets five seconds between starts of fast polling cycles under normal response times, reads one additional point per cycle, and backs off on transport failures. SQLite retains all samples. The event window selects available data within 30 minutes before and 15 minutes after the trigger. A report generated early during an incident can contain a partial window. Event charts use scaled axes labeled with the observed value range. Use separate database files for separate pumps.
+
+## Field interpretation
+
+- Compare FC02/75 against local controller and inverter logs, FC02/22, FC02/23, compressor RPM, and the timing of Ethernet failures. Ethernet loss can interrupt observation of controller alarms. The documents reviewed do not establish an Ethernet route to the drive's internal log. [Danfoss documents MCT 10 as Windows software](https://assets.danfoss.com/documents/271085/AQ283728700891en-000601.pdf). Verify the drive model and the approved physical service interface before connecting any service tool.
+- For HGW, the enable command, pump control signal and end tank disconnect value describe controller state. Confirm actual hydraulic routing, the installed temperature sensor and assigned outputs with the model's system proposal and cabinet wiring diagram. The [Mega commissioning guide](https://www.thermia.fi/media/70522/thermia-mega-kayttoonotto.pdf) specifies shared I/O assignments for the sensor, pump and other functions. Estimate annual savings with measured recoverable heat, the displaced water heating COP and the added circulation energy. Savings in kWh electricity equal recovered heat in kWh divided by the displaced COP, minus added electricity. This requires representative hot-water consumption and simultaneous heating runtime.
+- Meter readings require an installed and configured energy meter. Check meter placement and measure useful heat over the same interval for actual COP. Water heating operating hours indicate duration and do not determine litres delivered.
+
+## Change log
+
+- Added edition-specific raw address scans, paced sampling, a local SQLite event recorder, JSON/CSV export, snapshot comparison, HTML reports and optional PDF output.
+- Added service calculations and simulated wire-level tests. Physical firmware compatibility remains unverified.
