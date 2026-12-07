@@ -76,3 +76,12 @@ python3 tools/thermia_monitor.py /tmp/thermia.sqlite mqtt --device lab > /tmp/th
 ```
 
 The monitor reads the existing recorder database and binds the browser and JSON endpoint (`/api/latest`) to loopback. The MQTT command emits Home Assistant discovery and state records for a separate local publisher. Each line contains a topic, payload and retain flag. Configure publisher timeouts and availability for production. The monitor opens no Modbus socket.
+
+Run a loopback-only simulator for development and alarm demonstrations. It uses
+synthetic values, accepts read functions and rejects unsupported requests.
+
+```sh
+python3 tools/thermia_simulator.py --map-version 12 --inverter-alarm
+thermia info 127.0.0.1 --port 15020
+thermia alarms 127.0.0.1 --port 15020
+```
