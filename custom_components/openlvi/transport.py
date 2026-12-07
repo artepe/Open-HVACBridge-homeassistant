@@ -1,6 +1,8 @@
 """Local HTTP, USB and Modbus drivers. No writes occur during discovery."""
 from __future__ import annotations
 import logging
+import asyncio
+from .polling import read_blocks, valid_measurement, mark_quality
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
@@ -19,6 +21,10 @@ class ModbusDriver:
             data[CONF_MODEL], data.get(CONF_FIRMWARE, ""), data.get(CONF_PROFILE, ""), data.get(CONF_APPLICATION, "")
         )
         self.client = None
+        self._io_lock = asyncio.Lock()
+        self.point_quality = {}
+        self._single_only = set()
+        self._blocks = read_blocks(self.points)
 
     async def async_connect(self):
         from pymodbus.client import AsyncModbusTcpClient, AsyncModbusSerialClient
@@ -50,19 +56,81 @@ class ModbusDriver:
         return decode(result.registers, point)
 
     async def async_read(self):
-        values = {}
-        for point in self.points:
-            try:
-                value = await self._read_point(point)
-                if value is not None:
+        async with self._io_lock:
+            values = {}
+            def record(point, value=None, status="ok"):
+                if status == "ok" and not valid_measurement(value):
+                    status = "invalid"
+                self.point_quality[point.key] = mark_quality(
+                    self.point_quality.get(point.key), status)
+                if status == "ok":
                     values[point.key] = value
-            except Exception as err:
-                _LOGGER.warning("Ouman point %s unavailable: %s", point.key, err)
-        return values
+
+            try:
+                if self.client is None:
+                    await self.async_connect()
+                elif not self.client.connected:
+                    await self.client.connect()
+                if not self.client.connected:
+                    raise ConnectionError("Modbus disconnected")
+            except Exception:
+                for point in self.points:
+                    record(point, status="disconnected")
+                raise
+
+            async def single(point):
+                try:
+                    record(point, await self._read_point(point))
+                except Exception:
+                    record(point, status="read_error")
+
+            for block in self._blocks:
+                if not self.client.connected:
+                    for point in block.points:
+                        record(point, status="disconnected")
+                    continue
+                key = (block.area, block.address, block.count)
+                if len(block.points) == 1 or key in self._single_only:
+                    for point in block.points:
+                        await single(point)
+                    continue
+                reader = (self.client.read_input_registers if block.area == "input"
+                          else self.client.read_holding_registers)
+                try:
+                    response = await reader(address=block.address-1,
+                        count=block.count, device_id=self.data[CONF_UNIT_ID])
+                    if response.isError():
+                        # Only fall back for explicit address/value exceptions.
+                        # Never amplify timeout or device-busy traffic.
+                        if getattr(response, "exception_code", None) in (2, 3):
+                            self._single_only.add(key)
+                            for point in block.points:
+                                await single(point)
+                            continue
+                        raise ValueError("Modbus block exception")
+                    if len(response.registers) != block.count:
+                        raise ValueError("Modbus short block")
+                except Exception:
+                    for point in block.points:
+                        record(point, status="read_error")
+                    continue
+                for point in block.points:
+                    try:
+                        offset = point.address-block.address
+                        record(point, decode(response.registers[offset:offset+point.count], point))
+                    except Exception:
+                        record(point, status="decode_error")
+            return values
 
     async def async_write(self, point: Register, value: float):
+        async with self._io_lock:
+            await self._write_locked(point, value)
+
+    async def _write_locked(self, point: Register, value: float):
         if not self.data.get(CONF_ALLOW_WRITES, False):
             raise ValueError("Writes were not enabled during configuration")
+        if point not in self.points:
+            raise ValueError("Point is not in the active profile")
         if point.area != "holding":
             raise ValueError("Input registers cannot be written")
         # encode enforces the fixed, model-verified register write allowlist.
@@ -84,9 +152,10 @@ class ModbusDriver:
             raise ValueError(f"Setpoint read-back mismatch: {actual!r}")
 
     async def async_close(self):
-        if self.client is not None:
-            self.client.close()
-            self.client = None
+        async with self._io_lock:
+            if self.client is not None:
+                self.client.close()
+                self.client = None
 
 class HttpDriver:
     """EH-800 HTTP via the same verified library as HA core's integration."""
