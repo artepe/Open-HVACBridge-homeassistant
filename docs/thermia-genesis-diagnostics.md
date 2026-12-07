@@ -85,3 +85,45 @@ python3 tools/thermia_simulator.py --map-version 12 --inverter-alarm
 thermia info 127.0.0.1 --port 15020
 thermia alarms 127.0.0.1 --port 15020
 ```
+
+## Genesis 12 field validation and data-quality guidance
+
+A read-only field investigation on a Mega M running Genesis 12.1.x confirmed successful responses for all 445 addresses in the Genesis 12 inventory used for that investigation. This establishes address-level communication on one configuration, not full sensor validity or universal compatibility. The cross-version inventory also contained rejected addresses. Preserve per-address exceptions separately from successful zero values; do not mark a whole block unsupported without checking individual addresses at a safe rate. The investigation used a separate local collector, so this is not a hardware test of every CLI/recorder feature in this branch.
+
+### Confirmed decoding targets (zero-based addressing)
+
+| FC | Address | Quantity | Interpretation |
+|---|---:|---|---|
+| 04 | 5 | Compressor speed | RPM, scale 1 |
+| 04 | 7–13 | Discharge, condenser in/out, brine in/out, supply, outdoor temperatures | signed, divide by 100 |
+| 04 | 15–18 | Hot water top/lower/weighted, supply target | divide by 100 |
+| 04 | 20–26 | Heating curve outdoor X coordinates | signed, divide by 100 |
+| 03 | 6–12 | Heating curve Y coordinates | divide by 100; display separately from applied min/max |
+| 04 | 48–53 | Compressor, hot water, external heater operating hours | three unsigned 32-bit MSB-first counters |
+| 04 | 57–59 | Display/software version components | scale 1 |
+| 04 | 122–130 | Saturation temperatures, superheat, subcooling, pressures, liquid/suction temperatures | divide by 100; pressures are gauge bar |
+| 04 | 311–313 | Control software version components | scale 1 |
+| 04 | 315 | Expansion valve opening | divide by 100, percent |
+| 04 | 319 | Inverter temperature | scale 1, °C |
+| 02 | 22, 23, 75 | Phase, inverter, internal inverter communication alarms | boolean |
+| 02 | 246 | Compressor unable to speed up | boolean |
+| 01 | 14 | Hot gas pump enable | boolean |
+| 02 | 213 | Hot gas pump control signal | boolean |
+| 03 | 71–73 | Hot gas pump start/lower stop/upper stop thresholds | divide by 100 |
+| 04 | 152 | Disconnect hot gas end tank | 0 connected / 1 disconnected, logical state only |
+
+Source: [Thermia Genesis 12 protocol](https://www.thermia.fi/media/70526/protocol_doc-00079973.pdf) and read-only field cross-check.
+
+### Lessons for future integration
+
+- Explicitly detect firmware from FC04/57–59 and independently record FC04/311–313. A firmware family match is not a guarantee of optional sensor installation.
+- Some absent extension sensors may return raw 20000 (0x4E20), which would decode to 200 °C. Treat this as a possible sentinel for relevant temperature sensors, not a universal rule or an actual temperature. Preserve the raw word and mark quality as unverified until corroborated.
+- A running compressor combined with all-zero electrical measurements is evidence that the electrical measurement chain needs verification, not zero consumption. Check FC01/26 (current limiter enable), accessory configuration and meter placement. FC04/82 is comfort mode, not electrical power. Do not infer measured COP from pump percentage.
+- Separate a TCP connect timeout from the internal FC02/75 alarm. On macOS direct Ethernet, temporary interface addressing can be replaced by DHCP/link-local configuration; verify the route, configure a persistent service-specific address without a default gateway, and leave Wi-Fi internet available. Stop concurrent polling and use one paced collector.
+- Inverter temperature is reported in integer degrees; a constant series may reflect quantization or update behavior and is not by itself proof of a stuck sensor or thermal stability. Read alarm flags and correlate with the drive's own history and independent supply-quality measurements.
+- Verify timestamps and sensor placement when condenser outlet water exceeds reported saturation temperature. Validate superheat against suction temperature minus low-side dew point, and subcooling against high-side bubble point minus liquid-line temperature. Thermodynamic COP is not measured system COP.
+- HGW controller enable/command flags cannot prove physical pipe installation. Confirm the system proposal, commissioning, I/O resource assignment and physical circuit before recommending changes. Never enable an unconnected circuit.
+- Runtime ratios are meaningful only after confirming counter definitions, common accumulation interval and overlap. External heater hours do not cover independent immersion heaters.
+- Full historical alarm-log retrieval and raw drive service registers were not established over the published Ethernet interface. Read the local display/approved drive service interface, and maintain local alarm-transition history.
+
+No field measurements, site-specific settings, network identifiers, serials or raw captures are included in this repository update.
