@@ -91,17 +91,24 @@ def plan(curve, point, expected, target, low, high):
 def execute(c, a, audit):
     version = c.read(4,57,3)
     control = c.read(4,311,3)
-    if version[0] != 12 or control[0] != 12:
-        raise ValueError("only Genesis/control major 12 supported")
+    # Restrict experimental writes to the exact field-observed read firmware.
+    # This is not evidence that writes have been physically tested.
+    if version != [12, 1, 10] or control != [12, 1, 5]:
+        raise ValueError("unsupported firmware pair for experimental writer")
     xs = [signed(v) for v in c.read(4,20,7)]
     if not all(x>y for x,y in zip(xs,xs[1:])):
         raise ValueError("unexpected outdoor coordinate order")
-    curve = c.read(3,6,7)
-    new = plan(curve,a.point,word(a.expect),word(a.value),
-               word(a.site_min),word(a.site_max))
+    limits = c.read(3,3,2)  # maximum then minimum; Genesis 12 p.16
+    maximum, minimum = limits
+    if not 0 <= minimum <= maximum <= 8000:
+        raise ValueError("invalid controller curve limits")
+    site_min, site_max = word(a.site_min), word(a.site_max)
+    new = plan(curve := c.read(3,6,7),a.point,word(a.expect),word(a.value),
+               max(site_min,minimum),min(site_max,maximum))
     event = dict(firmware=version,control=control,host=a.host,
                  address=5+a.point,outdoor_c=xs[a.point-1]/100,
-                 before_raw=curve, proposed_raw=new, method=a.method)
+                 before_raw=curve, proposed_raw=new, method=a.method,
+                 controller_limits_raw=limits, operator_limits_raw=[site_min,site_max])
     audit("plan",event)
     print(json.dumps(event,indent=2))
     if not a.apply or curve==new:
@@ -110,8 +117,10 @@ def execute(c, a, audit):
     if input("Type APPLY to confirm this single change: ") != "APPLY":
         audit("cancelled",event)
         return
-    if c.read(3,6,7) != curve:
-        raise ValueError("curve changed during approval; no write sent")
+    if (c.read(3,6,7) != curve or c.read(3,3,2) != limits
+            or c.read(4,20,7) != [x & 65535 for x in xs]
+            or c.read(4,57,3) != version or c.read(4,311,3) != control):
+        raise ValueError("controller state changed during approval; no write sent")
     audit("write_attempt",event)
     try:
         c.write_curve_point(5+a.point,new[a.point-1],a.method)
