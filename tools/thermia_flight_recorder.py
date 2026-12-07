@@ -224,8 +224,9 @@ def parser():
         if name == "refrigerant":
             sub.add_argument("--atmospheric-bar", type=float)
             sub.add_argument("--coolprop", action="store_true", help="estimate R410A cycle states")
-        if name == "scan":
-            sub.add_argument("--map-version", choices=("14", "17.1"), required=True)
+        if name in {"scan", "settings"}:
+            sub.add_argument("--map-version", choices=("auto", "10", "12", "14", "17.1"),
+                             default="auto" if name == "scan" else None)
         if name == "record":
             sub.add_argument("--db", type=Path, required=True, help="separate local database per device")
             sub.add_argument("--reports", type=Path)
@@ -237,16 +238,43 @@ def parser():
             sub.add_argument("--format", choices=("json", "csv"), default="json")
         else:
             sub.add_argument("output", type=Path)
+    catalog = commands.add_parser("catalog", help="browse documented registers offline")
+    catalog.add_argument("version", choices=("10", "12", "14", "17.1"))
+    catalog.add_argument("--search", default="")
     compare = commands.add_parser("compare")
     compare.add_argument("old", type=Path)
     compare.add_argument("new", type=Path)
     return cli
 
 
-def scan_points(version):
+def inventory(version):
     index = json.loads(Path(__file__).with_name("thermia_register_index.json").read_text())
-    for fc, address, _, unit, _, _, _ in index["versions"][version]:
-        yield (fc, address, f"FC{fc:02d}/{address}", None, False, unit or "")
+    names = index.get("names", {}).get(version, {})
+    for row in index["versions"][version]:
+        result = dict(zip(index["columns"], row))
+        fc, address = row[:2]
+        result["name"] = names.get(f"{fc}/{address}", f"FC{fc:02d}/{address}")
+        result["source"] = index["sources"][version]
+        yield result
+
+
+def scan_points(version):
+    for row in inventory(version):
+        yield (row["fc"], row["address"], row["name"], None, False, row["unit"] or "")
+
+
+def detect_map(reader):
+    version_points = [p for p in CATALOG if p[2] in {"software_major", "software_minor"}]
+    version = [reader.sample(point) for point in version_points]
+    if any(row["quality"] != "response_received" or row["value"] is None for row in version):
+        raise ValueError("Firmware version unavailable. Select a documented map with --map-version.")
+    major, minor = (int(row["value"]) for row in version)
+    if major == 17 and minor >= 1:
+        return "17.1"
+    if major in {10, 12, 14}:
+        return str(major)
+    raise ValueError(f"No Mega register map for firmware {major}.{minor}. "
+                     "Select a documented map with --map-version.")
 
 
 def select(command):
@@ -273,6 +301,13 @@ def main():
     cli = parser()
     args = cli.parse_args()
     command = args.command
+    if command == "catalog":
+        needle = args.search.casefold()
+        points = [row for row in inventory(args.version)
+                  if needle in row["name"].casefold()
+                  or needle in f'fc{row["fc"]:02d}/{row["address"]}']
+        print(json.dumps(points, indent=2, ensure_ascii=False))
+        return 0
     if command == "compare":
         old, new = (
             {(r["fc"], r["address"]): r for r in json.loads(p.read_text(encoding="utf-8"))}
@@ -323,11 +358,17 @@ def main():
                 args.reports.mkdir(parents=True, exist_ok=True)
             with database(args.db) as db:
                 return record(reader, db, interval, cycles, args.reports)
+        version = getattr(args, "map_version", None)
+        if version == "auto":
+            version = detect_map(reader)
+        if version:
+            points = [p for p in scan_points(version) if command != "settings" or p[0] in (1, 3)]
+        else:
+            points = select(command)
         cycle = 0
         while not cycles or cycle < cycles:
             start = time.monotonic()
             result = []
-            points = scan_points(args.map_version) if command == "scan" else select(command)
             for point in points:
                 sample = reader.sample(point)
                 result.append(sample)

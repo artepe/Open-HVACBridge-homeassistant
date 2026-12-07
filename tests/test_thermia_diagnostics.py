@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from thermia_analysis import analyze
-from thermia_flight_recorder import CATALOG, Reader, database, report, samples, save, scan_points
+from thermia_flight_recorder import CATALOG, Reader, database, detect_map, report, samples, save, scan_points
 from thermia_readonly import read, read_exact
 
 
@@ -73,8 +73,19 @@ class DiagnosticsTest(unittest.TestCase):
         self.assertEqual(row["quality"], "exception 2")
         self.assertIsNone(row["value"])
 
+    def test_firmware_map_detection(self):
+        reader = Reader("unused", 502, 1)
+        for major, minor, expected in ((12, 1, "12"), (17, 1, "17.1"), (13, 0, None)):
+            rows = [{"quality": "response_received", "value": v} for v in (major, minor)]
+            with self.subTest(major=major, minor=minor), patch.object(reader, "sample", side_effect=rows):
+                if expected is None:
+                    with self.assertRaises(ValueError):
+                        detect_map(reader)
+                else:
+                    self.assertEqual(detect_map(reader), expected)
+
     def test_index_counts(self):
-        for version, count in (("14", 455), ("17.1", 484)):
+        for version, count in (("10", 412), ("12", 445), ("14", 455), ("17.1", 484)):
             points = list(scan_points(version))
             self.assertEqual(len({p[:2] for p in points}), count)
 

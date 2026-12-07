@@ -61,3 +61,18 @@ The recorder targets five seconds between starts of fast polling cycles under no
 
 - Added edition-specific raw address scans, paced sampling, a local SQLite event recorder, JSON/CSV export, snapshot comparison, HTML reports and optional PDF output.
 - Added service calculations and simulated wire-level tests. Physical firmware compatibility remains unverified.
+
+## Firmware maps and local monitor
+
+The Mega inventory includes [Genesis 10](https://www.tcmadmin.thermia.se/docroot/dokumentbank/Modbus%20protocol%20for%20Genesis%20platform%2010.pdf) and [Genesis 12](https://www.thermia.fi/media/70526/protocol_doc-00079973.pdf) alongside the existing 14.00 and 17.1 maps. The scan defaults to firmware-map detection from FC04/57–58. An unrecognized edition stops automatic selection. The scan preserves register words even when an accessory or signed interpretation is uncertain.
+
+```sh
+thermia catalog 12 --search inverter
+thermia scan "$HOST"
+thermia settings "$HOST" --map-version auto > /tmp/thermia-settings.json
+python3 tools/thermia_monitor.py /tmp/thermia.sqlite terminal
+python3 tools/thermia_monitor.py /tmp/thermia.sqlite serve
+python3 tools/thermia_monitor.py /tmp/thermia.sqlite mqtt --device lab > /tmp/thermia-mqtt.jsonl
+```
+
+The monitor reads the existing recorder database and binds the browser and JSON endpoint (`/api/latest`) to loopback. The MQTT command emits Home Assistant discovery and state records for a separate local publisher. Each line contains a topic, payload and retain flag. Configure publisher timeouts and availability for production. The monitor opens no Modbus socket.
