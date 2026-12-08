@@ -8,6 +8,8 @@ on:
     paths:
       - 'modules/**'
       - 'tools/package_modules.py'
+      - 'tools/stage_hacs_candidate.py'
+      - 'tests/test_openlvi_hacs_candidate.py'
       - 'tools/sync_download_branches.py'
       - 'tests/test_module_distribution.py'
       - 'custom_components/**'
@@ -43,6 +45,18 @@ jobs:
         run: |
           python tools/package_modules.py --out dist
           python tools/package_modules.py --out dist --verify
+      - name: Validate and stage single-domain HACS candidate
+        run: |
+          python -m unittest discover -s tests -p 'test_openlvi_hacs_candidate.py' -v
+          python tools/stage_hacs_candidate.py --out hacs-candidate > HACS-SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openhvac-hacs-candidate
+          path: |
+            hacs-candidate.zip
+            HACS-SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: open-hvac-module-downloads
