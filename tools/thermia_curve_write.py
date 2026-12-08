@@ -22,9 +22,13 @@ def word(value):
 def signed(v):
     return v - 65536 if v >= 32768 else v
 
-def recv_exact(sock, n):
+def recv_exact(sock, n, deadline):
     result = bytearray()
     while len(result) < n:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Modbus reply deadline exceeded")
+        sock.settimeout(remaining)
         chunk = sock.recv(n - len(result))
         if not chunk:
             raise ConnectionError("connection closed")
@@ -33,17 +37,23 @@ def recv_exact(sock, n):
 
 class Client:
     def __init__(self, sock, unit=1):
+        if not 1 <= unit <= 247:
+            raise ValueError("unit must be 1..247")
         self.sock, self.unit, self.tid = sock, unit, 0
 
     def request(self, pdu):
         self.tid = (self.tid + 1) % 65536
+        self.sock.settimeout(4)
         self.sock.sendall(struct.pack(">HHHB", self.tid, 0, len(pdu)+1,
                                       self.unit) + pdu)
-        tid, proto, size, unit = struct.unpack(">HHHB", recv_exact(self.sock,7))
+        deadline = time.monotonic() + 4
+        tid, proto, size, unit = struct.unpack(">HHHB", recv_exact(self.sock,7,deadline))
         if (tid, proto, unit) != (self.tid, 0, self.unit) or not 3 <= size <= 254:
             raise ConnectionError("invalid MBAP header")
-        response = recv_exact(self.sock, size-1)
+        response = recv_exact(self.sock, size-1,deadline)
         if response[0] == pdu[0] | 128:
+            if len(response) != 2:
+                raise ConnectionError("malformed Modbus exception")
             raise RuntimeError("Modbus exception: " + response.hex())
         if response[0] != pdu[0]:
             raise ConnectionError("unexpected function")
@@ -128,7 +138,7 @@ def execute(c, a, audit):
         verified = c.read(3,6,7)
         if verified != new:
             raise RuntimeError("readback differs from planned curve")
-    except Exception as exc:
+    except (Exception, KeyboardInterrupt) as exc:
         audit("outcome_uncertain",dict(event,error=str(exc)))
         raise RuntimeError("Stop: write outcome uncertain; inspect display and read back. No retry or automatic rollback.") from exc
     audit("verified",dict(event,actual_raw=verified))
@@ -138,6 +148,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("host")
     p.add_argument("--port",type=int,default=502)
+    p.add_argument("--unit",type=int,default=1,help="BMS Modbus unit ID (1..247)")
     p.add_argument("--point",type=int,choices=range(1,8),required=True)
     for name in ("expect","value","site-min","site-max"):
         p.add_argument("--"+name,required=True)
@@ -145,6 +156,8 @@ def main():
     p.add_argument("--apply",action="store_true")
     p.add_argument("--audit",required=True,help="local JSONL path; do not commit")
     a=p.parse_args()
+    if not 1 <= a.unit <= 247 or not 1 <= a.port <= 65535:
+        p.error("invalid Modbus port or unit ID")
     def audit(status,data):
         with open(a.audit,"a",encoding="utf-8") as f:
             f.write(json.dumps(dict(time=datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -154,7 +167,7 @@ def main():
             os.fsync(f.fileno())
     try:
         with socket.create_connection((a.host,a.port),timeout=4) as sock:
-            execute(Client(sock),a,audit)
+            execute(Client(sock,a.unit),a,audit)
     except (Exception,KeyboardInterrupt) as exc:
         print("Stopped:",exc,file=sys.stderr)
         return 1
