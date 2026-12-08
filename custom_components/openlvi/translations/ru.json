@@ -39,7 +39,8 @@
           "password": "Пароль",
           "bacnet_device_id": "Экземпляр устройства BACnet",
           "bacnet_local_address": "Локальный BACnet IP/CIDR",
-          "bacnet_local_instance": "Локальный экземпляр клиента BACnet"
+          "bacnet_local_instance": "Локальный экземпляр клиента BACnet",
+          "lab_confirm": "Разрешаю экспериментальный EMMY USB только на тестовом устройстве; перезапуск хоста может нарушить работу сервисного порта"
         }
       }
     },
