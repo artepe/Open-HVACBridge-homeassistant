@@ -17,6 +17,7 @@ FIELDS = (
     ("outdoor_error", "Outdoor error code", "outdoor_error", None),
     ("indoor_error", "Indoor error code", "indoor_error", None),
     ("defrost_active", "Defrost active", "defrost", None),
+    ("communication_status_raw", "Communication status (raw)", "comm_status", None),
 )
 
 class SamsungReadOnlyDriver:
@@ -56,8 +57,8 @@ class SamsungReadOnlyDriver:
                 indoor = await self._words(R.indoor_base(0), R.INDOOR_BLOCK_LEN)
                 decoded = R.decode(module, indoor, None)
                 values = {}
-                # Do not publish temperatures from an unverified communication state.
-                # Upstream reports comm_status raw; no guessed interpretation.
+                # Communication status is exposed raw; its meaning must be
+                # verified at commissioning, not interpreted as good by default.
                 for key, _, attr, unit in FIELDS:
                     value = getattr(decoded, attr)
                     if value is None:
@@ -65,7 +66,6 @@ class SamsungReadOnlyDriver:
                     if unit == "°C" and not -50 <= value <= 120:
                         continue
                     values[key] = int(value) if isinstance(value, bool) else value
-                values["communication_status_raw"] = decoded.comm_status
                 return values
             except Exception:
                 if self.client is not None:
