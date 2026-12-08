@@ -5,6 +5,7 @@ on:
     paths:
       - 'custom_components/openlvi/**'
       - 'tests/test_openlvi_heatpump_profiles.py'
+      - 'tests/test_openlvi_upstream_bridge.py'
       - 'tests/test_ouman_universal_profiles.py'
       - 'tests/test_openlvi_vendor_profiles.py'
       - 'tests/test_openlvi_usb_controls.py'
@@ -25,6 +26,7 @@ on:
     paths:
       - 'custom_components/openlvi/**'
       - 'tests/test_openlvi_heatpump_profiles.py'
+      - 'tests/test_openlvi_upstream_bridge.py'
       - 'tests/test_ouman_universal_profiles.py'
       - 'tests/test_openlvi_vendor_profiles.py'
       - 'tests/test_openlvi_localization.py'
@@ -52,6 +54,7 @@ jobs:
       - name: Test register decoding and write allowlist
         run: |
           python -m unittest discover -s tests -p 'test_*profiles.py' -v
+          python -m unittest discover -s tests -p 'test_openlvi_upstream_bridge.py' -v
           python -m unittest discover -s tests -p 'test_openlvi_usb_controls.py' -v
           python -m unittest discover -s tests -p 'test_openlvi_ai_guide.py' -v
           python -m unittest discover -s tests -p 'test_openlvi_localization.py' -v
