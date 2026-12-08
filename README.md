@@ -6,7 +6,7 @@
 
 
 
-[Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Equipment and verification limits](#equipment-and-verification-limits) · [Developer guide](CONTRIBUTING.md)
+[Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Verified](#verified--physical-equipment) · [Research](#research--hardware-verification-pending) · [Equipment and verification limits](#equipment-and-verification-limits) · [Developer guide](CONTRIBUTING.md)
 
 [![Module packages](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml)
 [![Core checks](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml)
@@ -45,22 +45,34 @@ and the ability to verify readings against the controller are valuable.
 
 [Join the project or volunteer to test](#contribute) · [Open an issue](https://github.com/artepe/Open-HVACBridge-homeassistant/issues/new)
 
-## What works today
+## Verified — physical equipment
 
-Start with the individual downloadable modules below. The project is experimental,
-not a universal plug-and-play integration. Only the legacy Ouman USB module has
-a documented hardware-tested release; this does not certify the newer core.
+Green labels apply **only to the stated function on the stated equipment**, not to an entire manufacturer, firmware family or integration. The evidence below is reported by project field testers; it is not independent certification.
 
-| Evidence level | Scope |
+| Equipment / version | Verified function | Evidence and limitations |
+|---|---|---|
+| Ouman EH-800B, legacy v0.1.2 | ![Integration](https://img.shields.io/badge/Integration-verified-238636) | [Hardware-tested legacy release](docs/STABLE_RELEASE_v0.1.2.md): USB monitoring and legacy property-write support on one controller. PID writes have known problems; newer OpenLVI core is not covered. |
+| Mango Energy R290, captured Tuya 3.5 profile | ![Selected writes](https://img.shields.io/badge/Selected%20writes-verified-238636) | [Device-specific evidence](docs/MANGO_TUYA_LOCAL.md): selected physical write commands only; 770 mapped routes are not 770 verified controls. Beta module. |
+| NIBE F1355-28, display firmware 9445R7 | ![Selected reads](https://img.shields.io/badge/Selected%20reads-verified-238636) ![One write](https://img.shields.io/badge/One%20write-verified-238636) | [USB evidence](modules/development/nibe-direct-usb/README.md): selected RI reads and S1 curve register 47007 write, readback and restoration in the supplied trace. Not a released HA driver. |
+| Thermia Genesis, reported field inventory on Genesis 12 | ![Field reads](https://img.shields.io/badge/Field%20reads-verified-238636) | [Field evidence](modules/development/thermia-genesis/README.md): reported address reads by a separate collector; not proof of all register meanings, full HA integration or physical writes. |
+
+**Only Ouman legacy v0.1.2 has a documented hardware-tested integration release.** NIBE and Thermia are development modules; their verified observations are not released integrations.
+
+## Research — hardware verification pending
+
+Research includes simulator-tested code, manufacturer documentation, prototypes, unverified register maps and functions outside the verified scope above. None of these alone constitutes physical compatibility. See [the complete equipment and verification limits](#equipment-and-verification-limits).
+
+| Research scope | Outstanding verification |
 |---|---|
-| Hardware-tested legacy release | Ouman EH-800B USB, v0.1.2, one controller |
-| Selected field observations | Mango R290 captured profile; NIBE F1355-28 USB; Thermia Genesis Modbus |
-| Offline tests | Selected OpenLVI register maps, protocol decoding and package checks |
-| Research / unverified | Other model names and site-specific maps; no compatibility promise |
+| OpenLVI Bridge Core | Multi-vendor hardware acceptance; simulated tests do not count as field tests. |
+| Mango Energy R290 / other Tuya devices | Remaining parameters, units, firmware variants and untested commands. |
+| NIBE Direct USB / RS485 | Other registers, models and commands; full HA module acceptance; RS485 transport. |
+| Thermia Genesis | Register semantics, other firmware versions, full HA module acceptance and physical writes. |
+| Ouman newer drivers, other models, Swegon, Danfoss, Regin, BACnet/IP and M-Bus | Model- and function-specific physical validation. |
+| Jäspi, Roth, DEVIreg, Vallox, Siemens, Honeywell, Uponor, Tosibox and all other candidates | Physical evidence required; documented interfaces and site-specific maps are research until tested. |
+| CO₂ Blueprints, SCADA, ESP32 demo | Hardware/end-to-end acceptance of the distributed modules. |
 
-NIBE and Thermia field observations are **not** released Home Assistant drivers.
-The [development index](modules/development/README.md) lists their separate status.
-A single HACS-installable core is a goal, not available today.
+A single HACS-installable core is a goal, not available today. See [verification criteria](CONTRIBUTING.md#device-support-acceptance) and the [development index](modules/development/README.md).
 
 ## Development modules
 
@@ -79,15 +91,15 @@ automatically maintained from main. Back up your HA configuration before install
 
 | Module | What you get | Validation | Download |
 |---|---|---|---|
-| **OpenLVI Bridge Core** | Ouman, Modbus, BACnet/IP, M-Bus, monitoring and selected controls | Experimental | [OpenLVI ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/openlvi-bridge) |
-| **Mango Tuya Local VILP** | Local Tuya 3.5; captured Mango heat pump profile and control panel | Beta / device-specific | [Tuya VILP ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/mango-tuya-local) |
-| **Ouman EH-800B Legacy** | Separate USB integration v0.1.2 | Hardware-tested on one device | [Ouman ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/ouman-eh800b-legacy) |
-| **CO₂ Blueprints** | Shelly 0–10 V auxiliary ventilation and CO₂ alerts | Experimental | [Blueprint ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/co2-blueprints) |
-| **OpenLVI SCADA** | Read-only isometric Lovelace visualization | Experimental | [SCADA ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/scada-dashboard) |
-| **ESP32-S3 Ouman Demo** | Prototype controller dashboard and examples | Prototype | [ESP32 ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/esp32-s3-ouman-demo) |
-| **Jäspi Tehowatti dry contact** | ESPHome example: local temperature setback for conventional electric boiler, not Modbus | Documented interface; hardware unverified | [Tehowatti ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/jaspi-tehowatti-contact) |
-| **Roth Touchline PL monitor** | ESPHome sample for passive local heat-source relay status (NO/COM), no per-zone controls | Documented contacts; hardware unverified | [Roth PL ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/roth-touchline-pl-contact-monitor) |
-| **DEVIreg 330 price setback** | Independent circuit price automation via an already commissioned external timer/setback relay | Manufacturer-documented; hardware unverified | [DEVIreg ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/devireg330-price-setback) |
+| **OpenLVI Bridge Core** | Ouman, Modbus, BACnet/IP, M-Bus, monitoring and selected controls | Research (simulator-tested) | [OpenLVI ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/openlvi-bridge) |
+| **Mango Tuya Local VILP** | Local Tuya 3.5; captured Mango heat pump profile and control panel | Beta; selected writes verified, remaining routes Research | [Tuya VILP ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/mango-tuya-local) |
+| **Ouman EH-800B Legacy** | Separate USB integration v0.1.2 | ![Legacy v0.1.2](https://img.shields.io/badge/Legacy%20v0.1.2-verified-238636) (one device) | [Ouman ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/ouman-eh800b-legacy) |
+| **CO₂ Blueprints** | Shelly 0–10 V auxiliary ventilation and CO₂ alerts | Research | [Blueprint ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/co2-blueprints) |
+| **OpenLVI SCADA** | Read-only isometric Lovelace visualization | Research | [SCADA ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/scada-dashboard) |
+| **ESP32-S3 Ouman Demo** | Prototype controller dashboard and examples | Research (prototype) | [ESP32 ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/esp32-s3-ouman-demo) |
+| **Jäspi Tehowatti dry contact** | ESPHome example: local temperature setback for conventional electric boiler, not Modbus | Research (documented interface) | [Tehowatti ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/jaspi-tehowatti-contact) |
+| **Roth Touchline PL monitor** | ESPHome sample for passive local heat-source relay status (NO/COM), no per-zone controls | Research (documented contacts) | [Roth PL ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/roth-touchline-pl-contact-monitor) |
+| **DEVIreg 330 price setback** | Independent circuit price automation via an already commissioned external timer/setback relay | Research (manufacturer-documented) | [DEVIreg ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/devireg330-price-setback) |
 
 **Other download options:** [GitHub Actions module ZIPs](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml)
 (build artifacts), [versioned releases](https://github.com/artepe/Open-HVACBridge-homeassistant/releases) (when published)
@@ -121,7 +133,7 @@ Installation guides: [Danfoss MCX / DEVIreg 330](docs/DANFOSS_MCX_DEVIREG330.md)
 
 ## Equipment and verification limits
 
-A manufacturer in the setup menu is not evidence of compatibility. These are specific documented or experimental interfaces; only the indicated physical tests have been reported.
+A manufacturer in the setup menu is not evidence of compatibility. The table below describes interface coverage. Anything not explicitly listed in [Verified](#verified--physical-equipment) is **Research** for physical hardware compatibility, including simulator-tested or manufacturer-documented functionality.
 
 | Equipment | Interface / scope | Current validation |
 |---|---|---|
