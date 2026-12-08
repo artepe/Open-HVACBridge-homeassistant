@@ -194,6 +194,8 @@ class EntityBridgeDriver:
                 raise ValueError("Do not map OpenLVI output back into OpenLVI")
 
     async def async_read(self):
+        # Check the registry again in case a source was replaced after setup.
+        await self.async_connect()
         return snapshot(self.mapping, self.hass.states.get,
                         datetime.now(timezone.utc), self.max_age)
 
