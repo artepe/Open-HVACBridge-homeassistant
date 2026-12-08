@@ -1,6 +1,7 @@
 """OpenLVI Bridge setup: manufacturer, model, transport, credentials."""
 import voluptuous as vol
 from homeassistant import config_entries
+from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.helpers import selector
 from .const import (
     DOMAIN, VENDOR_MODELS, CONF_VENDOR, CONF_MODEL, CONF_FIRMWARE,
@@ -106,8 +107,14 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 elif kind == "http" and not str(trial[CONF_URL]).startswith("http://"):
                     raise ValueError("EH-800 requires a local http:// URL")
-                # Connection check is read-only. Never write to a device here.
-                driver = make_transport(self.hass, trial)
+                identifier = ":".join(str(trial.get(k, "")) for k in (
+                    CONF_VENDOR, CONF_MODEL, CONF_TRANSPORT, CONF_HOST,
+                    CONF_PORT, CONF_UNIT_ID, CONF_URL, CONF_BACNET_DEVICE_ID,
+                ))
+                await self.async_set_unique_id(identifier)
+                self._abort_if_unique_id_configured()
+                # Check duplicates before touching the bus. Discovery is always read-only.
+                driver = make_transport(self.hass, {**trial, CONF_ALLOW_WRITES: False})
                 try:
                     await driver.async_connect()
                     values = await driver.async_read()
@@ -115,16 +122,12 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         raise ValueError("No sensor values could be read")
                 finally:
                     await driver.async_close()
-                identifier = ":".join(str(trial.get(k, "")) for k in (
-                    CONF_VENDOR, CONF_MODEL, CONF_TRANSPORT, CONF_HOST,
-                    CONF_PORT, CONF_UNIT_ID, CONF_URL, CONF_BACNET_DEVICE_ID,
-                ))
-                await self.async_set_unique_id(identifier)
-                self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title=f"{trial[CONF_VENDOR]} {trial[CONF_MODEL]}",
                     data=trial,
                 )
+            except AbortFlow:
+                raise
             except ValueError:
                 errors["base"] = "invalid_profile"
             except Exception:
