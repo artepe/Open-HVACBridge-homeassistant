@@ -15,11 +15,11 @@ The PR descriptions report a separate field collector read 445/445 addresses in 
 
 - Firmware-specific Modbus TCP maps and transport.
 - Read-only telemetry, alarm interpretation, quality flags, SQLite history and CSV/JSON exports.
-- Optional Home Assistant MQTT discovery and local Service Studio diagnostics.
+- Native Home Assistant configuration, coordinated polling, device and sensor/alarm entities, and diagnostics/dashboard support. Existing MQTT discovery and CLI tools may be optional transport or research aids. Use HA recorder for normal installation history.
 - Tests, installation guide, compatibility matrix, changelog and independent ZIP.
 
 ## Alpha gates
 
-Consolidate PR #38 and #39 without duplicating transports or conflicting register maps. Confirm field evidence and exact firmware, review scaling/sentinels, test stale data and reconnect handling, and run CI and package validation. Keep unverified writes out of the distributed module. Do not expose Modbus to the public internet.
+Consolidate PR #38 and #39 without duplicating transports or conflicting register maps. Confirm field evidence and exact firmware, review scaling/sentinels, test stale data and reconnect handling, and run CI, Home Assistant config-entry lifecycle and package validation. Verify stable entity IDs, restart/reload, unavailable states and duplicate connection prevention. Preserve existing integration domains. Keep unverified writes out of the distributed module. Do not expose Modbus to the public internet.
 
 No download branch or release is created by this index.
