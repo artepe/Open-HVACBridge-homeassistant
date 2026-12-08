@@ -4,6 +4,7 @@ import hashlib
 import json
 from .entity_bridge import EXTERNAL_MODELS, parse_mapping
 from homeassistant import config_entries
+from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.helpers import selector
 from .const import (
     DOMAIN, VENDOR_MODELS, CONF_VENDOR, CONF_MODEL, CONF_FIRMWARE,
@@ -158,7 +159,7 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     title=f"{trial[CONF_VENDOR]} {trial[CONF_MODEL]}",
                     data=trial,
                 )
-            except config_entries.AbortFlow:
+            except AbortFlow:
                 raise
             except ValueError:
                 errors["base"] = "invalid_profile"
