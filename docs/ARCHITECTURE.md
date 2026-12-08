@@ -2,7 +2,7 @@
 
 ## Design goals
 
-1. **Local-first:** prefer LAN, USB and openly documented field protocols.
+1. **Home Assistant-first and local-first:** the integration is the primary product; use native configuration, devices, entities and automation. prefer LAN, USB and openly documented field protocols.
    Clearly distinguish local operation from cloud-based provisioning.
 2. **Independent components:** a Tuya change must not modify the Ouman
    controller, ventilation blueprints or SCADA.
@@ -30,15 +30,60 @@
     tools/sync_download_branches.py
     docs/                      Device and installation instructions
 
-## Product tracks and evidence
+## Home Assistant-first architecture
 
-- **OpenHVAC Bridge:** continuous building telemetry and Home Assistant integrations.
-- **OpenHVAC Service Studio:** standalone commissioning and diagnostics tools (development direction, not a released application).
-- **Research:** protocol evidence, firmware-specific observations, redacted fixtures and compatibility notes. Research evidence is not an installable driver.
+OpenHVAC is a Home Assistant integration project, not a replacement for
+Home Assistant or a standalone desktop product. Use native config entries,
+device/entity registries, coordinators, dashboards, recorder and notifications
+where appropriate. Optional standalone diagnostic tools support field testing
+and development; Service Studio is a possible companion feature.
 
-The [development index](../modules/development/README.md) tracks NIBE Direct USB and Thermia Genesis independently of the distribution allowlist. Code remains on the linked feature/research branches until reviewed. Never copy entire laboratory directories into a release ZIP.
+### Target structure (planned, not implemented)
 
-Alpha release tags are planned per module. The existing release workflow currently uses tags starting with v; independent module-tag publication must be implemented and verified before the planned tags can trigger it.
+    custom_components/openlvi/
+      drivers/                  Vendor-specific adapters and transports
+        nibe/
+        thermia/
+        ouman/
+        mango/
+      register_maps/            Model- and firmware-specific definitions
+      diagnostics/              Data quality and alarm interpretation
+      config_flow.py            Manufacturer / model / connection selection
+      coordinator.py            Shared polling and availability
+      sensor.py                 Verified telemetry
+      binary_sensor.py          Verified status and alarm entities
+      number.py                 Explicitly reviewed bounded settings
+      translations/             Home Assistant UI translations
+
+The existing integration domain `openlvi`, legacy integrations and existing
+entity identifiers must be preserved. Paths above describe the target,
+not current files. Existing compatible drivers should be reused instead of
+duplicated; any migration must be explicit, tested and reversible.
+
+### Integration contract and acceptance
+
+- One config entry per physical connection; enforce exclusive serial ownership.
+- Identify the model and firmware before selecting a register profile.
+- Use nonblocking HA I/O (async or bounded executor), coordinated polling,
+  availability/staleness tracking, bounded reconnects and clean unload.
+- Expose only validated units and meanings; unknown values are unavailable,
+  not zero. Preserve stable unique IDs and device identifiers.
+- Writes default to disabled. Require firmware-specific allowlists, limits,
+  explicit opt-in and readback. Never retry an ambiguous write blindly.
+- Use HA recorder, automations and notifications; COP requires valid measured
+  heat and electrical energy inputs. No dependence on an external desktop UI.
+- Test setup, reload, restart, duplicate connections, offline behavior and
+  upgrade compatibility on supported Home Assistant versions and actual hardware.
+
+The [development index](../modules/development/README.md) tracks NIBE and
+Thermia separately from the distribution allowlist. Code remains on the
+linked feature/research branches until reviewed. Never copy entire laboratory
+directories into a release ZIP.
+
+Independent driver alpha tags are planned, but the current workflow only
+publishes version tags starting with v. Implement and verify the tag workflow
+before releasing driver-specific assets. A future unified HACS package needs
+a single-domain packaging review and installation tests; it is not available now.
 
 ## Branch strategy
 
@@ -62,9 +107,9 @@ branches or releases.
 
 1. Develop on a feature branch, defining the exact device, firmware,
    protocol, safety limits and validation status.
-2. Keep a separate, uniquely named Home Assistant integration domain.
+2. Prefer a vendor adapter under the existing OpenLVI core. A separate experimental module is acceptable during development; preserve existing domains and stable entity IDs.
 3. Review and add only necessary files to modules/catalog.json.
-4. Provide a working installation guide, tests, and clear physical
+4. Provide a Home Assistant installation guide, config-entry and entity tests, and clear physical
    verification limitations. Never commit passwords or device local keys.
 5. Run module tests and the ZIP packager, then open a pull request to main.
 6. The main workflow will generate the download branch automatically.
