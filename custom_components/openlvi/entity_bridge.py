@@ -158,10 +158,6 @@ def snapshot(mapping, get_state, now, max_age):
             values[key] = round(values[a] / values[b], 2)
         else:
             values[key] = round(values[a] - values[b], 2)
-    # The existing core derives l1_delta_t without timestamp information.
-    # Do not advertise a contemporaneous pair if the source timestamps differ.
-    if "l1_supply" in readings and "l1_return" in readings and "bridge_supply_delta_t" not in values:
-        values.pop("l1_return", None)
     return values
 
 class EntityBridgeDriver:
