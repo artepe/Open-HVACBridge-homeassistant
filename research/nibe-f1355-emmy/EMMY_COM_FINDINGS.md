@@ -43,3 +43,7 @@ Record the display value and time when taking BEFORE. Make one change on the dis
 ## Wider register coverage
 
 The local F1355 catalogue has 1,556 documented IDs with 1,045 marked R and 511 marked R/W on RS485. The access flag describes the register and does not change the read-only nature of an RI request. The equipment test covered eight IDs. A staged expansion can query explicitly selected catalogue IDs in batches of up to nine five-digit IDs per line, with one request outstanding and strict CRLF and field-count validation. RI can return zero for unknown IDs and time/date registers. The upstream implementation documents RL for distinguishing unknown IDs (ERR) and reading time/date values, with F1355 behavior still to verify. Scaling, signedness and special values need confirmation against the F1355 catalogue and paired display or RS485 observations. [RI/RL framing and limits](https://github.com/tumik/nibe-service-usb/blob/a765946e674d2de81912886e28041ab9ef203855/docs/pump-interface.md#commands-the-server-uses)
+
+## Subsequent write field report (2026-12-08)
+
+The S1 curve mapping was subsequently verified by a panel-driven 6 → 7 → 6 experiment: [panel trial](EMMY_CURVE_CONFIRMED_20261208.md). The operator then reported successful USB writing following a manual Terminal test. The raw write trace and restoration are pending evidence review; see [write field report and release gates](EMMY_WRITE_FIELD_REPORT_20261208.md). The committed reader remains read-only; no production write support is claimed.
