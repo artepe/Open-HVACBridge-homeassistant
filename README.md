@@ -2,11 +2,11 @@
 
 # Open HVAC
 
-### Local-first building automation for Home Assistant
+### The universal HVAC integration for Home Assistant
 
-**One project. Independent modules. Your equipment, your network.**
+**One Home Assistant experience. Multiple manufacturers. Local control.**
 
-[Download modules](#download-modules) · [Getting started](#getting-started) · [Supported equipment](#supported-equipment) · [Developer guide](CONTRIBUTING.md)
+[Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Supported equipment](#supported-equipment) · [Developer guide](CONTRIBUTING.md)
 
 [![Module packages](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml)
 [![Core checks](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml)
@@ -17,11 +17,12 @@
 
 ---
 
-Open HVAC is an open-source umbrella project for connecting heat pumps,
-heating controllers, ventilation equipment and building automation to
-Home Assistant via **local interfaces where technically supported**.
-The OpenLVI Bridge integration is its multi-vendor core; other integrations
-ship as independently installable modules.
+OpenHVAC is a Home Assistant-first open-source project for heat pumps,
+heating controllers, ventilation and building automation using **local
+interfaces where technically supported**. Home Assistant is the primary
+user interface, automation engine and deployment target. The existing
+OpenLVI Bridge integration (`openlvi`) is the multi-vendor core; existing
+independently installable integrations remain supported.
 
 The goal is to reduce unnecessary vendor-cloud dependencies, preserve
 local ownership of equipment, and make device protocols openly testable.
@@ -32,6 +33,35 @@ local ownership of equipment, and make device protocols openly testable.
 > while OpenLVI multi-vendor drivers are largely simulator-tested.
 > Mango Tuya Local supports a captured device profile, not every Tuya heat
 > pump. Never assume a supported brand implies plug-and-play operation.
+
+## Home Assistant-first roadmap
+
+The goal is one coherent integration experience: choose a manufacturer,
+model and supported connection in Home Assistant, then expose verified
+measurements, alarms and reviewed controls as native devices and entities.
+
+| Layer | Role |
+|---|---|
+| Home Assistant integration | Primary product: configuration, device registry, entities, automations and dashboards |
+| Vendor drivers | NIBE, Thermia, Ouman, Mango and other model-specific adapters |
+| Diagnostics | Data quality, alarm interpretation, energy analysis and local service views within Home Assistant |
+| Research and developer tools | Optional standalone CLI, offline analysis and protocol evidence; not required for normal use |
+
+A single HACS-installable core is a future goal, not a current installation
+claim. Retain the existing `openlvi` domain and entity identifiers; do not
+rename existing integrations or force migrations. Manufacturer-specific
+alpha packages may be developed independently while moving toward a
+common configuration experience. Service Studio, if developed, is an
+optional companion feature rather than a separate primary product.
+
+## Development modules
+
+| Module | Interface | Hardware evidence | Development |
+|---|---|---|---|
+| **NIBE Direct USB** | EMMY COM / USB CDC ACM | F1355-28, 9445R7: selected reads; S1 curve write and readback restoration | [Development hub](modules/development/nibe-direct-usb/README.md) |
+| **Thermia Genesis** | Modbus TCP | Selected field reads; complete module acceptance pending | [Development hub](modules/development/thermia-genesis/README.md) |
+
+Planned independent driver alpha releases are not yet published; the primary acceptance target is Home Assistant. Neither module is in the main distribution catalog. [Development index and release gates](modules/development/README.md).
 
 ## Download modules
 
@@ -97,7 +127,9 @@ Support is tied to a **specific protocol and firmware**, not merely a brand name
 | Roth Touchline PL, 8-channel 230V | Standalone ESPHome read-only monitoring of unused isolated heat-source relay; **no Modbus** | Manufacturer-documented output; hardware unverified |
 | Danfoss MCX programmable controllers | Optional RS485 Modbus RTU with application-exported, operator-supplied read-only point list | Hardware/program unknown; no automatic register map or writes |
 | DEVIreg 330 (+5...+45 C) | External 5 C setback, via separate correctly installed relay and per-zone HA price blueprint; **not Modbus** | Manufacturer-documented feature; hardware unverified |
-| Vallox, Siemens, Honeywell, NIBE, Uponor, Tosibox and others | Candidate integrations and/or site-specific maps | Research; not universal plug-and-play |
+| Vallox, Siemens, Honeywell, Uponor, Tosibox and others | Candidate integrations and/or site-specific maps | Research; not universal plug-and-play |
+
+For the NIBE and Thermia research tracks, see [Development modules](#development-modules). These tracks are not yet released integrations.
 
 For exact point maps, limitations and references, read the
 [engineering reference](docs/ENGINEERING_REFERENCE.md),
