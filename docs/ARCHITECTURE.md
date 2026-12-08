@@ -22,10 +22,23 @@
     blueprints/automation/openlvi/
     www/                       Optional Lovelace visualization
     esp32_s3/                  Microcontroller demo
-    modules/catalog.json       Package allowlist and status metadata
+    modules/catalog.json       Published package allowlist and status metadata
+    modules/development/       Development index (not packaged)
+      nibe-direct-usb/          NIBE development hub
+      thermia-genesis/          Thermia development hub
     tools/package_modules.py   Deterministic ZIPs and SHA256 manifest
     tools/sync_download_branches.py
     docs/                      Device and installation instructions
+
+## Product tracks and evidence
+
+- **OpenHVAC Bridge:** continuous building telemetry and Home Assistant integrations.
+- **OpenHVAC Service Studio:** standalone commissioning and diagnostics tools (development direction, not a released application).
+- **Research:** protocol evidence, firmware-specific observations, redacted fixtures and compatibility notes. Research evidence is not an installable driver.
+
+The [development index](../modules/development/README.md) tracks NIBE Direct USB and Thermia Genesis independently of the distribution allowlist. Code remains on the linked feature/research branches until reviewed. Never copy entire laboratory directories into a release ZIP.
+
+Alpha release tags are planned per module. The existing release workflow currently uses tags starting with v; independent module-tag publication must be implemented and verified before the planned tags can trigger it.
 
 ## Branch strategy
 
