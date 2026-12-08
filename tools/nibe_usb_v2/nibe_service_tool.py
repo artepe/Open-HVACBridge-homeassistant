@@ -4,6 +4,8 @@ import html
 import json
 from pathlib import Path
 
+from nibe_usb_live import decode
+
 
 def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -37,10 +39,31 @@ def report(database, sample):
         raw = sample["values"].get(address)
         factor = entry["scale_divisor"]
         confirmed = entry["usb_read_status"] == "observed_nonzero"
-        scaled = raw / factor if raw is not None and factor and confirmed else None
+        scaled = None
+        if raw is not None and factor and confirmed:
+            metadata = {"size": entry["data_type"], "factor": factor,
+                        "unit": entry["unit"], "title": entry["name"]}
+            try:
+                scaled = decode(raw, metadata)["value"]
+            except ValueError:
+                # A wire value outside the catalogue type stays available as raw evidence.
+                pass
         rows.append({**entry, "raw": raw, "scaled": scaled})
     return {"source": "historical_capture", "identity": sample.get("identity"),
             "version": sample.get("version"), "time": sample.get("time"), "registers": rows}
+
+
+def alarm_observations(path):
+    observations = []
+    with Path(path).open(encoding="utf-8") as lines:
+        for line in lines:
+            sample = json.loads(line)
+            value = sample["values"].get("45001")
+            if value is not None:
+                if type(value) is not int:
+                    raise ValueError("Alarm observation must be an integer")
+                observations.append({"time": sample["time"], "raw": value})
+    return {"source": "historical_register_45001", "observations": observations}
 
 
 def dashboard(data):
@@ -84,9 +107,13 @@ def main():
     diff = commands.add_parser("compare")
     diff.add_argument("before")
     diff.add_argument("after")
+    alarms = commands.add_parser("alarm-observations")
+    alarms.add_argument("samples_jsonl")
     args = parser.parse_args()
     if args.command == "compare":
         result = compare(snapshot(args.before), snapshot(args.after))
+    elif args.command == "alarm-observations":
+        result = alarm_observations(args.samples_jsonl)
     else:
         result = report(load(args.database), snapshot(args.snapshot))
         if args.html:
