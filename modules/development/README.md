@@ -7,6 +7,10 @@ This directory indexes vendor-driver development for the primary Home Assistant 
 | [NIBE Direct USB](nibe-direct-usb/README.md) | Home Assistant | nibe-direct-usb-v0.1.0-alpha.1 | One F1355-28, 9445R7: USB identity, selected register reads, S1 curve write and readback restoration |
 | [Thermia Genesis](thermia-genesis/README.md) | Home Assistant | thermia-genesis-v0.1.0-alpha.1 | Field Modbus reads on selected Genesis equipment; candidate module and simulator tests |
 
+## Verification status
+
+Both modules remain **Research** as complete Home Assistant integrations. Only specific field operations listed in the [Verified section](../../README.md#verified--physical-equipment) qualify for green labels. A simulator pass, address response or manufacturer register map is not equivalent to physical write verification or release readiness.
+
 ## Release lifecycle
 
 1. Research: record exact hardware, firmware and evidence.
