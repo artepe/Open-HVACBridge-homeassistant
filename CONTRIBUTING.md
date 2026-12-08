@@ -1,6 +1,6 @@
 # Contributing to Open HVAC
 
-Open HVAC welcomes Home Assistant developers, automation professionals
+OpenHVAC welcomes protocol developers, Home Assistant developers, automation professionals
 and owners of test equipment. All contributions should support independently
 maintainable, local-first modules.
 
@@ -9,8 +9,8 @@ maintainable, local-first modules.
 - Start changes in a **feature/** branch and open a pull request to **main**.
 - **download/** branches are generated module distributions; do not edit them.
 - Historical **stable/** branches represent pinned hardware-tested versions.
-- New modules must have their own device domain, documentation and status in
-  [modules/catalog.json](modules/catalog.json).
+- New distribution modules require documentation, review and explicit inclusion in
+  [modules/catalog.json](modules/catalog.json). Standalone protocol research need not use a Home Assistant domain.
 - The module ZIP workflow checks that distribution packages include only the
   explicitly approved source folders.
 
@@ -44,11 +44,11 @@ Tests do not certify physical HVAC safety or interoperability.
 
 ## Source map
 
-- custom_components/openlvi/ — experimental multi-vendor bridge.
+- custom_components/openlvi/ — retired experimental HA bridge; retain for compatibility and driver extraction.
 - custom_components/mango_tuya_local/ — independent LAN Tuya heat pump.
 - custom_components/ouman_eh800/ — legacy Ouman EH-800B USB.
-- blueprints/ and www/ — optional control templates and SCADA.
-- esp32_s3/ — independent hardware demo.
+- blueprints/ and www/ — historical control templates and SCADA.
+- esp32_s3/ — historical hardware demo.
 - modules/ — package catalog and distribution policies.
 - docs/ — detailed implementation, installation and warnings.
 

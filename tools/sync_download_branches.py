@@ -44,7 +44,7 @@ def github_api(repository: str, endpoint: str, token: str, method="GET", payload
 def distribution_readme(module: dict, source_sha: str, repo: str) -> str:
     return (
         f"# {module['name']}\n\n"
-        f"**Open HVAC / OpenLVI Bridge — isolated module download**\n\n"
+        f"**OpenHVAC — isolated module download**\n\n"
         f"{module['summary']}\n\n"
         f"**Validation:** {module['status']}  \n"
         f"**Module:** {module['slug']}  \n"
