@@ -6,7 +6,7 @@ ESP32-S3 dashboard prototype and setup documentation.
 
 **Validation:** experimental  
 **Module:** esp32-s3-ouman-demo  
-**Source commit:** 71b6ac3d654735f476dbd939f047b03b2d434b98
+**Source commit:** 97d5ceb93a470cfa1386bb33c46081649cc674c8
 
 ## Install
 
