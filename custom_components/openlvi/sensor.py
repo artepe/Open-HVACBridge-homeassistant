@@ -48,7 +48,7 @@ class OumanSensor(CoordinatorEntity, SensorEntity):
         if coordinator.config_entry.data.get("transport") in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
             if point.unit == "°C":
                 self._attr_device_class = SensorDeviceClass.TEMPERATURE
-            if point.unit in ("°C", "K", "rpm", "%", "kW", "Hz", "ppm"):
+            if point.unit in ("°C", "K", "rpm", "%", "kW", "Hz", "ppm") or point.key == "measured_cop":
                 self._attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
