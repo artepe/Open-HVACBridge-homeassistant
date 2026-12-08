@@ -229,6 +229,9 @@ class UsbDriver:
 
 def make_transport(hass, data):
     protocol = data[CONF_TRANSPORT]
+    if protocol in ("nibe_emmy_usb", "thermia_genesis_tcp"):
+        from .heatpump_transports import NibeEmmyDriver, ThermiaGenesisDriver
+        return NibeEmmyDriver(hass, data) if protocol == "nibe_emmy_usb" else ThermiaGenesisDriver(data)
     if protocol == "http":
         return HttpDriver(hass, data)
     if protocol == "usb":
