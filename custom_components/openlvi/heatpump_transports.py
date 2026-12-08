@@ -1,5 +1,6 @@
 """Native HA transport adapters. Experimental and strictly read-only."""
 import asyncio
+import array
 import fcntl
 import os
 import termios
@@ -17,6 +18,13 @@ from .heatpump_profiles import (
 _PORT_LOCK = threading.Lock()
 _ACTIVE_PORTS = set()
 _FAILED_PORTS = set()
+
+def set_rts(connection, enabled):
+    connection.rts = enabled
+    flags = array.array("i", [0])
+    fcntl.ioctl(connection.fileno(), termios.TIOCMGET, flags, True)
+    if bool(flags[0] & termios.TIOCM_RTS) != enabled:
+        raise ConnectionError("EMMY RTS state could not be verified")
 
 def nibe_session(port):
     """A bounded read-only transaction. Stop after any uncertain USB session."""
@@ -41,7 +49,7 @@ def nibe_session(port):
             fcntl.ioctl(s.fileno(), termios.TIOCEXCL)
             armed = True
             s.dtr = True
-            s.rts = True
+            set_rts(s, True)
             time.sleep(0.2)
             def exchange(payload):
                 if s.write(payload) != len(payload):
@@ -57,12 +65,21 @@ def nibe_session(port):
                 raise ValueError("Unexpected NIBE version tuple")
             if exchange(b"b\r\n") != b"1, version: 9445R7, F1355-28\r\n":
                 raise ValueError("Unexpected NIBE model or firmware")
-            cmd = b"RI " + b" ".join(str(p[2]).encode("ascii") for p in NIBE_POINTS) + b"\r\n"
-            return nibe_decode(exchange(cmd))
+            # Keep the original eight-register field batch and the separately
+            # verified curve query; combine only validated single-line replies.
+            cmd = b"RI " + b" ".join(str(p[2]).encode("ascii") for p in NIBE_POINTS[:-1]) + b"\r\n"
+            first = exchange(cmd)
+            curve = exchange(b"RI 47007\r\n")
+            import re
+            if not re.fullmatch(rb"-?[0-9]{1,10}(?: +-?[0-9]{1,10}){7} *\r\n", first):
+                raise ValueError("Invalid NIBE measurement batch")
+            if not re.fullmatch(rb"[0-9]{1,10} *\r\n", curve):
+                raise ValueError("Invalid NIBE curve reply")
+            return nibe_decode(first[:-2].rstrip() + b" " + curve)
         finally:
             try:
                 if armed:
-                    s.rts = False
+                    set_rts(s, False)
                     if s.write(b"\r\n") != 2:
                         raise ConnectionError("EMMY disarm write incomplete")
                     deadline = time.monotonic() + 1
