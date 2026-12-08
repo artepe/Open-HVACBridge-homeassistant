@@ -11,6 +11,8 @@ from .const import (
 )
 from .profiles import profile_for
 from .transport import make_transport
+from .heatpump_profiles import (NIBE_MODEL, NIBE_VERSION, THERMIA_MODEL, THERMIA_VERSION,
+                                NIBE_TRANSPORT, THERMIA_TRANSPORT, NEW_TRANSPORTS)
 from .ai_guide import (CONF_AI_URL, CONF_AI_MODEL, CONF_AI_AUTO,
                        DEFAULT_MODEL, validate_local_ai_url, validate_model)
 
@@ -37,6 +39,12 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             self._data.update(user_input)
             model = self._data[CONF_MODEL]
+            if (self._data[CONF_VENDOR], model) in (("NIBE", NIBE_MODEL), ("Thermia", THERMIA_MODEL)):
+                is_nibe = self._data[CONF_VENDOR] == "NIBE"
+                self._data[CONF_TRANSPORT] = NIBE_TRANSPORT if is_nibe else THERMIA_TRANSPORT
+                self._data[CONF_FIRMWARE] = NIBE_VERSION if is_nibe else THERMIA_VERSION
+                self._data[CONF_ALLOW_WRITES] = False
+                return await self.async_step_connection()
             if self._data[CONF_VENDOR] == "Ouman" and model in ("EH-800", "EH-800B"):
                 self._data[CONF_TRANSPORT] = "http" if model == "EH-800" else "usb"
                 return await self.async_step_connection()
@@ -106,6 +114,14 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 elif kind == "http" and not str(trial[CONF_URL]).startswith("http://"):
                     raise ValueError("EH-800 requires a local http:// URL")
+                if kind in NEW_TRANSPORTS:
+                    # Reject duplicates before opening a physical connection.
+                    from .heatpump_connections import connection_key
+                    key = await self.hass.async_add_executor_job(connection_key, trial)
+                    for existing in self.hass.config_entries.async_entries(DOMAIN):
+                        other = await self.hass.async_add_executor_job(connection_key, existing.data)
+                        if key == other:
+                            return self.async_abort(reason="already_configured")
                 # Connection check is read-only. Never write to a device here.
                 driver = make_transport(self.hass, trial)
                 try:
@@ -136,6 +152,17 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_USERNAME): str,
                 vol.Required(CONF_PASSWORD): selector.TextSelector(
                     selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
+            }
+        elif kind == NIBE_TRANSPORT:
+            schema = {
+                vol.Required(CONF_PORT): str,
+                vol.Required("lab_confirm", default=False): bool,
+            }
+        elif kind == THERMIA_TRANSPORT:
+            schema = {
+                vol.Required(CONF_HOST): str,
+                vol.Required(CONF_PORT, default=502): vol.All(vol.Coerce(int), vol.Range(min=1, max=65535)),
+                vol.Required(CONF_UNIT_ID, default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=247)),
             }
         elif kind == "usb":
             schema = {
