@@ -1,0 +1,378 @@
+<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open HVAC Service Pro</title><style>
+:root{color-scheme:dark;--bg:#0b111c;--panel:#131e2d;--line:#26374a;--muted:#9cacc1;--fg:#e4edf7;--cyan:#59d9d4;--orange:#ffb564;--red:#ff7f87}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{padding:24px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:23px;margin:0 0 5px;letter-spacing:1px}h2{font-size:16px;margin:0 0 14px}small,.muted{color:var(--muted)}main{max-width:1550px;margin:auto;padding:20px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}aside,section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}aside{align-self:start} details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}summary{cursor:pointer;font-weight:600} .inventory{padding-left:0;list-style:none} .inventory button{text-align:left;overflow-wrap:anywhere}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,select,button{width:100%;font:inherit;border:1px solid var(--line);background:#0b1421;color:var(--fg);border-radius:8px;padding:10px}input[type=checkbox]{width:auto;margin:0 6px 0 0}button{cursor:pointer;background:#22374a;font-weight:600;margin-top:8px}button.primary{background:#16746f;border-color:#238d87}button.danger{background:#6f3a30;border-color:#a65a45}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.2)}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}.content{display:grid;gap:16px;min-width:0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{border:1px solid var(--line);padding:12px;border-radius:10px;min-width:0}.value{font-size:23px;font-weight:650;margin:8px 0;color:var(--cyan);font-variant-numeric:tabular-nums}.value small{font-size:11px}.split{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}.pill{border:1px solid var(--line);border-radius:100px;padding:8px 12px;color:var(--cyan);font-size:12px;white-space:nowrap}svg{display:block;width:100%;height:auto}.pipe{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.flow{stroke-dasharray:10 12;animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-44}}.notice{border-left:3px solid #71829a;padding:9px 12px;background:#0d1724;margin:8px 0;border-radius:5px;line-height:1.5}.warn{border-color:var(--orange)}.alarm{border-color:var(--red)}.tablewrap{overflow:auto;max-height:430px}table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}th,td{padding:9px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--panel);color:var(--muted)}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--bg);padding:12px;border-radius:8px}#msg{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--orange);line-height:1.4;margin-top:10px}#identity{overflow-wrap:anywhere}.sub{margin-top:12px}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{width:auto;margin:0}.tabs button.active{border-color:var(--cyan);color:var(--cyan)}@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static}.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+</style><link rel="stylesheet" href="/engineering.css"></head><body><header><div><h1>OPEN HVAC <span style="color:var(--cyan)">SERVICE PRO</span></h1><small>Paikallinen huoltotyökalu · 0.4 · Parameter Engineering</small></div><div class="pill" id="status">EI YHTEYTTÄ</div></header><main><aside><h2>Yhteys laitteeseen</h2><label>Laite / protokolla</label><select id="mode"><option value="demo">Simulaatio (ei laitetta)</option><option value="ouman">Ouman EH-800 · USB</option><option value="thermia">Thermia Genesis 12/14 · TCP</option><option value="nibe_tcp">NIBE S-sarja · Modbus TCP</option><option value="nibe">NIBE F1355-28 · EMMY USB</option><option value="tcp">Yleinen Modbus TCP · RJ45</option><option value="mango">Mango R290 · Modbus Mirror / HA / Modbus TCP</option><option value="waveshare">Waveshare / USR-IOT · Modbus TCP</option><option value="rtu">Yleinen Modbus RTU · USB RS485</option></select><div id="mangoConnection" class="hidden">
+<label for="mangoTransport">Mango-yhteystapa</label><select id="mangoTransport">
+<option value="ha">Home Assistant WebSocket</option><option value="mirror">Modbus Mirror HTTP</option><option value="modbus">Suora Modbus TCP</option></select>
+<div id="mangoMirror"><label for="mirrorURL">Peilin snapshot-osoite</label>
+<input id="mirrorURL" type="url" autocomplete="off" placeholder="http://mirror.local:1503/snapshot">
+<p class="muted">Koko mittausotos 5 sekunnin välein.</p></div>
+<div id="mangoHA"><label for="haURL">Home Assistantin osoite</label>
+<input id="haURL" placeholder="http://homeassistant.local:8123" autocomplete="off">
+<label for="haToken">Pitkäikäinen käyttöoikeustunnus</label>
+<input id="haToken" type="password" autocomplete="off"><label for="gridPower">Koko lämpöpumpun mitattu sähköteho (valinnainen)</label><input id="gridPower" autocomplete="off" placeholder="sensor.heat_pump_power"><label for="liquidTemp">Lauhduttimen jälkeinen nesteputki (valinnainen)</label><input id="liquidTemp" autocomplete="off" placeholder="sensor.refrigerant_liquid_temperature"></div>
+<p id="mangoTCP" class="muted hidden">FC04 ja FC02 · 5 s · 3 uusintaa · 1 ms viestiväli. Käytä suoraa lukua, kun väylä on tämän istunnon käytössä.</p>
+</div><div id="nibeModelBox" class="hidden"><label for="nibeModel">NIBE S-malli</label><select id="nibeModel"><option>S1155</option><option>S1255</option><option>S1156</option><option>S1256</option></select></div><div id="network"><label>IP / host</label><input id="host" placeholder="Laitteen IP"><div class="row"><div><label>Portti</label><input id="port" type="number" value="502"></div><div><label>Unit ID</label><input id="unit" type="number" value="1"></div></div></div><div id="serialbox"><label>USB-portti (NIBE: tyhjä = tunnistus)</label><input id="serial" list="ports" placeholder="/dev/cu.usbmodem…"><datalist id="ports"></datalist><button id="refreshports">Tunnista USB- ja sarjaportit</button><ul id="usbresults" class="inventory"></ul><div id="rtuopts" class="row"><div><label>Baud</label><input id="baud" type="number" value="9600"></div><div><label>Pariteetti</label><select id="parity"><option>N</option><option>E</option><option>O</option></select></div><div><label>Stop</label><select id="stopbits"><option>1</option><option>2</option></select></div></div><label id="rtuunitlabel">RTU Unit ID</label><input id="rtuunit" type="number" value="1"></div><div id="rawopts"><label>Lukufunktio</label><select id="fc"><option value="4">FC04 Input registers</option><option value="3">FC03 Holding registers</option><option value="2">FC02 Discrete inputs</option><option value="1">FC01 Coils</option></select><div class="row"><div><label>0-pohjainen osoite</label><input id="address" type="number" value="0"></div><div><label>Määrä (1–16)</label><input id="count" type="number" value="1"></div></div></div><label id="intervalLabel" for="interval">Kierrosten välinen tauko (s)</label><input id="interval" type="number" value="10" min="5" max="120"><label><input type="checkbox" id="authorized">Minulla on lupa kytkeytyä tähän laitteeseen. Ymmärrän USB-huoltotilan riskit.</label><button class="primary" id="connect">Yhdistä / aloita</button><button id="disconnect">Pysäytä yhteys</button><div id="msg" role="status"></div>
+<details><summary>Yhteysprofiilit</summary>
+<label for="profiles">Tallennetut profiilit</label><select id="profiles"><option value="">Valitse profiili</option></select>
+<div class="row"><button id="loadprofile">Lataa</button><button id="deleteprofile">Poista</button></div>
+<label for="profilename">Profiilin nimi</label><input id="profilename" maxlength="80">
+<button id="saveprofile">Tallenna nykyiset asetukset</button>
+<p class="muted">Lataaminen ei avaa yhteyttä. Käyttöoikeus vahvistetaan erikseen.</p>
+</details>
+<details><summary>Yhteysdiagnostiikka ja laitehaku</summary>
+<button id="tcpcheck" class="hidden">Testaa TCP-yhteys ilman Modbus-kyselyä</button>
+<button id="checkconnection">Testaa valittu yhteys</button>
+<button id="findlan">Etsi lähiverkon laitteita</button>
+<p class="muted">Passiivinen IPv4-haku macOS:n ARP-välimuistista. Verkkonaapurin löytyminen ei varmista Modbus-tukea.</p>
+<ul id="lanresults" class="inventory"></ul></details><p class="muted" style="font-size:12px;line-height:1.5">Vain paikallinen käyttö. Thermia ja Modbus päivittyvät kierroksittain. NIBE USB on yksi mittausotos; jatkuvaa pollingia ei ole varmennettu.</p><hr style="border:0;border-top:1px solid var(--line)"><h2>Istunnon tiedot</h2><p id="identity" class="muted">Ei laitetta</p><p id="stamp" class="muted">Ei näytettä</p><button id="export">Vie istunnon CSV</button><button id="waveRead" class="hidden">Lue kerran</button><div id="waveExports" class="hidden"><button id="waveCSV">Vie Waveshare CSV</button><button id="waveJSON">Vie Waveshare JSON</button></div><button id="audit">Vie kirjoitusloki</button></aside><div class="content"><section id="engineering">
+<details id="engineeringDetails">
+<summary>Parameter Engineering</summary>
+<div class="pe-controls">
+<label>Profiili<select id="peProfile">
+<option value="mango">Mango Energy R290 · 770 Tuya-parametria</option>
+<option value="nibe">NIBE F1355-28 · EMMY USB</option>
+<option value="nibe_tcp">NIBE S-sarja · Modbus TCP</option>
+<option value="thermia">Thermia Genesis</option>
+<option value="ouman">Ouman EH-800B · USB</option>
+</select></label>
+<label id="peFirmwareLabel" hidden>Kartta<select id="peFirmware"></select></label>
+<label>Kategoria<select id="peCategory"></select></label>
+<label>Haku<input id="peFilter" type="search" placeholder="Nimi, kuvaus tai osoite"></label>
+</div>
+<div class="pe-actions">
+<label><input id="peFavorites" type="checkbox"> Suosikit</label>
+<label><input id="peOnlyChanged" type="checkbox"> Muuttuneet</label>
+<button id="peRefresh">Päivitä arvot</button>
+</div>
+<details id="peTuya">
+<summary>Lue Tuya 3.5 -kategoria</summary>
+<div class="pe-controls">
+<label>Isäntä<input id="tuyaHost" autocomplete="off"></label>
+<label>Laitetunnus<input id="tuyaId" autocomplete="off"></label>
+<label>Paikallinen avain<input id="tuyaKey" type="password" autocomplete="off"></label>
+</div>
+<label><input id="tuyaAuthorized" type="checkbox"> Olen valtuutettu lukemaan tätä laitetta</label>
+<button id="tuyaRead">Lue valittu kategoria</button>
+</details>
+<div class="pe-actions">
+<label>Varmuuskopion nimi<input id="peBackupName" maxlength="80"></label>
+<button id="peBackup">Tallenna luetut arvot</button>
+<label>Vertailupohja<select id="peCompare"></select></label>
+</div>
+<p id="peStatus" role="status" class="muted"></p>
+<div class="pe-table tablewrap">
+<table><thead><tr><th>Suosikki</th><th>Parametri ja kuvaus</th><th>Osoite</th><th>Nykyinen</th><th>Ehdotettu</th><th>Tyyppi ja rajat</th><th>Oikeus</th><th>Laite ja näyttö</th><th>Viimeksi luettu</th></tr></thead><tbody id="peRows"></tbody></table>
+</div>
+<details id="peNibe" hidden>
+<summary>F1355-28 · hyväksytty lämpökäyrän muutos</summary>
+<p>Vaatii päättyneen USB-otoksen, yhden muutoksen hyväksynnän ja takaisinluennan.</p>
+<div class="pe-controls">
+<label>Laitetunniste kirjoitusoikeuden aktivointiin<input id="peArmText" placeholder="F1355-28 / 9445R7" autocomplete="off"></label>
+<label>Odotettu arvo<input id="peExpected" type="number" min="6" max="7"></label>
+<label>Ehdotettu arvo<input id="peTarget" type="number" min="6" max="7"></label>
+</div>
+<div class="pe-actions"><button id="peArm">Aktivoi laitteelle</button><button id="pePreview">Esikatsele</button>
+<label>Vahvistus<input id="peConfirm" placeholder="APPLY" autocomplete="off"></label>
+<button class="danger" id="peApply" disabled>Hyväksy ja kirjoita</button></div>
+<p id="pePlan" role="status"></p>
+</details>
+<details id="peThermia" hidden>
+<summary>Genesis 12 · lämpökäyrän simulointi</summary>
+<p>Simuloitu käyrä 24 / 28 / 32 / 36 / 40 / 44 / 48 °C. Fyysinen Modbus TCP on vain luku.</p>
+<div class="pe-controls">
+<label>Piste<input id="simPoint" type="number" value="4" min="1" max="7"></label>
+<label>Odotettu °C<input id="simExpected" type="number" value="36" step="0.01"></label>
+<label>Ehdotettu °C<input id="simTarget" type="number" value="36.5" step="0.01"></label>
+<label>Kohteen min °C<input id="simMin" type="number" value="20"></label>
+<label>Kohteen max °C<input id="simMax" type="number" value="55"></label>
+</div>
+<button id="peSimulate">Simuloi ja lue takaisin</button><p id="peSimResult" role="status"></p>
+</details>
+<details>
+<summary>Muutoshistoria ja palautus</summary>
+<div class="tablewrap"><table><thead><tr><th>Aika</th><th>Laite</th><th>Parametri</th><th>Muutos</th><th>Tulos</th><th>Palautus</th></tr></thead><tbody id="peChanges"></tbody></table></div>
+</details>
+</details>
+</section>
+<section>
+<details id="serviceHistory">
+<summary>Huoltohistoria ja raportit</summary>
+<div class="pe-controls">
+<label>Asiakas<input id="serviceCustomer" maxlength="100"></label>
+<label>Laite<input id="serviceDevice" maxlength="100"></label>
+<label>Huoltomerkintä<input id="serviceNote" maxlength="300"></label>
+</div>
+<div class="pe-actions">
+<button id="saveService">Kirjaa istunto</button><button id="reloadService">Päivitä historia</button>
+<button id="exportJson">Vie JSON</button><button id="printService">Tulosta / PDF</button>
+</div>
+<p id="serviceStatus" class="muted" role="status"></p><ul id="serviceEvents"></ul><ul id="serviceLog"></ul>
+</details>
+</section>
+<section id="wavePanel" class="hidden">
+<h2>Waveshare / USR-IOT</h2>
+<p id="waveStatus" role="status"></p>
+<p class="muted">Passiivinen yhteys näyttää laitteelta tähän TCP-yhteyteen saapuvat kehykset. Parittoman kehyksen rekisteriosoite on tuntematon. Kertaluku edellyttää, että passiivinen istunto on pysäytetty.</p>
+<h3>Rekisterit ja bitit</h3>
+<p id="waveRegistersMessage" class="muted"></p>
+<div class="tablewrap"><table><thead><tr><th>Osoite</th><th>Arvo</th><th>Alkuperä</th></tr></thead><tbody id="waveRegisters"></tbody></table></div>
+<h3>Modbus TCP -kehykset</h3>
+<div class="tablewrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Aika</th><th>Yhteys</th><th>Suunta</th><th>Transaction ID</th><th>Unit ID</th><th>FC</th><th>Yhdistäminen</th><th>Heksadata</th></tr></thead><tbody id="waveFrames"></tbody></table></div>
+</section><div id="mangoPanel" class="hidden">
+<section><div class="row"><h2>Mango R290</h2><span id="mangoSource" class="muted"></span></div>
+<p id="mangoStatus" role="status" class="muted"></p><div class="cards" id="mangoOverview"></div></section>
+<div class="split"><section><h2>Kylmäpiiri</h2><svg viewBox="0 0 500 320" aria-label="Kylmäpiirin kaaviokuva"><rect width="500" height="320" rx="12" fill="#0c1624"/><path class="pipe" d="M250 85V42H395V115" stroke="#e88a68"/><path class="pipe" d="M395 165V266H272" stroke="#e9b468"/><path class="pipe" d="M228 266H105V165" stroke="#5d9de2"/><path class="pipe" d="M105 115V42H250V85" stroke="#5d9de2"/><g id="mango_flow" opacity="0"><path class="pipe flow" d="M250 85V42H395V115M395 165V266H272M228 266H105V165M105 115V42H250V85" stroke="#fff" opacity=".55"/></g><g fill="#26394c" stroke="#7086a1" stroke-width="2"><circle cx="250" cy="100" r="29"/><rect x="72" y="113" width="66" height="57" rx="8"/><rect x="362" y="113" width="66" height="57" rx="8"/><path d="M228 252L272 280V252L228 280Z"/></g><g fill="#e4edf7" font-size="13" text-anchor="middle"><text x="250" y="145">Kompressori</text><text x="250" y="163" id="mango_rpm" fill="#59d9d4">—</text><text x="105" y="195">Höyrystin</text><text x="105" y="216" id="mango_evap" fill="#80b6f7">—</text><text x="395" y="195">Lauhdutin</text><text x="395" y="216" id="mango_bubble" fill="#ffb564">—</text><text x="250" y="302" id="mango_eev">EEV —</text><text x="105" y="28" id="mango_low_pressure">—</text><text x="395" y="28" id="mango_high_pressure">—</text></g></svg>
+<div class="cards" id="mangoCircuit"></div></section>
+<section><h2>Hälytykset</h2><div id="mangoAlarmSummary" role="status"></div>
+<div class="tablewrap"><table><thead><tr><th>Signaali</th><th>Tila / koodi</th></tr></thead><tbody id="mangoAlarms"></tbody></table></div></section></div>
+<div class="split"><section><h2>Kompressori ja invertteri</h2><div class="cards" id="mangoDrive"></div></section>
+<section><h2>Vesipuoli</h2><div class="cards" id="mangoWater"></div></section></div>
+<section id="mangoFanSection"><h2>Puhaltimet</h2><div class="cards" id="mangoFans"></div></section>
+<section id="mangoTrendSection"><h2>Mittaus- ja diagnostiikkahistoria</h2>
+<label for="mangoTrend">Mittaus tai laskentatulos</label><select id="mangoTrend"></select>
+<svg id="mangoChart" viewBox="0 0 900 190" role="img" aria-label="Valitun Mango-mittauksen kuvaaja"></svg>
+<p id="mangoChartInfo" class="muted"></p></section>
+<section><div class="row"><h2>Rekisteriprofiili</h2><input id="mangoFilter" type="search" aria-label="Suodata Mango-rekistereitä" placeholder="Nimi, tunniste tai osoite"></div>
+<details><summary>Päällekkäisyydet ja tulkinnanvaraiset nimet</summary><ul id="mangoNotes"></ul></details>
+<div class="tablewrap"><table><thead><tr><th>Signaali</th><th>Arvo</th><th>Osoite</th><th>Tyyppi / kerroin</th><th>Raaka</th><th>Raportoitu</th><th>Laatu / syy</th><th>Peilin laatu</th><th>Havaittu tila</th></tr></thead><tbody id="mangoRegs"></tbody></table></div></section>
+</div><div id="processContent"><section><div class="row"><h2>Lämpöpumpun prosessi</h2><span style="text-align:right" id="source" class="muted">Ei dataa</span></div><div class="cards" id="metrics"></div></section><div class="split"><section><h2>Kylmäpiiri · kaaviokuva</h2><svg viewBox="0 0 500 320" aria-label="Kylmäpiirin kaaviokuva"><rect width="500" height="320" rx="12" fill="#0c1624"/><path class="pipe" d="M250 85V42H395V115" stroke="#e88a68"/><path class="pipe" d="M395 165V266H272" stroke="#e9b468"/><path class="pipe" d="M228 266H105V165" stroke="#5d9de2"/><path class="pipe" d="M105 115V42H250V85" stroke="#5d9de2"/><g id="flow" opacity="0"><path class="pipe flow" d="M250 85V42H395V115M395 165V266H272M228 266H105V165M105 115V42H250V85" stroke="#fff" opacity=".55"/></g><g fill="#26394c" stroke="#7086a1" stroke-width="2"><circle cx="250" cy="100" r="29"/><rect x="72" y="113" width="66" height="57" rx="8"/><rect x="362" y="113" width="66" height="57" rx="8"/><path d="M228 252L272 280V252L228 280Z"/></g><g fill="#e4edf7" font-size="13" text-anchor="middle"><text x="250" y="145">Kompressori</text><text x="250" y="163" id="s_rpm" fill="#59d9d4">—</text><text x="105" y="195">Höyrystin</text><text x="105" y="216" id="s_evap" fill="#80b6f7">—</text><text x="395" y="195">Lauhdutin</text><text x="395" y="216" id="s_bubble" fill="#ffb564">—</text><text x="250" y="302" id="s_eev">EEV —</text><text x="105" y="28" id="s_low_pressure">—</text><text x="395" y="28" id="s_high_pressure">—</text></g></svg><p class="muted" style="font-size:12px">Kaavio ei kuvaa tarkkaa laitemallin putkistoa. Mittausarvoja ei täytetä arvauksilla.</p></section><section><h2>Hälytykset ja huomiot</h2><div id="findings"><div class="notice">Aloita yhteys tai simulaatio.</div></div><h2 class="sub">Johdetut mittausarvot</h2><div id="derived" class="muted">Ei mittauksia</div><p class="muted" style="font-size:12px">Sääntöpohjainen analyysi. Ei kylmäainemassan arviota eikä automaattista vikadiagnoosia.</p></section></div><section><div class="row"><h2>Mittauskäyrä</h2><select id="trend" aria-label="Valitse trendi"></select></div><svg id="chart" viewBox="0 0 900 190" aria-label="Mittausarvon trendi"></svg><small id="chartinfo">Ei näytteitä</small></section><section><div class="row"><h2>Rekisterit ja mittaukset</h2><input id="filter" type="search" placeholder="Suodata nimeä, osoitetta…"></div><div class="tablewrap"><table><thead><tr><th>Signaali</th><th>Arvo</th><th>Osoite</th><th>Raaka</th><th>Laatu</th></tr></thead><tbody id="regs"></tbody></table></div></section></div></div></main><script>
+const token='__TOKEN__', $=id=>document.getElementById(id);let state={},pending=null, busy=false;const fmt=(v,u='')=>v===null||v===undefined?'—':Number(v).toLocaleString('fi-FI',{maximumFractionDigits:2})+(u?' '+u:'');const val=id=>$(id).value;const num=id=>{if(val(id).trim()==='')throw Error('Täytä '+id);return Number(val(id))};const show=(id,b)=>$(id).classList.toggle('hidden',!b);function clearPlan(){if(typeof window.resetParameterPlan==='function')window.resetParameterPlan()}async function api(path,body){let opt={headers:{'X-OpenHVAC-Token':token}};if(body!==undefined){opt.method='POST';opt.headers['Content-Type']='application/json';opt.body=JSON.stringify(body)}const r=await fetch(path,opt), d=await r.json();if(!r.ok)throw Error(d.error||r.status);return d}async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){$('msg').textContent=e.message}finally{busy=false}}function mode(){let m=val('mode');const mango=m==='mango', transport=val('mangoTransport'), mirror=mango&&transport==='mirror';const network=['tcp','thermia','nibe_tcp','waveshare'].includes(m)||(mango&&transport==='modbus');
+show('mangoConnection',mango);show('mangoHA',transport==='ha');show('mangoTCP',transport==='modbus');show('mangoMirror',mirror);show('intervalLabel',!mirror);show('interval',!mirror);
+show('nibeModelBox',m==='nibe_tcp');show('network',network);show('tcpcheck',network);show('checkconnection',!network&&!mango);show('waveRead',m==='waveshare');$('connect').textContent=m==='waveshare'?'Aloita passiivinen kuuntelu':'Yhdistä / aloita';show('serialbox',m==='nibe'||m==='rtu'||m==='ouman');['rtuopts','rtuunitlabel','rtuunit'].forEach(id=>show(id,m==='rtu'));show('rawopts',['tcp','rtu','waveshare'].includes(m));clearPlan()}$('mode').onchange=()=>{mode()};mode();$('connect').onclick=()=>action(async()=>{clearPlan();const m=val('mode');if(m!=='demo'&&!$('authorized').checked)throw Error('Vahvista käyttöoikeus');const d=settings();if(m==='mango'&&d.transport==='ha')d.ha_token=val('haToken');$('msg').textContent=(await api('/api/connect',d)).message;if(d.ha_token)$('haToken').value=''});$('disconnect').onclick=()=>action(async()=>{clearPlan();$('msg').textContent=(await api('/api/disconnect',{})).message});async function download(path,name){let r=await fetch(path,{headers:{'X-OpenHVAC-Token':token}});if(!r.ok)throw Error('Vienti epäonnistui');let a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('export').onclick=()=>action(()=>download('/api/export','openhvac-session.csv'));$('audit').onclick=()=>action(()=>download('/api/audit','openhvac-write-audit.jsonl'));
+$('waveRead').onclick=()=>action(async()=>{
+    if(val('mode')!=='waveshare')return;
+    $('msg').textContent=(await api('/api/waveshare/read',settings())).message;
+});
+$('waveCSV').onclick=()=>action(()=>download('/api/waveshare.csv','openhvac-waveshare.csv'));
+$('waveJSON').onclick=()=>action(()=>download('/api/waveshare.json','openhvac-waveshare.json'));
+
+function renderWaveshare(s) {
+    const wave=s.waveshare;
+    show('wavePanel',!!wave&&!mangoVisible(s));
+    show('processContent',!wave&&!mangoVisible(s));
+    show('waveExports',!!wave);
+    show('export',!wave);
+    $('waveRead').disabled=!!s.connected;
+    if(!wave)return;
+    const labels={connecting:'Yhdistetään',connected:'TCP yhdistetty',idle:'TCP yhdistetty · odotetaan kehyksiä',
+        traffic_resumed:'TCP yhdistetty · kehyksiä vastaanotettu',reconnecting:'Uusi yhteysyritys',
+        read:'Kertaluku vastaanotettu',complete:'Kertaluku valmis · TCP suljettu',error:wave.code||'Virhe',stopped:'Pysäytetty'};
+    const status=labels[wave.status]||wave.status;
+    $('status').textContent=status.toUpperCase();
+    $('waveStatus').textContent=[status,wave.peer,wave.stage,wave.status!=='error'?wave.code:'',wave.delay?wave.delay+' s kuluttua':'',wave.message,
+        wave.last_frame?'Viimeisin kehys '+new Date(wave.last_frame*1000).toLocaleTimeString('fi-FI'):''].filter(Boolean).join(' · ');
+    $('identity').textContent='Waveshare / USR-IOT · Research';
+    $('waveRegistersMessage').textContent=s.rows.length
+        ?'Laitteelta vastaanotetut raaka-arvot, jotka täsmäsivät kertalukupyyntöön. Rekisterikartan tulkinta on avoin.'
+        :'Ei osoitteeseen yhdistettyjä arvoja. Passiivisen kehyksen arvon alkuperä on tuntematon.';
+    function makeRow(cells) {
+        const tr=document.createElement('tr');
+        tr.append(...cells.map(value=>text('td',value??'—')));
+        return tr;
+    }
+    $('waveRegisters').replaceChildren(...s.rows.map(r=>makeRow([r.key,r.value,'Laitteen vastaus · pyyntöön täsmännyt'])));
+    const matches={unpaired:'Tuntematon · pariton',foreign:'Tuntematon · vieras',request:'Oma pyyntö',matched_header:'Otsake täsmäsi'};
+    $('waveFrames').replaceChildren(...[...wave.frames].reverse().map(f=>makeRow([
+        new Date(f.time*1000).toLocaleTimeString('fi-FI'),f.connection,f.direction?.toUpperCase(),f.tid,f.unit,
+        f.fc==null?null:'0x'+f.fc.toString(16).padStart(2,'0'),matches[f.match]||'Tuntematon · virheellinen kehys',f.raw])));
+}
+function text(el,txt,cls){let n=document.createElement(el);n.textContent=txt;if(cls)n.className=cls;return n}function regs(){let filter=val('filter').toLowerCase();$('regs').replaceChildren(...(state.rows||[]).filter(r=>JSON.stringify(r).toLowerCase().includes(filter)).map(r=>{let tr=document.createElement('tr');[r.label,fmt(r.value,r.unit),r.address,r.raw??'—',r.quality].forEach(v=>tr.append(text('td',v)));return tr}))}$('filter').oninput=regs;function chart(select='trend', plot='chart', info='chartinfo'){let key=val(select), p=(state.history||[]).map(h=>[h.time,typeof h.values[key]==='boolean'?Number(h.values[key]):h.values[key]]), good=p.filter(v=>Number.isFinite(v[1])),svg=$(plot);svg.replaceChildren();if(!good.length){$(info).textContent='Ei näytteitä';return}const ns='http://www.w3.org/2000/svg', add=(tag,attrs,t)=>{let n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(t!==undefined)n.textContent=t;svg.append(n);return n};let min=Math.min(...good.map(x=>x[1])),max=Math.max(...good.map(x=>x[1])),lo=min===max?min-1:min,hi=min===max?max+1:max,t0=p[0][0],t1=p.at(-1)[0];const X=t=>65+(t-t0)/(t1-t0||1)*810,Y=v=>160-(v-lo)/(hi-lo)*140;for(let i=0;i<5;i++){let y=20+i*35;add('line',{x1:65,x2:875,y1:y,y2:y,stroke:'#26374a'});add('text',{x:55,y:y+4,'text-anchor':'end',fill:'#9cacc1','font-size':11},fmt(hi-(hi-lo)*i/4))}let path='',move=true;let previousTime=null;for(let [t,v] of p){if(!Number.isFinite(v)){move=true;continue}if(select==='mangoTrend'&&previousTime!==null&&t-previousTime>7.5)move=true;previousTime=t;path+=(move?'M':'L')+X(t)+' '+Y(v)+' ';move=false}add('path',{d:path,stroke:'#59d9d4','stroke-width':2.5,fill:'none'});if(select==='mangoTrend'){for(const t of new Set([t0,t1]))add('text',{x:X(t),y:181,'text-anchor':t===t0?'start':'end',fill:'#9cacc1','font-size':11},new Date(t*1000).toLocaleTimeString('fi-FI'))}let last=good.at(-1);add('circle',{cx:X(last[0]),cy:Y(last[1]),r:4,fill:'#59d9d4'});$(info).textContent=good.length+' näytettä · min '+fmt(min)+' · max '+fmt(max)+' · viimeisin '+fmt(last[1])} $('trend').onchange=()=>chart();
+function settings() {
+    const m=val('mode');
+    return {mode:m,...(m==='nibe_tcp'?{model:val('nibeModel')}:{}),...(m==='mango'?{transport:val('mangoTransport'),ha_url:val('haURL'),grid_power_entity:val('gridPower'),liquid_temperature_entity:val('liquidTemp'),mirror_url:val('mirrorURL')}:{}),host:val('host'),port:num('port'),unit:m==='rtu'?num('rtuunit'):num('unit'),serial:val('serial'),baud:num('baud'),parity:val('parity'),stopbits:num('stopbits'),interval:num('interval'),fc:num('fc'),address:num('address'),count:num('count'),authorized:$('authorized').checked};
+}
+function resetAuthorization() {
+    $('authorized').checked=false;
+    clearPlan();
+}
+const profileFields=['mode','host','port','serial','baud','parity','stopbits','interval','fc','address','count'];
+for(const field of [...profileFields,'unit','rtuunit'])
+    $(field).addEventListener('change',resetAuthorization);
+let savedProfiles=[];
+function updateProfiles(data, selected=val('profiles')) {
+    savedProfiles=data.profiles;
+    $('profiles').replaceChildren(new Option('Valitse profiili',''),
+        ...savedProfiles.map(p=>new Option(p.name,p.name)));
+    $('profiles').value=savedProfiles.some(p=>p.name===selected)?selected:'';
+}
+$('saveprofile').onclick=()=>action(async()=>{
+    const name=val('profilename').trim();
+    if(savedProfiles.some(p=>p.name===name) && !window.confirm('Korvataanko profiili '+name+'?'))return;
+    updateProfiles(await api('/api/profiles/save',{name,config:settings()}),name);
+    $('msg').textContent='Profiili tallennettu.';
+});
+$('loadprofile').onclick=()=>action(()=>{
+    const p=savedProfiles.find(p=>p.name===val('profiles'));
+    if(!p)throw Error('Valitse profiili');
+    for(const field of profileFields)$(field).value=p.config[field];
+    $(p.config.mode==='rtu'?'rtuunit':'unit').value=p.config.unit;
+    if(p.config.mode==='nibe_tcp')$('nibeModel').value=p.config.model;
+    if(p.config.mode==='mango'){
+        $('mangoTransport').value=p.config.transport||'ha';
+        if(p.config.ha_url)$('haURL').value=p.config.ha_url;
+        $('gridPower').value=p.config.grid_power_entity||'';
+        $('liquidTemp').value=p.config.liquid_temperature_entity||'';
+        if(p.config.mirror_url)$('mirrorURL').value=p.config.mirror_url;
+        $('haToken').value='';
+    }
+    $('profilename').value=p.name;
+    mode();
+    resetAuthorization();
+    $('msg').textContent='Profiili ladattu.';
+});
+$('deleteprofile').onclick=()=>action(async()=>{
+    const name=val('profiles');
+    if(!name)throw Error('Valitse profiili');
+    if(!window.confirm('Poistetaanko profiili '+name+'?'))return;
+    updateProfiles(await api('/api/profiles/delete',{name}));
+    if(val('profilename')===name)$('profilename').value='';
+    $('msg').textContent='Profiili poistettu.';
+});
+$('tcpcheck').onclick=()=>action(async()=>{
+    const d=await api('/api/tcp-check',{host:val('host'),port:num('port'),authorized:$('authorized').checked});
+    $('msg').textContent=[d.stage,d.code,d.message].filter(Boolean).join(' · ');
+});
+$('checkconnection').onclick=()=>action(async()=>{
+    const d=await api('/api/connection-check',settings());
+    $('msg').textContent=[d.stage,d.code,d.message].filter(Boolean).join(' · ');
+});
+function inventoryRow(label, choose) {
+    const item=document.createElement('li'), button=text('button',label);
+    button.onclick=choose;
+    item.append(button);
+    return item;
+}
+$('findlan').onclick=()=>action(async()=>{
+    const d=await api('/api/lan');
+    $('lanresults').replaceChildren(...d.devices.map(p=>inventoryRow(
+        p.host+' · '+p.interface+' · '+p.mac,()=>{
+            if(!['tcp','thermia','waveshare'].includes(val('mode')))$('mode').value='tcp';
+            $('host').value=p.host;
+            mode();
+            resetAuthorization();
+            $('msg').textContent='Osoite valittu. Vahvista käyttöoikeus ennen yhteystestiä.';
+        })));
+    $('msg').textContent=d.devices.length+' verkkonaapuria ARP-välimuistissa.';
+});
+$('refreshports').onclick=()=>action(async()=>{
+    const d=await api('/api/ports');
+    const label=p=>[p.kind==='emmy'?'NIBE EMMY COM · Research':p.product||p.description,p.vid_pid,p.device].filter(Boolean).join(' · ');
+    $('ports').replaceChildren(...d.ports.map(p=>{const o=new Option(p.device,p.device);o.label=label(p);return o}));
+    $('usbresults').replaceChildren(...d.ports.map(p=>inventoryRow(label(p),()=>{
+        $('serial').value=p.device;
+        resetAuthorization();
+        $('msg').textContent='Portti valittu. Vahvista käyttöoikeus ennen yhteystestiä.';
+    })));
+    $('msg').textContent=d.message||d.ports.length+' sarjaporttia löydetty.';
+});
+api('/api/profiles').then(data=>updateProfiles(data)).catch(e=>$('msg').textContent=e.message);
+function render(s){if(state.session!==s.session)clearPlan();state=s;let r=s.rows||[], m=Object.fromEntries(r.map(x=>[x.key,x]));let keys=s.mode==='nibe'?['outdoor','supply','return','target_supply','brine_in','brine_out','degree_minutes','curve']:['rpm','discharge','supply','dhw','brine_in','brine_out','superheat','subcool'];if(['tcp','rtu','ouman'].includes(s.mode))keys=r.slice(0,8).map(x=>x.key);$('metrics').replaceChildren(...keys.map(k=>{let x=m[k],n=text('div','','metric');n.append(text('small',x?.label||({rpm:'Kompressori',discharge:'Kuumakaasu',supply:'Menovesi',dhw:'Käyttövesi',brine_in:'Keruu sisään',brine_out:'Keruu ulos',superheat:'Tulistus',subcool:'Alijäähtyminen'}[k]||k)),text('div',fmt(x?.value,x?.unit),'value'),text('small',x?.quality||'Ei arvoa'));return n}));let age=s.time?(Date.now()/1000-s.time):0;$('status').textContent=({live:s.mode==='demo'?'SIMULAATIO':'LIVE / KOKEELLINEN',snapshot:'USB MITTAUSOTOS',connecting:'YHDISTETÄÄN',error:s.code||'Virhe',stopped:'PYSÄYTETTY'})[s.status]||'EI YHTEYTTÄ';$('source').textContent=s.mode==='demo'?'Synteettiset arvot':s.mode==='nibe'?'USB-otos · Research':s.status==='live'?(s.mode==='thermia'?'Verified · dokumentoitu rekisterikartta, tulkinta varmistettava':'Modbus · laitteen raaka-arvot'):'Ei live-dataa';$('identity').textContent=s.identity||s.error||'Ei laitetta';$('stamp').textContent=s.time?'Otos '+new Date(s.time*1000).toLocaleTimeString('fi-FI')+' · '+Math.round(age)+' s sitten':'Ei näytettä';for(let k of ['rpm','evap','bubble','eev','low_pressure','high_pressure'])$('s_'+k).textContent=(k==='eev'?'EEV ':'')+fmt(m[k]?.value,m[k]?.unit);$('flow').setAttribute('opacity',m.rpm?.value>0?'1':'0');let findings=s.findings||[];$('findings').replaceChildren(...(findings.length?findings:[{level:'info',text:s.error||'Ei mittauksia'}]).map(f=>text('div',f.text,'notice '+f.level)));$('derived').replaceChildren(...Object.entries(s.derived||{}).map(([k,v])=>text('div',k+': '+fmt(v,'K'),'notice')));let k=val('trend');$('trend').replaceChildren(...r.filter(x=>!x.key.startsWith('alarm_')).map(x=>{let o=text('option',x.label);o.value=x.key;return o}));if([...$('trend').options].some(o=>o.value===k))$('trend').value=k;regs();chart();$('connect').disabled=!!s.connected;if(s.write_blocked||s.status==='error'||s.status==='stopped')clearPlan();renderWaveshare(s);renderMango(s)}
+let mangoProfile={rows:[],notes:[]};
+function mangoVisible(s) {
+    return (s.connected?s.mode:val('mode'))==='mango';
+}
+function mangoValue(row) {
+    if(row?.value===null||row?.value===undefined)return '—';
+    if(row.data_type==='bool')return row.value?'Aktiivinen':'Pois';
+    return row.value.toLocaleString('fi-FI',{maximumFractionDigits:Math.max(3,row.precision||0)})+
+        (row.unit?' '+row.unit:'');
+}
+function mangoTable(id, rows) {
+    $(id).replaceChildren(...rows.map(fields=>{
+        const row=document.createElement('tr');
+        row.append(...fields.map(value=>text('td',value)));
+        return row;
+    }));
+}
+const mangoQuality={fresh:'Tuore', unchanged:'Muuttumaton', stale:'Vanhentunut', invalid:'Virheellinen'};
+function mangoRegisters() {
+    const filter=val('mangoFilter').trim().toLowerCase();
+    const rows=state.mode==='mango' && state.rows?.length ? state.rows : mangoProfile.rows;
+    mangoTable('mangoRegs',rows.filter(r=>[r.label,r.key,r.address,r.entity_id].join(' ').toLowerCase().includes(filter))
+        .map(r=>[r.label,mangoValue(r),r.address,r.data_type+' × '+r.scale,r.raw==null?(r.sentinel==null?'—':'≈ 0x'+r.sentinel.toString(16).toUpperCase()):r.raw+' / 0x'+r.raw.toString(16).toUpperCase().padStart(4,'0'),
+            r.updated?new Date(r.updated).toLocaleString('fi-FI'):'—',
+            mangoQuality[r.quality] ? mangoQuality[r.quality]+' · '+r.reason : 'Varmentamaton',
+            r.source_quality??'—',r.observed==null?'—':r.observed+(r.observed_unit?' '+r.observed_unit:'')]));
+}
+function renderMango(s) {
+    const visible=mangoVisible(s);
+    show('mangoPanel',visible);
+    if(!visible)return;
+    const rows=s.mode==='mango' && s.rows?.length ? s.rows : mangoProfile.rows;
+    const byId=new Map(rows.map(row=>[row.key,row]));
+    const transport=s.mode==='mango'?s.transport:val('mangoTransport');
+    const mirror=transport==='mirror';
+    const derived=s.mode==='mango' ? s.mango_diagnostics||[] : [];
+    derived.forEach(row=>byId.set(row.key,row));
+    const putCards=(id,keys)=>$(id).replaceChildren(...keys.map(k=>byId.get(k)).filter(Boolean).map(r=>{
+        const card=text('div','','metric');
+        card.append(text('small',r.label),text('div',mangoValue(r),'value'));
+        if(r.reason)card.append(text('small',mangoQuality[r.quality]||r.reason));
+        return card;
+    }));
+    $('mangoSource').textContent={mirror:'Modbus Mirror HTTP · HAOS',ha:'Home Assistant WebSocket',
+        modbus:'Modbus TCP · FC04 / FC02'}[transport]||'';
+    const counts=Object.entries(mangoQuality).map(([key,label])=>label+' '+rows.filter(r=>r.quality===key).length);
+    const available=rows.filter(r=>r.value!==null).length;
+    const sampled=mirror ? s.snapshot_timestamp : s.time ? new Date(s.time*1000) : null;
+    $('mangoStatus').textContent=(s.mode==='mango'&&s.error?s.error+' · ':'')+
+        available+' / '+rows.length+' käytettävissä'+(mirror?' · '+counts.join(' · '):'')+
+        (s.mode==='mango'&&sampled?' · Lähdeotos '+new Date(sampled).toLocaleString('fi-FI'):'');
+    if(s.mode==='mango'&&s.status==='live')$('status').textContent=mirror ?
+        (available?'PEILI · TUORE OTOS':'PEILI · EI HYVÄKSYTTYJÄ MITTAUKSIA'):'LIVE · MANGO R290';
+    if(s.mode==='mango'&&s.status==='stale')$('status').textContent='PEILIN OTOS VANHENTUNUT';
+    const oldSelection=val('mangoTrend');
+    $('mangoTrend').replaceChildren(...[...rows,...derived].map(r=>{
+        const option=text('option',r.label+(r.unit?' · '+r.unit:'')+(r.address?' · '+r.address:''));
+        option.value=r.key;
+        return option;
+    }));
+    if(byId.has(oldSelection))$('mangoTrend').value=oldSelection;
+    if(s.mode==='mango')chart('mangoTrend','mangoChart','mangoChartInfo');
+    else $('mangoChartInfo').textContent='Ei näytteitä';
+    putCards('mangoOverview',['hp_running_speed','hp_menovesi','hp_paluuvesi','hp_water_pump_flow','invt_pout_power_kw']);
+    putCards('mangoCircuit',['hp_discharge_temperature','hp_suction_temperature','hp_fin_temperature',
+        'hp_valve_rear_temperature','hp_eev_aux_opening','hp_main_eev_superheat_actual',
+        'calculated_superheat','subcool_estimate','superheat_difference','pressure_delta','saturation_delta','hp_subcool_superheat_controller','hp_evi_superheat_actual','hp_evi_superheat_target','hp_system_efficiency_pct']);
+    const diagram={rpm:'hp_running_speed',evap:'hp_evap_sat_temperature',bubble:'hp_cond_sat_temperature',
+        eev:'hp_eev_main_opening',low_pressure:'hp_low_pressure',high_pressure:'hp_high_pressure'};
+    for(const [part,key] of Object.entries(diagram))
+        $('mango_'+part).textContent=(part==='eev'?'EEV ':'')+mangoValue(byId.get(key));
+    $('mango_flow').setAttribute('opacity',byId.get('hp_running_speed')?.value>0?'1':'0');
+    putCards('mangoDrive',['hp_running_speed','hp_compressor_target_speed','compressor_error',
+        'hp_compressor_power_modbus','hp_output_current','hp_output_voltage','hp_inverter_temperature',
+        'hp_bus_voltage','hp_inverter_input_current','hp_pfc_temperature','hp_compressor_runtime_hours',
+        'hp_module_current','hp_module_temperature','hp_compressor_load_pct','hp_inverter_status_bits',
+        'hp_fault_code_2_inverter','hp_module_inverter_frequency_limit_info','hp_speed_1045']);
+    putCards('mangoFans',['hp_fan_1_rpm_target','hp_fan_1_rpm_actual','fan_1_error',
+        'hp_fan_2_rpm_target','hp_fan_2_rpm_actual','fan_2_error','hp_fan_1_speed_actual',
+        'hp_fan_1_speed_set','hp_ec_fan_1','hp_ec_fan_2']);
+    putCards('mangoWater',['water_power','mango_cop','mango_grid_input_kw','water_delta','hp_menovesi','hp_paluuvesi','hp_module_outlet_water_temp','hp_module_water_temp',
+        'hp_system_total_outlet_temp','hp_pyyntilampotila_modbus','hp_ohjauslampotila_modbus',
+        'hp_varaaja_lampotila','hp_puskuri_lampotila','hp_water_pump_flow','hp_pump_speed_rps',
+        'hp_water_pump_pwm','hp_pump_pwm_output','hp_system_power_kw','hp_water_pump_current']);
+    const alarms=rows.filter(r=>/fault|warning/i.test(r.label)||r.key==='hp_kylmaine_vuoto');
+    const active=alarms.filter(r=>r.value!==null&&r.value!==0);
+    const missing=alarms.filter(r=>r.value===null).length;
+    $('mangoAlarmSummary').textContent=active.length+' aktiivista tilaa tai nollasta poikkeavaa koodia · '+missing+' arvoa puuttuu';
+    mangoTable('mangoAlarms',[...active,...alarms.filter(r=>!active.includes(r))].map(r=>[r.label,mangoValue(r)]));
+    mangoRegisters();
+}
+$('mangoTransport').onchange=()=>{resetAuthorization();mode()};
+$('haURL').onchange=resetAuthorization;
+$('mirrorURL').onchange=resetAuthorization;
+$('mangoTrend').onchange=()=>chart('mangoTrend','mangoChart','mangoChartInfo');
+$('mangoFilter').oninput=mangoRegisters;
+api('/api/mango/profile').then(profile=>{
+    mangoProfile=profile;
+    $('mangoNotes').replaceChildren(...profile.notes.map(n=>text('li',
+        'FC'+String(n.function).padStart(2,'0')+'/'+n.address+' · '+n.note)));
+}).catch(error=>$('msg').textContent=error.message);
+async function tick(){try{render(await api('/api/state'))}catch(e){
+    if(state.transport==='mirror'&&state.rows){
+        render({...state,status:'error',snapshot_fresh:false,mango_diagnostics:[],
+            rows:state.rows.map(row=>row.value==null?row:{...row,value:null,quality:'stale',reason:'local_service_unavailable'})});
+    }
+    $('status').textContent='PAIKALLINEN PALVELU EI VASTAA';
+}finally{setTimeout(tick,1200)}}tick();
+</script><script src="/engineering.js"></script></body></html>

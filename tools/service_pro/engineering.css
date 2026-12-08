@@ -1,0 +1,23 @@
+#engineering summary, #serviceHistory > summary {font-size: 17px; font-weight: 650}
+.pe-controls {display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:.8rem 0}
+.pe-actions {display:flex; align-items:end; flex-wrap:wrap; gap:.65rem; margin:.75rem 0}
+.pe-actions label {margin:0}
+.pe-actions button {width:auto; margin:0}
+.pe-table {max-height:34rem; overflow:auto}
+.pe-table table {min-width:1000px}
+.pe-table thead th {position:sticky; top:0; background:var(--panel); z-index:1}
+.pe-table td {vertical-align:top}
+.pe-table button {width:auto; margin:0}
+.pe-table small {display:block; min-width:10rem; margin-top:.3rem; color:var(--muted)}
+.pe-changed {background:#443329}
+.pe-table a {color:var(--cyan)}
+[hidden] {display:none!important}
+@media print {
+    :root {color-scheme:light}
+    body, section, main, header, .metric, th, td {background:white!important;color:black!important}
+    header {position:static}
+    main {display:block}
+    aside, button, input, select, #engineering, #serviceHistory .pe-controls {display:none!important}
+    .tablewrap {max-height:none!important;overflow:visible!important}
+    svg {max-height:18rem}
+}

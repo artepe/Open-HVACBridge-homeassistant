@@ -1,0 +1,270 @@
+import AppKit
+import OSLog
+import SwiftUI
+import WebKit
+
+@MainActor
+final class LocalService: ObservableObject {
+    @Published private(set) var url: URL?
+    @Published private(set) var failure: String?
+    @Published private(set) var stopping = false
+    private var child: Process?
+    private var control: FileHandle?
+    private var output: FileHandle?
+    private var startupOutput = Data()
+    private var onStop: (() -> Void)?
+    private let logger = Logger(subsystem: "org.openhvac.servicepro", category: "Python")
+
+    func start() {
+        guard child == nil, !stopping, let resources = Bundle.main.resourceURL else { return }
+        failure = nil
+        startupOutput.removeAll()
+        let process = Process()
+        let input = Pipe()
+        let messages = Pipe()
+        let runtime = resources.appendingPathComponent("Python")
+        let app = resources.appendingPathComponent("Service")
+        process.executableURL = runtime.appendingPathComponent("bin/python3.12")
+        // Isolated mode ignores Python configuration inherited from the shell.
+        process.arguments = ["-I", "-B", app.appendingPathComponent("launch.py").path,
+                             "--no-browser", "--watch-parent"]
+        process.currentDirectoryURL = app
+        var environment = ProcessInfo.processInfo.environment
+        environment["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"
+        environment["PYTHONHOME"] = nil
+        environment["PYTHONPATH"] = nil
+        process.environment = environment
+        process.standardInput = input
+        process.standardOutput = messages
+        process.standardError = messages
+        messages.fileHandleForReading.readabilityHandler = { [weak self] handle in
+            let bytes = handle.availableData
+            if bytes.isEmpty {
+                handle.readabilityHandler = nil
+                return
+            }
+            DispatchQueue.main.async {
+                guard let self, self.child === process else { return }
+                self.receive(bytes)
+            }
+        }
+        process.terminationHandler = { [weak self] result in
+            let status = result.terminationStatus
+            DispatchQueue.main.async { self?.exited(process, status: status) }
+        }
+        do {
+            try process.run()
+            child = process
+            control = input.fileHandleForWriting
+            output = messages.fileHandleForReading
+        } catch {
+            messages.fileHandleForReading.readabilityHandler = nil
+            try? input.fileHandleForWriting.close()
+            failure = "Paikallisen palvelun käynnistys epäonnistui. \\(error.localizedDescription)"
+        }
+    }
+
+    private func receive(_ bytes: Data) {
+        logger.debug("\\(String(decoding: bytes, as: UTF8.self), privacy: .private)")
+        guard url == nil, !stopping else { return }
+        startupOutput.append(bytes)
+        let prefix = "Open HVAC Service Pro: "
+        while let end = startupOutput.firstIndex(of: 10) {
+            let line = String(decoding: startupOutput[..<end], as: UTF8.self)
+            startupOutput.removeSubrange(...end)
+            guard line.hasPrefix(prefix),
+                  let address = URL(string: String(line.dropFirst(prefix.count))),
+                  address.scheme == "http", address.host == "127.0.0.1",
+                  address.port != nil, address.path == "/" else { continue }
+            url = address
+            startupOutput.removeAll()
+            return
+        }
+        if startupOutput.count > 16_384 { startupOutput.removeAll() }
+    }
+
+    private func exited(_ process: Process, status: Int32) {
+        guard child === process else { return }
+        output?.readabilityHandler = nil
+        output = nil
+        try? control?.close()
+        control = nil
+        child = nil
+        url = nil
+        if let completion = onStop {
+            onStop = nil
+            completion()
+        } else {
+            failure = "Paikallinen palvelu päättyi (tilakoodi \\(status))."
+        }
+    }
+
+    func stop(completion: @escaping () -> Void) -> NSApplication.TerminateReply {
+        guard child != nil else { return .terminateNow }
+        if !stopping {
+            stopping = true
+            onStop = completion
+            // EOF also stops Python if the Swift process exits unexpectedly.
+            try? control?.close()
+            control = nil
+        }
+        return .terminateLater
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    let service = LocalService()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        service.start()
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        service.stop { sender.reply(toApplicationShouldTerminate: true) }
+    }
+}
+
+@main
+struct OpenHVACApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+
+    var body: some Scene {
+        Window("OpenHVAC Service Pro", id: "service") {
+            ServiceWindow(service: delegate.service)
+                .frame(minWidth: 960, minHeight: 620)
+        }
+        .defaultSize(width: 1220, height: 850)
+    }
+}
+
+struct ServiceWindow: View {
+    @ObservedObject var service: LocalService
+
+    var body: some View {
+        if service.stopping {
+            ProgressView("Päätetään paikallinen huoltoistunto…")
+        } else if let url = service.url {
+            ServiceWebView(url: url).id(url)
+        } else if let failure = service.failure {
+            VStack(spacing: 16) {
+                Text(failure)
+                Button("Käynnistä palvelu uudelleen", action: service.start)
+            }
+        } else {
+            ProgressView("Käynnistetään paikallista palvelua…")
+        }
+    }
+}
+
+struct ServiceWebView: NSViewRepresentable {
+    let url: URL
+
+    func makeCoordinator() -> Coordinator { Coordinator(origin: url) }
+
+    func makeNSView(context: Context) -> WKWebView {
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .nonPersistent()
+        config.userContentController.add(context.coordinator, name: "printService")
+        let web = WKWebView(frame: .zero, configuration: config)
+        context.coordinator.web = web
+        web.navigationDelegate = context.coordinator
+        web.uiDelegate = context.coordinator
+        web.load(URLRequest(url: url))
+        return web
+    }
+
+    func updateNSView(_ web: WKWebView, context: Context) {}
+
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, WKScriptMessageHandler {
+        weak var web: WKWebView?
+        let origin: URL
+        private var destinations: [ObjectIdentifier: (folder: URL, file: URL)] = [:]
+
+        init(origin: URL) { self.origin = origin }
+
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            let target = action.request.url
+            let isLocal = target?.scheme == origin.scheme && target?.host == origin.host
+                && target?.port == origin.port
+            let isLocalDownload = action.shouldPerformDownload
+                && (isLocal || target?.absoluteString.hasPrefix("blob:" + origin.absoluteString) == true)
+            let sources = ["github.com", "www.thermia.fi", "www.geotherma.be",
+                           "www.tcmadmin.thermia.se", "www.nibe.eu"]
+            if action.navigationType == .linkActivated, let target,
+               target.scheme == "https", sources.contains(target.host ?? "") {
+                NSWorkspace.shared.open(target)
+                decisionHandler(.cancel)
+            } else if isLocalDownload {
+                decisionHandler(.download)
+            } else {
+                decisionHandler(isLocal && action.targetFrame?.isMainFrame == true ? .allow : .cancel)
+            }
+        }
+
+        func userContentController(_ userContentController: WKUserContentController,
+                                   didReceive message: WKScriptMessage) {
+            guard message.name == "printService", message.frameInfo.isMainFrame,
+                  let web, let window = web.window else { return }
+            let info = NSPrintInfo.shared.copy() as! NSPrintInfo
+            info.orientation = .landscape
+            web.printOperation(with: info).runModal(for: window, delegate: nil,
+                                                    didRun: nil, contextInfo: nil)
+        }
+
+        func webView(_ webView: WKWebView, navigationAction: WKNavigationAction,
+                     didBecome download: WKDownload) {
+            download.delegate = self
+        }
+
+        func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                     initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+            guard let window = webView.window else { completionHandler(false); return }
+            let alert = NSAlert()
+            alert.messageText = message
+            alert.addButton(withTitle: "Jatka")
+            alert.addButton(withTitle: "Peruuta")
+            alert.beginSheetModal(for: window) { completionHandler($0 == .alertFirstButtonReturn) }
+        }
+
+        func download(_ download: WKDownload, decideDestinationUsing response: URLResponse,
+                      suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+                let filename = URL(fileURLWithPath: suggestedFilename).lastPathComponent
+                let file = folder.appendingPathComponent(filename.isEmpty ? "openhvac-export" : filename)
+                destinations[ObjectIdentifier(download)] = (folder, file)
+                completionHandler(file)
+            } catch {
+                completionHandler(nil)
+                NSApp.presentError(error)
+            }
+        }
+
+        func downloadDidFinish(_ download: WKDownload) {
+            guard let destination = destinations.removeValue(forKey: ObjectIdentifier(download)) else { return }
+            let save = NSSavePanel()
+            save.nameFieldStringValue = destination.file.lastPathComponent
+            save.begin { result in
+                defer { try? FileManager.default.removeItem(at: destination.folder) }
+                guard result == .OK, let url = save.url else { return }
+                do {
+                    try Data(contentsOf: destination.file, options: .mappedIfSafe).write(to: url, options: .atomic)
+                } catch {
+                    NSApp.presentError(error)
+                }
+            }
+        }
+
+        func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+            if let destination = destinations.removeValue(forKey: ObjectIdentifier(download)) {
+                try? FileManager.default.removeItem(at: destination.folder)
+            }
+            NSApp.presentError(error)
+        }
+    }
+}
