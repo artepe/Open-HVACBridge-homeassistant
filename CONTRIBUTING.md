@@ -25,8 +25,15 @@ maintainable, local-first modules.
    physical verification, a safe rollback procedure and reviewer approval.
 4. Test both normal and disconnected-device states with mocks, then verify
    real sensor values against the physical controller display.
-5. Label untested models and registers **experimental** rather than implying
-   that adding a manufacturer name equals hardware support.
+5. Label all hardware-unverified models, registers and functions **Research**,
+   including simulator-tested or manufacturer-documented functionality. A
+   green **Verified** label is permitted only for the exact physically tested
+   model, firmware (if known), interface and function, with a linked field report.
+   Distinguish read, write and complete integration verification. A successful
+   write must include readback and, when changed for testing, confirmed restoration.
+   Record the date, test method, observed result and known limitations; mark
+   missing details explicitly. Never extrapolate verification to an entire brand.
+   Independent replication and release readiness are separate from field evidence.
 6. Do not change the tested Ouman v0.1.2 driver as part of unrelated features.
 
 ## Run local checks
