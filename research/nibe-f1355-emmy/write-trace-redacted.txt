@@ -1,0 +1,22 @@
+# Existing EMMY COM capture with timestamps and customer settings removed.
+# A is the original value and B is the temporary value. CRLF and spaces are escaped.
+# Session 1
+TX b\r\n
+RX 1, version: 9445R7, F1355-28\r\n
+TX RI 47007\r\n
+RX <A>\x20\r\n
+TX WI 47007 <B>\r\n
+RX 1\r\n
+TX RI 47007\r\n
+RX <B>\x20\r\n
+TX \r\n
+# Session 2
+TX b\r\n
+RX 1, version: 9445R7, F1355-28\r\n
+TX RI 47007\r\n
+RX <B>\x20\r\n
+TX WI 47007 <A>\r\n
+RX 1\r\n
+TX RI 47007\r\n
+RX <A>\x20\r\n
+TX \r\n
