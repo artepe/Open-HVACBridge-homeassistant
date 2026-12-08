@@ -6,7 +6,7 @@ Per-circuit Home Assistant spot-price setback automation for independently commi
 
 **Validation:** manufacturer-documented / hardware-unverified  
 **Module:** devireg330-price-setback  
-**Source commit:** 71b6ac3d654735f476dbd939f047b03b2d434b98
+**Source commit:** 97d5ceb93a470cfa1386bb33c46081649cc674c8
 
 ## Install
 
