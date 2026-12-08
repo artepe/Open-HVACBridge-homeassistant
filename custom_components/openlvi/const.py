@@ -58,3 +58,8 @@ VENDOR_MODELS["Wilo"] = ("Stratos MAXO", "Stratos GIGA")
 VENDOR_MODELS["Belimo"] = ("Modbus actuator", "Modbus VAV", "BACnet actuator")
 VENDOR_MODELS["Schneider Electric"] = ("SpaceLogic MP-C",)
 VENDOR_MODELS["Siemens"] += ("Desigo PXC4 E16", "Desigo PXC5 E24", "Desigo PXC7 E400")
+
+# Candidate Modbus profiles; require explicit firmware and commissioning evidence.
+VENDOR_MODELS["Lämpöässä"] = ("VSi ÄssäControl", "VMi ÄssäControl")
+VENDOR_MODELS["Dimplex"] = ("WPM / NWPM",)
+VENDOR_MODELS["VTS"] = ("HMI VOLCANO EC",)

@@ -77,6 +77,15 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 "modbus_tcp": "Modbus TCP (verified RTU-to-LAN gateway only)",
             }
             default_transport = "modbus_rtu"
+        elif self._data.get(CONF_MODEL) in ("VSi ÄssäControl", "VMi ÄssäControl", "WPM / NWPM"):
+            transport_options = {"modbus_tcp": "Modbus TCP (confirmed Ethernet card)"}
+            default_transport = "modbus_tcp"
+        elif self._data.get(CONF_MODEL) in ("CASA Smart", "HMI VOLCANO EC"):
+            transport_options = {
+                "modbus_rtu": "Modbus RTU (confirmed RS485 adapter)",
+                "modbus_tcp": "Modbus TCP (verified RTU-to-TCP gateway only)",
+            }
+            default_transport = "modbus_rtu"
         else:
             transport_options = {
                 "modbus_tcp": "Modbus TCP (direct or gateway)",
@@ -168,8 +177,8 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         else:
             schema = {
                 vol.Required(CONF_PORT, default="/dev/ttyUSB0"): str,
-                vol.Required(CONF_BAUDRATE, default=9600): vol.In([9600, 19200, 38400, 57600, 115200]),
-                vol.Required(CONF_PARITY, default="N"): vol.In(["N", "E", "O"]),
+                vol.Required(CONF_BAUDRATE, default=38400 if self._data.get(CONF_MODEL) == "CASA Smart" else 9600): vol.In([9600, 19200, 38400, 57600, 115200]),
+                vol.Required(CONF_PARITY, default="E" if self._data.get(CONF_MODEL) == "HMI VOLCANO EC" else "N"): vol.In(["N", "E", "O"]),
                 vol.Required(CONF_UNIT_ID, default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=247)),
                 vol.Optional(CONF_PROFILE, default=""): selector.TextSelector(
                     selector.TextSelectorConfig(multiline=True)),

@@ -299,3 +299,103 @@ def profile_for(model: str, firmware: str, profile_json: str, application_key: s
             raise ValueError("Corrigo E ventilation requires confirmed 3.2 firmware")
         return list(REGIN_CORRIGO_E)
     raise ValueError("This controller requires an exact read-only JSON Modbus register map")
+
+
+# Candidate profiles. PDU wire addresses are explicitly converted to the
+# one-based internal representation. No candidate exposes any write entity.
+# See modules/development/four-vendor-modbus/README.md for sources and gates.
+def _wire(key, name, address, kind="u16", decimals=0, unit=None, area="holding", invalid=()):
+    return Register(key, name, address + 1, kind, decimals, unit,
+                    area=area, invalid_raw_values=invalid)
+
+def _dimplex_candidates(family):
+    # NWPM classic; not NWPM Touch or LWPM RTU. Register numbers below
+    # are PDU offsets used by the referenced upstream integration.
+    status, lock, fault = {"H": (14, 94, 13), "J": (43, 59, 42),
+                           "L": (103, 104, 105), "M": (103, 104, 105)}[family]
+    points = [_wire(k, n, a, "s16", 1, "°C") for k, n, a in (
+        ("outdoor_temperature", "Outdoor temperature", 1),
+        ("return_temperature", "Return temperature", 2),
+        ("dhw_temperature", "DHW temperature", 3),
+        ("flow_temperature", "Flow temperature", 5),
+        ("return_target", "Return temperature target", 53),
+        ("dhw_target", "DHW temperature target", 58),
+    )]
+    points += [_wire(k, n, a) for k, n, a in (
+        ("status_code", "Status code", status),
+        ("lock_code", "Lock code", lock),
+        ("fault_code", "Fault code", fault),
+    )]
+    points.append(_wire("compressor_hours", "Compressor 1 runtime", 72, unit="h"))
+    if family in ("L", "M"):
+        points.append(_wire("sensor_error_code", "Sensor error code", 106))
+    return points
+
+# Swegon Smart register-list revision 1.2. The documented 3x/4x
+# reference numbers are one-based, as in the existing Genius profile.
+SWEGON_SMART_CANDIDATE = [
+    Register("operation_mode", "Fan mode code", 5001, "u16", 0, None),
+    Register("firmware_major", "Firmware major", 6001, "u16", 0, None, area="input"),
+    Register("firmware_minor", "Firmware minor", 6002, "u16", 0, None, area="input"),
+    Register("active_alarms", "Active alarms code", 6132, "u16", 0, None, area="input"),
+] + [
+    Register(k, n, a, "s16", 1, "°C", area="input")
+    for k, n, a in (
+        ("outdoor_temp", "Outdoor air temperature", 6201),
+        ("supply_temp", "Supply air temperature", 6203),
+        ("extract_temp", "Extract air temperature", 6204),
+        ("exhaust_temp", "Exhaust air temperature", 6205),
+    )
+]
+
+# VTS HMI VOLCANO EC documented zero-based register addresses.
+VOLCANO_EC_CANDIDATE = [
+    _wire("room_temperature", "Room temperature", 0, "s16", 2, "°C",
+          area="input", invalid=(0x8000,)),
+    _wire("schedule_state", "Schedule state code", 1, area="input"),
+    _wire("mode_code", "Heating/cooling mode code", 21),
+    _wire("fan_target", "Fan output target", 22, unit="%"),
+    _wire("room_target", "Room temperature target", 23, "s16", 2, "°C"),
+]
+
+# Community-reported Carel pCO5+ points. TCP mapping and scaling have
+# not been verified on VSi/VMi. Keep raw values, not fabricated units.
+ASSACONTROL_CANDIDATE = [
+    _wire(f"hc{c}_curve_{i}", f"HC{c} curve at {t} °C (raw)", start+i)
+    for c, start in ((1, 166), (2, 173))
+    for i, t in enumerate((-20, -13, -7, 0, 7, 13, 20))
+] + [
+    _wire(k, n, a) for k, n, a in (
+        ("lower_min_raw", "Lower tank minimum raw", 71),
+        ("lower_max_raw", "Lower tank maximum raw", 72),
+        ("upper_min_raw", "Upper tank minimum raw", 77),
+        ("upper_max_raw", "Upper tank maximum raw", 78),
+        ("room_target_raw", "Room target raw", 5203),
+    )
+]
+
+_existing_profile_for = profile_for
+
+def profile_for(model: str, firmware: str, profile_json: str, application_key: str = "") -> list[Register]:
+    """Opt-in candidate reads; never implicitly trust a firmware family."""
+    if profile_json.strip():
+        return parse_profile(profile_json)
+    fw = firmware.strip()
+    app = application_key.strip().upper()
+    if model == "WPM / NWPM":
+        if not fw or fw[0].upper() not in ("H", "J", "L", "M") or app != "NWPM-CLASSIC":
+            raise ValueError("Confirm WPM firmware and application NWPM-CLASSIC")
+        return _dimplex_candidates(fw[0].upper())
+    if model == "CASA Smart":
+        if not fw or app != "SMART-1.2":
+            raise ValueError("Confirm Smart firmware and register map SMART-1.2")
+        return list(SWEGON_SMART_CANDIDATE)
+    if model == "HMI VOLCANO EC":
+        if not fw or app != "VOLCANO-EC-ZERO-BASED":
+            raise ValueError("Confirm EC hardware, firmware and VOLCANO-EC-ZERO-BASED map")
+        return list(VOLCANO_EC_CANDIDATE)
+    if model in ("VSi ÄssäControl", "VMi ÄssäControl"):
+        if not fw or app != "PCO5PLUS-VERIFIED-OFFSETS":
+            raise ValueError("Verify actual pCO5+ firmware and wire offsets before candidate reads")
+        return list(ASSACONTROL_CANDIDATE)
+    return _existing_profile_for(model, firmware, profile_json, application_key)
