@@ -1,0 +1,25 @@
+[Unit]
+Description=OpenHVAC read-only site collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=openhvac-gateway
+Group=openhvac-gateway
+SupplementaryGroups=dialout
+StateDirectory=openhvac-gateway
+StateDirectoryMode=0700
+Environment=OPENHVAC_DATA=/var/lib/openhvac-gateway
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/openhvac/venv/bin/python /opt/openhvac/tools/service_pro/gateway/collector.py /etc/openhvac-gateway/site.json
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

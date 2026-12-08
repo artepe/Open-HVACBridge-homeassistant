@@ -1,6 +1,6 @@
 <!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open HVAC Service Pro</title><style>
 :root{color-scheme:dark;--bg:#0b111c;--panel:#131e2d;--line:#26374a;--muted:#9cacc1;--fg:#e4edf7;--cyan:#59d9d4;--orange:#ffb564;--red:#ff7f87}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{padding:24px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:23px;margin:0 0 5px;letter-spacing:1px}h2{font-size:16px;margin:0 0 14px}small,.muted{color:var(--muted)}main{max-width:1550px;margin:auto;padding:20px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}aside,section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}aside{align-self:start} details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}summary{cursor:pointer;font-weight:600} .inventory{padding-left:0;list-style:none} .inventory button{text-align:left;overflow-wrap:anywhere}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,select,button{width:100%;font:inherit;border:1px solid var(--line);background:#0b1421;color:var(--fg);border-radius:8px;padding:10px}input[type=checkbox]{width:auto;margin:0 6px 0 0}button{cursor:pointer;background:#22374a;font-weight:600;margin-top:8px}button.primary{background:#16746f;border-color:#238d87}button.danger{background:#6f3a30;border-color:#a65a45}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.2)}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1;min-width:0}.content{display:grid;gap:16px;min-width:0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{border:1px solid var(--line);padding:12px;border-radius:10px;min-width:0}.value{font-size:23px;font-weight:650;margin:8px 0;color:var(--cyan);font-variant-numeric:tabular-nums}.value small{font-size:11px}.split{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}.pill{border:1px solid var(--line);border-radius:100px;padding:8px 12px;color:var(--cyan);font-size:12px;white-space:nowrap}svg{display:block;width:100%;height:auto}.pipe{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.flow{stroke-dasharray:10 12;animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-44}}.notice{border-left:3px solid #71829a;padding:9px 12px;background:#0d1724;margin:8px 0;border-radius:5px;line-height:1.5}.warn{border-color:var(--orange)}.alarm{border-color:var(--red)}.tablewrap{overflow:auto;max-height:430px}table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}th,td{padding:9px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--panel);color:var(--muted)}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--bg);padding:12px;border-radius:8px}#msg{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--orange);line-height:1.4;margin-top:10px}#identity{overflow-wrap:anywhere}.sub{margin-top:12px}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{width:auto;margin:0}.tabs button.active{border-color:var(--cyan);color:var(--cyan)}@media(max-width:900px){main{grid-template-columns:1fr}aside{position:static}.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
-</style><link rel="stylesheet" href="/engineering.css"></head><body><header><div><h1>OPEN HVAC <span style="color:var(--cyan)">SERVICE PRO</span></h1><small>Paikallinen huoltotyökalu · 0.4 · Parameter Engineering</small></div><div class="pill" id="status">EI YHTEYTTÄ</div></header><main><aside><h2>Yhteys laitteeseen</h2><label>Laite / protokolla</label><select id="mode"><option value="demo">Simulaatio (ei laitetta)</option><option value="ouman">Ouman EH-800 · USB</option><option value="thermia">Thermia Genesis 12/14 · TCP</option><option value="nibe_tcp">NIBE S-sarja · Modbus TCP</option><option value="nibe">NIBE F1355-28 · EMMY USB</option><option value="tcp">Yleinen Modbus TCP · RJ45</option><option value="mango">Mango R290 · Modbus Mirror / HA / Modbus TCP</option><option value="waveshare">Waveshare / USR-IOT · Modbus TCP</option><option value="rtu">Yleinen Modbus RTU · USB RS485</option></select><div id="mangoConnection" class="hidden">
+</style><link rel="stylesheet" href="/engineering.css"><link rel="stylesheet" href="/scada.css"></head><body><header><div><h1>OPEN HVAC <span style="color:var(--cyan)">SERVICE PRO</span></h1><small>Paikallinen huoltotyökalu · 0.5 · HVAC Engineering</small></div><div class="pill" id="status">EI YHTEYTTÄ</div></header><main><aside><h2>Yhteys laitteeseen</h2><label>Laite / protokolla</label><select id="mode"><option value="demo">Simulaatio (ei laitetta)</option><option value="ouman">Ouman EH-800 · USB</option><option value="thermia">Thermia Genesis 12/14 · TCP</option><option value="nibe_tcp">NIBE S-sarja · Modbus TCP</option><option value="nibe">NIBE F1355-28 · EMMY USB</option><option value="tcp">Yleinen Modbus TCP · RJ45</option><option value="mango">Mango R290 · Modbus Mirror / HA / Modbus TCP</option><option value="waveshare">Waveshare / USR-IOT · Modbus TCP</option><option value="rtu">Yleinen Modbus RTU · USB RS485</option></select><div id="mangoConnection" class="hidden">
 <label for="mangoTransport">Mango-yhteystapa</label><select id="mangoTransport">
 <option value="ha">Home Assistant WebSocket</option><option value="mirror">Modbus Mirror HTTP</option><option value="modbus">Suora Modbus TCP</option></select>
 <div id="mangoMirror"><label for="mirrorURL">Peilin snapshot-osoite</label>
@@ -135,7 +135,120 @@
 <section><div class="row"><h2>Rekisteriprofiili</h2><input id="mangoFilter" type="search" aria-label="Suodata Mango-rekistereitä" placeholder="Nimi, tunniste tai osoite"></div>
 <details><summary>Päällekkäisyydet ja tulkinnanvaraiset nimet</summary><ul id="mangoNotes"></ul></details>
 <div class="tablewrap"><table><thead><tr><th>Signaali</th><th>Arvo</th><th>Osoite</th><th>Tyyppi / kerroin</th><th>Raaka</th><th>Raportoitu</th><th>Laatu / syy</th><th>Peilin laatu</th><th>Havaittu tila</th></tr></thead><tbody id="mangoRegs"></tbody></table></div></section>
-</div><div id="processContent"><section><div class="row"><h2>Lämpöpumpun prosessi</h2><span style="text-align:right" id="source" class="muted">Ei dataa</span></div><div class="cards" id="metrics"></div></section><div class="split"><section><h2>Kylmäpiiri · kaaviokuva</h2><svg viewBox="0 0 500 320" aria-label="Kylmäpiirin kaaviokuva"><rect width="500" height="320" rx="12" fill="#0c1624"/><path class="pipe" d="M250 85V42H395V115" stroke="#e88a68"/><path class="pipe" d="M395 165V266H272" stroke="#e9b468"/><path class="pipe" d="M228 266H105V165" stroke="#5d9de2"/><path class="pipe" d="M105 115V42H250V85" stroke="#5d9de2"/><g id="flow" opacity="0"><path class="pipe flow" d="M250 85V42H395V115M395 165V266H272M228 266H105V165M105 115V42H250V85" stroke="#fff" opacity=".55"/></g><g fill="#26394c" stroke="#7086a1" stroke-width="2"><circle cx="250" cy="100" r="29"/><rect x="72" y="113" width="66" height="57" rx="8"/><rect x="362" y="113" width="66" height="57" rx="8"/><path d="M228 252L272 280V252L228 280Z"/></g><g fill="#e4edf7" font-size="13" text-anchor="middle"><text x="250" y="145">Kompressori</text><text x="250" y="163" id="s_rpm" fill="#59d9d4">—</text><text x="105" y="195">Höyrystin</text><text x="105" y="216" id="s_evap" fill="#80b6f7">—</text><text x="395" y="195">Lauhdutin</text><text x="395" y="216" id="s_bubble" fill="#ffb564">—</text><text x="250" y="302" id="s_eev">EEV —</text><text x="105" y="28" id="s_low_pressure">—</text><text x="395" y="28" id="s_high_pressure">—</text></g></svg><p class="muted" style="font-size:12px">Kaavio ei kuvaa tarkkaa laitemallin putkistoa. Mittausarvoja ei täytetä arvauksilla.</p></section><section><h2>Hälytykset ja huomiot</h2><div id="findings"><div class="notice">Aloita yhteys tai simulaatio.</div></div><h2 class="sub">Johdetut mittausarvot</h2><div id="derived" class="muted">Ei mittauksia</div><p class="muted" style="font-size:12px">Sääntöpohjainen analyysi. Ei kylmäainemassan arviota eikä automaattista vikadiagnoosia.</p></section></div><section><div class="row"><h2>Mittauskäyrä</h2><select id="trend" aria-label="Valitse trendi"></select></div><svg id="chart" viewBox="0 0 900 190" aria-label="Mittausarvon trendi"></svg><small id="chartinfo">Ei näytteitä</small></section><section><div class="row"><h2>Rekisterit ja mittaukset</h2><input id="filter" type="search" placeholder="Suodata nimeä, osoitetta…"></div><div class="tablewrap"><table><thead><tr><th>Signaali</th><th>Arvo</th><th>Osoite</th><th>Raaka</th><th>Laatu</th></tr></thead><tbody id="regs"></tbody></table></div></section></div></div></main><script>
+</div><div id="processContent"><section><div class="row"><h2>Lämpöpumpun prosessi</h2><span style="text-align:right" id="source" class="muted">Ei dataa</span></div><div class="cards" id="metrics"></div></section><div class="split"><section><h2>Kylmäpiiri · kaaviokuva</h2><svg viewBox="0 0 500 320" aria-label="Kylmäpiirin kaaviokuva"><rect width="500" height="320" rx="12" fill="#0c1624"/><path class="pipe" d="M250 85V42H395V115" stroke="#e88a68"/><path class="pipe" d="M395 165V266H272" stroke="#e9b468"/><path class="pipe" d="M228 266H105V165" stroke="#5d9de2"/><path class="pipe" d="M105 115V42H250V85" stroke="#5d9de2"/><g id="flow" opacity="0"><path class="pipe flow" d="M250 85V42H395V115M395 165V266H272M228 266H105V165M105 115V42H250V85" stroke="#fff" opacity=".55"/></g><g fill="#26394c" stroke="#7086a1" stroke-width="2"><circle cx="250" cy="100" r="29"/><rect x="72" y="113" width="66" height="57" rx="8"/><rect x="362" y="113" width="66" height="57" rx="8"/><path d="M228 252L272 280V252L228 280Z"/></g><g fill="#e4edf7" font-size="13" text-anchor="middle"><text x="250" y="145">Kompressori</text><text x="250" y="163" id="s_rpm" fill="#59d9d4">—</text><text x="105" y="195">Höyrystin</text><text x="105" y="216" id="s_evap" fill="#80b6f7">—</text><text x="395" y="195">Lauhdutin</text><text x="395" y="216" id="s_bubble" fill="#ffb564">—</text><text x="250" y="302" id="s_eev">EEV —</text><text x="105" y="28" id="s_low_pressure">—</text><text x="395" y="28" id="s_high_pressure">—</text></g></svg><p class="muted" style="font-size:12px">Kaavio ei kuvaa tarkkaa laitemallin putkistoa. Mittausarvoja ei täytetä arvauksilla.</p></section><section><h2>Hälytykset ja huomiot</h2><div id="findings"><div class="notice">Aloita yhteys tai simulaatio.</div></div><h2 class="sub">Johdetut mittausarvot</h2><div id="derived" class="muted">Ei mittauksia</div><p class="muted" style="font-size:12px">Sääntöpohjainen analyysi. Ei kylmäainemassan arviota eikä automaattista vikadiagnoosia.</p></section></div><section><div class="row"><h2>Mittauskäyrä</h2><select id="trend" aria-label="Valitse trendi"></select></div><svg id="chart" viewBox="0 0 900 190" aria-label="Mittausarvon trendi"></svg><small id="chartinfo">Ei näytteitä</small></section><section><div class="row"><h2>Rekisterit ja mittaukset</h2><input id="filter" type="search" placeholder="Suodata nimeä, osoitetta…"></div><div class="tablewrap"><table><thead><tr><th>Signaali</th><th>Arvo</th><th>Osoite</th><th>Raaka</th><th>Laatu</th></tr></thead><tbody id="regs"></tbody></table></div></section></div></div></main><div id="scadaShell">
+<nav id="scadaNav" aria-label="Työtilat">
+<button data-page="overview">Overview</button><button data-page="process">Live Process</button>
+<button data-page="devices">Device Explorer</button><button data-page="parameters">Parameter Engineering</button>
+<button data-page="trend">Trend Analyzer</button><button data-page="refrigeration">Refrigeration Diagnostics</button>
+<button data-page="electrical">Electrical Diagnostics</button><button data-page="ai">AI Diagnostics</button>
+<button data-page="alarms">Alarm Center</button><button data-page="protocol">Protocol Analyzer</button>
+<button data-page="recorder">Data Recorder</button><button data-page="reports">Service Reports</button>
+<button data-page="buildings">Buildings</button><button data-page="gateway">Raksense Gateway</button>
+<button data-page="settings">Settings</button>
+</nav>
+<div class="scada-content">
+<div class="workspace-bar"><h2 id="workspaceTitle">Overview</h2><div><button id="focusMode" aria-pressed="false">Leveä näkymä</button> <button id="fullScreen">Koko näyttö</button></div></div>
+<div data-workspace="overview"><section><div class="workspace-bar"><h3>Laite ja mittaukset</h3><button data-jump="settings">Yhteysasetukset</button></div>
+<p id="overviewStatus" role="status"></p><div id="overviewMetrics" class="scada-metrics"></div></section>
+<section><h3>Omat mittaukset</h3><div id="overviewCards" class="scada-metrics"></div></section></div>
+
+<div data-workspace="process" hidden>
+<section><div class="scada-toolbar"><label>Prosessikuva<select id="plantType">
+<option value="air">Ilmavesilämpöpumppu</option><option value="ground">Maalämpöpumppu</option><option value="evi">EVI-kylmäpiiri</option>
+<option value="single">Yksivaiheinen kylmäainekierto</option><option value="tandem">Usean kompressorin järjestelmä</option>
+<option value="tank">Varaajajärjestelmä</option><option value="mix">Lämmitysverkko ja sekoitus</option>
+<option value="ahu">Ilmanvaihtokone</option></select></label><p id="processQuality"></p>
+<button id="returnLive" hidden>Palaa live-näkymään</button></div>
+<svg id="plantDiagram" viewBox="0 0 1240 650" role="img" aria-label="Mittausohjattu prosessikuva"></svg>
+<div id="componentDetails" aria-live="polite"></div></section><div id="legacyProcessMount"></div></div>
+
+<div data-workspace="devices" hidden>
+<section><div class="scada-toolbar"><label>Haku<input id="entitySearch" type="search" placeholder="Nimi, osoite tai entiteetti"></label>
+<label>Valmistaja<select id="entityManufacturer"></select></label><label>Integraatio<select id="entityIntegration"></select></label>
+<label>Laite<select id="entityDevice"></select></label><label>Mittauslaji<select id="entityType"></select></label>
+<label><input id="entityFavorites" type="checkbox"> Suosikit</label></div>
+<div class="scada-toolbar"><button id="selectVisible">Valitse näkyvät</button><button id="clearSelected">Tyhjennä valinta</button>
+<button data-jump="trend">Avaa kuvaajassa</button><button data-jump="ai">Avaa analyysissä</button>
+<button data-jump="alarms">Avaa hälytyksissä</button><button id="useCards">Omat kortit</button>
+<button id="useCop">Käytä valittua COP-ottotehona</button><button id="clearCop">Poista COP-lähde</button></div>
+<div class="scada-toolbar"><label>Ryhmän nimi<input id="entityGroupName" maxlength="60"></label><button id="saveEntityGroup">Tallenna ryhmä</button>
+<label>Mittausryhmä<select id="entityGroup"></select></label><button id="loadEntityGroup">Lataa</button></div>
+<p id="entityStatus" role="status"></p><div class="scada-table tablewrap"><table><thead><tr><th>Valinta</th><th>Entiteetti / osoite</th><th>Laite</th><th>Arvo / raaka</th><th>Tyyppi</th><th>Laatu / raportoitu</th><th>Raportointiväli</th></tr></thead><tbody id="entityBody"></tbody></table></div>
+<button id="moreEntities">Näytä lisää</button></section></div>
+
+<div data-workspace="parameters" id="parameterMount" hidden></div>
+
+<div data-workspace="trend" hidden>
+<section id="trendPrint"><div class="scada-toolbar">
+<label>Tallenne<select id="trendSession"></select></label><label>Alku<input id="trendFrom" type="datetime-local"></label><label>Loppu<input id="trendTo" type="datetime-local"></label>
+<label>Vertailutallenne<select id="trendCompare"></select></label>
+<label>Analyysipohja<select id="trendTemplate"></select></label><button id="applyTemplate">Valitse pohja</button>
+<label>Pohjan nimi<input id="trendTemplateName" maxlength="60"></label><button id="saveTrendTemplate">Tallenna oma pohja</button></div>
+<div class="scada-toolbar"><label><input id="trendLive" type="checkbox" checked> Live</label>
+<button id="trendUpdate">Päivitä</button><button id="trendFocus">Suurenna kuvaaja</button><button id="detachTrend">Avaa omassa ikkunassa</button>
+<button id="trendPng">PNG</button><button id="trendSvg">SVG</button><button id="trendCsv">CSV</button><button id="trendPdf">PDF / tulosta</button></div>
+<div id="trendStyles" class="scada-toolbar"></div><p id="trendStatus" role="status"></p><div id="trendChart" aria-label="Mittausaikasarjat"></div>
+<div class="tablewrap"><table><thead><tr><th>Mittaus</th><th>N</th><th>Min</th><th>Max</th><th>Keskiarvo</th><th>Hajonta</th></tr></thead><tbody id="trendStats"></tbody></table></div></section>
+</div>
+
+<div data-workspace="refrigeration" hidden><section><div class="workspace-bar"><h3>Kylmäpiirin mittaukset ja laskenta</h3><button data-jump="process">Prosessikuva</button></div>
+<div id="refrigerationMetrics" class="scada-metrics"></div><div class="scada-toolbar">
+<label>Paineiden referenssi<select id="pressureReference"><option value="">Tuntematon</option><option value="absolute">Absoluuttinen bar(a)</option><option value="gauge">Ylipaine bar(g)</option></select></label>
+<label>Mitattu ilmanpaine bar(a)<input id="pressureAmbient" type="number" step=".001"></label>
+<button id="calculatePressure">Laske painesuhde</button></div><p id="pressureResult" role="status"></p></section>
+<section><h3>Paine–entalpia · vahvistetut mittauspisteet</h3>
+<div class="scada-toolbar"><label>Kylmäaine<select id="phFluid"><option value="">Valitse</option><option>R290</option><option>R32</option><option>R410A</option><option>R134a</option><option>R407C</option><option>R744</option></select></label>
+<label>Imupaine bar(a)<input id="phSuctionP" type="number" step=".001"></label><label>Imukaasu °C<input id="phSuctionT" type="number" step=".1"></label>
+<label>Paine kuumakaasussa bar(a)<input id="phDischargeP" type="number" step=".001"></label><label>Kuumakaasu °C<input id="phDischargeT" type="number" step=".1"></label>
+<label>Nestepaine bar(a)<input id="phLiquidP" type="number" step=".001"></label><label>Nestelinja °C<input id="phLiquidT" type="number" step=".1"></label></div>
+<label><input id="phConfirmed" type="checkbox"> Kylmäaine, absoluuttiset paineet ja samanaikaiset mittauspisteet tarkistettu</label>
+<button id="calculatePH">Laske toimintapisteet</button><p id="phStatus" role="status"></p><div id="phGraph"></div></section>
+<section><h3>Poikkeamat ja mittausnäyttö</h3><button id="inspectFindings">Analysoi valittu tallenne</button><div id="findingsEvidence"></div></section></div>
+
+<div data-workspace="electrical" hidden><section><h3>Sähkömittaukset</h3><div id="electricalMetrics" class="scada-metrics"></div><button data-jump="devices">Valitse sähkömittarit</button></section></div>
+
+<div data-workspace="ai" hidden><section><h3>AI-analyysi</h3><p id="aiSelection"></p>
+<div class="scada-toolbar"><label>Tallenne<select id="aiSession"></select></label><label>Kysymys<input id="aiQuestion" maxlength="600"></label></div>
+<div id="aiActions" class="scada-toolbar"><button data-ai="now">Analysoi nyt</button><button data-ai="15m">Viimeiset 15 minuuttia</button><button data-ai="24h">Viimeiset 24 tuntia</button>
+<button data-ai="defrost">Tutki sulatusjaksot</button><button data-ai="compressor">Tutki kompressorin toimintaa</button><button data-ai="efficiency">Tutki energiatehokkuutta</button>
+<button data-ai="compare">Vertaa mittausjaksoja</button><button data-ai="report">Luo raporttiluonnos</button><button data-ai="followup">Jatka keskustelua</button></div>
+<label><input id="allowAI" type="checkbox"> Lähetä valitut mittaustiedot valitulle mallipalvelulle</label>
+<p id="aiStatus" role="status"></p><pre id="aiOutput"></pre><button id="aiHistory">Aiemmat analyysit</button><div id="aiPast"></div></section></div>
+
+<div data-workspace="alarms" hidden><section><h3>Paikalliset hälytyssäännöt</h3><div class="scada-toolbar">
+<label>Nimi<input id="alarmName" maxlength="100"></label><label>Viive (s)<input id="alarmDelay" type="number" value="0" min="0"></label>
+<label><input id="alarmNotifications" type="checkbox"> macOS-ilmoitukset</label><button id="addAlarmCondition">Lisää ehto</button><button id="saveAlarmRule">Tallenna sääntö</button></div>
+<div id="alarmConditions"></div><p id="alarmStatus" role="status"></p><ul id="alarmRules"></ul><div id="alarmEvents"></div></section></div>
+
+<div data-workspace="protocol" hidden><section><h3>Protokollat ja varmennus</h3><p id="protocolStatus"></p><table><thead><tr><th>Yhteys</th><th>Varmennettu laajuus</th></tr></thead><tbody id="protocolTable"></tbody></table></section><div id="protocolMount"></div></div>
+
+<div data-workspace="recorder" hidden><section><h3>Paikallinen tallennin</h3>
+<div class="scada-toolbar"><label>Tallenteen nimi<input id="recordLabel" maxlength="100"></label><label>Kohde<input id="recordSite" maxlength="100"></label>
+<label><input id="recordAutomatic" type="checkbox" checked> Automaattinen tallennus</label></div>
+<div id="recordActions" class="scada-toolbar"><button data-record="start">Aloita</button><button data-record="pause">Tauota</button><button data-record="resume">Jatka</button><button data-record="stop">Pysäytä</button></div>
+<p id="recordStatus" role="status"></p><div class="scada-toolbar"><label>Tallenne<select id="recordSession"></select></label>
+<label>Toistoaika<input id="replayTime" type="range"></label><button id="replayOpen">Avaa prosessissa</button><button id="replayPlay">Toista</button></div>
+<div id="recordHistory"></div></section></div>
+
+<div data-workspace="reports" hidden><section id="reportPaper"><h3>Huoltoraportti</h3>
+<div class="scada-toolbar"><label>Yritys<input id="reportCompany" maxlength="100"></label><label>Logo<input id="reportLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label>Tallenne<select id="reportSession"></select></label><button id="buildReport">Muodosta</button><button id="printReport">PDF / tulosta</button></div>
+<label>Teknikon kommentit<textarea id="reportComment" maxlength="1000"></textarea></label><div id="reportOutput"></div></section><div id="reportMount"></div></div>
+
+<div data-workspace="buildings" hidden><section><h3>Kiinteistökohtaiset yhteydet</h3>
+<div class="scada-toolbar"><label>Kohteen nimi<input id="buildingName" maxlength="100"></label>
+<label>Hyväksytty Mirror-osoite<input id="buildingUrl" type="url" placeholder="https://gateway.example/snapshot"></label>
+<button id="saveBuilding">Tallenna kohde</button></div><p id="buildingStatus" role="status"></p><div id="buildingRows"></div></section></div>
+
+<div data-workspace="gateway" hidden><section><h3>Raksense Gateway · Research</h3><p>Gatewayn lukuyhteys käyttää kohteelle hyväksyttyä HTTP(S) snapshot -osoitetta.</p>
+<button data-jump="buildings">Valitse kiinteistö</button><p id="gatewayStatus" role="status"></p></section></div>
+
+<div data-workspace="settings" hidden><div id="connectionMount"></div><section><h3>AI-mallipalvelu</h3>
+<div class="scada-toolbar"><label>Palvelu<select id="aiProvider"><option value="ollama">Ollama</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic Claude</option><option value="gemini">Google Gemini</option><option value="compatible">OpenAI-yhteensopiva</option></select></label>
+<label>Malli<input id="aiModel" placeholder="Mallin tunniste"></label><label>Yhteensopivan palvelun URL<input id="aiEndpoint" type="url"></label>
+<label>API-avain<input id="aiKey" type="password" autocomplete="off"></label><button id="saveAI">Tallenna asetukset</button></div><p id="aiSettingsStatus" role="status"></p></section></div>
+</div></div>
+<script>
 const token='__TOKEN__', $=id=>document.getElementById(id);let state={},pending=null, busy=false;const fmt=(v,u='')=>v===null||v===undefined?'—':Number(v).toLocaleString('fi-FI',{maximumFractionDigits:2})+(u?' '+u:'');const val=id=>$(id).value;const num=id=>{if(val(id).trim()==='')throw Error('Täytä '+id);return Number(val(id))};const show=(id,b)=>$(id).classList.toggle('hidden',!b);function clearPlan(){if(typeof window.resetParameterPlan==='function')window.resetParameterPlan()}async function api(path,body){let opt={headers:{'X-OpenHVAC-Token':token}};if(body!==undefined){opt.method='POST';opt.headers['Content-Type']='application/json';opt.body=JSON.stringify(body)}const r=await fetch(path,opt), d=await r.json();if(!r.ok)throw Error(d.error||r.status);return d}async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){$('msg').textContent=e.message}finally{busy=false}}function mode(){let m=val('mode');const mango=m==='mango', transport=val('mangoTransport'), mirror=mango&&transport==='mirror';const network=['tcp','thermia','nibe_tcp','waveshare'].includes(m)||(mango&&transport==='modbus');
 show('mangoConnection',mango);show('mangoHA',transport==='ha');show('mangoTCP',transport==='modbus');show('mangoMirror',mirror);show('intervalLabel',!mirror);show('interval',!mirror);
 show('nibeModelBox',m==='nibe_tcp');show('network',network);show('tcpcheck',network);show('checkconnection',!network&&!mango);show('waveRead',m==='waveshare');$('connect').textContent=m==='waveshare'?'Aloita passiivinen kuuntelu':'Yhdistä / aloita';show('serialbox',m==='nibe'||m==='rtu'||m==='ouman');['rtuopts','rtuunitlabel','rtuunit'].forEach(id=>show(id,m==='rtu'));show('rawopts',['tcp','rtu','waveshare'].includes(m));clearPlan()}$('mode').onchange=()=>{mode()};mode();$('connect').onclick=()=>action(async()=>{clearPlan();const m=val('mode');if(m!=='demo'&&!$('authorized').checked)throw Error('Vahvista käyttöoikeus');const d=settings();if(m==='mango'&&d.transport==='ha')d.ha_token=val('haToken');$('msg').textContent=(await api('/api/connect',d)).message;if(d.ha_token)$('haToken').value=''});$('disconnect').onclick=()=>action(async()=>{clearPlan();$('msg').textContent=(await api('/api/disconnect',{})).message});async function download(path,name){let r=await fetch(path,{headers:{'X-OpenHVAC-Token':token}});if(!r.ok)throw Error('Vienti epäonnistui');let a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}$('export').onclick=()=>action(()=>download('/api/export','openhvac-session.csv'));$('audit').onclick=()=>action(()=>download('/api/audit','openhvac-write-audit.jsonl'));
@@ -375,4 +488,4 @@ async function tick(){try{render(await api('/api/state'))}catch(e){
     }
     $('status').textContent='PAIKALLINEN PALVELU EI VASTAA';
 }finally{setTimeout(tick,1200)}}tick();
-</script><script src="/engineering.js"></script></body></html>
+</script><script src="/engineering.js"></script><script src="/echarts.min.js"></script><script src="/process.js"></script><script src="/trend.js"></script><script src="/scada.js"></script></body></html>

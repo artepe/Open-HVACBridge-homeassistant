@@ -130,6 +130,26 @@ def ha_rows(states, mapping):
     return rows
 
 
+def ha_current_rows(rows, now):
+    by_key = {register['id']: register for register in REGISTERS}
+    checked = []
+    for row in rows:
+        current = row
+        if row['value'] is not None:
+            reported = mirror.timestamp(row['updated'])
+            register = by_key.get(row['key'])
+            if not mirror.valid_age(reported,now,mirror.POINT_AGE):
+                current = dict(row,value=None,quality='stale',reason='point_expired')
+            elif register is not None:
+                sentinel = mirror.sentinel_word(dict(
+                    fc=register['function'],unit=register['unit'],observed_unit=row['unit'],
+                    observed_state=row['value'],offset=0,scale=register['scale'],data_type=register['type']))
+                if sentinel is not None:
+                    current = dict(row,value=None,quality='invalid',sentinel=sentinel,reason='sentinel_candidate')
+        checked.append(current)
+    return checked
+
+
 def ha_diagnostic_inputs(rows, now):
     by_key = {register['id']: register for register in REGISTERS}
     accepted = []
@@ -162,7 +182,7 @@ def ha_external_row(states, entity, *, key, label, units, output_unit):
                 scale=1, quality='ha_meter', updated=state.get('last_reported') or state.get('last_updated'))
 
 
-def ha_snapshots(config, stop, token, parameter_update=None):
+def ha_snapshots(config, stop, token, parameter_update=None, observer=None):
     from websockets.sync.client import connect
 
     with connect(config['ha_url'], proxy=None, open_timeout=TIMEOUT, close_timeout=1,
@@ -223,8 +243,13 @@ def ha_snapshots(config, stop, token, parameter_update=None):
                     rows.append(reading)
             return rows
 
+        if observer:
+            observer('initial',states,registry)
         yield rows_with_external()
+        if observer:
+            send(id=4,type='config/device_registry/list')
 
+        last_sample = time.monotonic()
         dirty = False
         next_sample = time.monotonic() + 1
         while not stop.is_set():
@@ -232,9 +257,13 @@ def ha_snapshots(config, stop, token, parameter_update=None):
                 message = receive(max(0, next_sample - time.monotonic()))
             except TimeoutError:
                 message = {}
+            if observer and message.get('id')==4 and message.get('type')=='result' and message.get('success'):
+                observer('devices',message.get('result',[]),None)
             if message.get('type') == 'event' and message.get('id') == 2:
                 data = message['event']['data']
                 entity = data['entity_id']
+                if observer:
+                    observer('state',entity,data['new_state'])
                 if parameter_update and entity in parameter_entities:
                     states[entity] = data['new_state']
                     parameter_update({e: states[e] for e in parameter_entities & states.keys()}, registry)
@@ -242,7 +271,8 @@ def ha_snapshots(config, stop, token, parameter_update=None):
                     states[entity] = data['new_state']
                     dirty = True
             if time.monotonic() >= next_sample:
-                if dirty:
+                if dirty or (observer and time.monotonic()-last_sample>=5):
                     yield rows_with_external()
+                    last_sample=time.monotonic()
                     dirty = False
                 next_sample = time.monotonic() + 1
