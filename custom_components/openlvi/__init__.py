@@ -32,9 +32,18 @@ class OumanCoordinator(DataUpdateCoordinator):
             values = await self.driver.async_read()
             if not values:
                 raise ValueError("No points responded")
-            values.update(derive_plant_metrics(values))
-            values.update(derive_cop_metrics(values))
-            self.diagnostic_messages = diagnostic_notes(values)
+            if self.config_entry.data.get("transport") == "ha_entity_bridge":
+                # The bridge computes paired metrics only when reporting times
+                # are sufficiently aligned. Never recompute them from raw values.
+                missing = set(self.driver.mapping) - set(values)
+                self.diagnostic_messages = (["Missing/stale source points: " + ", ".join(sorted(missing))]
+                                            if missing else [])
+                if values.get("controller_alarm_active") == 1:
+                    self.diagnostic_messages.append("Mapped controller alarm is active")
+            else:
+                values.update(derive_plant_metrics(values))
+                values.update(derive_cop_metrics(values))
+                self.diagnostic_messages = diagnostic_notes(values)
             if self.guide:
                 self.guide.baseline(values)
                 if (self.config_entry.options.get(CONF_AI_AUTO, False)
