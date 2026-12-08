@@ -59,3 +59,9 @@ VENDOR_MODELS["Wilo"] = ("Stratos MAXO", "Stratos GIGA")
 VENDOR_MODELS["Belimo"] = ("Modbus actuator", "Modbus VAV", "BACnet actuator")
 VENDOR_MODELS["Schneider Electric"] = ("SpaceLogic MP-C",)
 VENDOR_MODELS["Siemens"] += ("Desigo PXC4 E16", "Desigo PXC5 E24", "Desigo PXC7 E400")
+
+# External integration routes are separate from physical native drivers.
+from .entity_bridge import EXTERNAL_MODELS
+for _vendor, _models in EXTERNAL_MODELS.items():
+    VENDOR_MODELS[_vendor] = tuple(VENDOR_MODELS.get(_vendor, ())) + tuple(_models)
+VENDOR_MODELS["Samsung"] += ("EHS MIM-B19N (direct RTU alpha)",)
