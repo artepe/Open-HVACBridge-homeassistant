@@ -7,6 +7,8 @@ This directory indexes vendor-driver development for the primary Home Assistant 
 | [NIBE Direct USB](nibe-direct-usb/README.md) | Home Assistant | nibe-direct-usb-v0.1.0-alpha.1 | One F1355-28, 9445R7: USB identity, selected register reads, S1 curve write and readback restoration |
 | [Thermia Genesis](thermia-genesis/README.md) | Home Assistant | thermia-genesis-v0.1.0-alpha.1 | Field Modbus reads on selected Genesis equipment; candidate module and simulator tests |
 
+| [Four-vendor Modbus](four-vendor-modbus/README.md) | OpenLVI | Not scheduled | Candidate read-only profiles for ÄssäControl, classic NWPM, CASA Smart and Volcano EC; no physical validation |
+
 ## Release lifecycle
 
 1. Research: record exact hardware, firmware and evidence.
