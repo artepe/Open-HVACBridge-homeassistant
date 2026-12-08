@@ -61,7 +61,7 @@ optional companion feature rather than a separate primary product.
 | **NIBE Direct USB** | EMMY COM / USB CDC ACM | F1355-28, 9445R7: selected reads; S1 curve write and readback restoration | [Development hub](modules/development/nibe-direct-usb/README.md) |
 | **Thermia Genesis** | Modbus TCP | Selected field reads; complete module acceptance pending | [Development hub](modules/development/thermia-genesis/README.md) |
 
-Planned independent driver alpha releases are not yet published; the primary acceptance target is Home Assistant. Neither module is in the main distribution catalog. [Development index and release gates](modules/development/README.md).
+A native read-only driver candidate is available on the development branch: [alpha scope, setup and remaining validation](docs/OPENHVAC_HEATPUMP_ALPHA.md). Planned independent driver alpha releases are not yet published; the primary acceptance target is Home Assistant. Neither module is in the main distribution catalog. [Development index and release gates](modules/development/README.md).
 
 ## Download modules
 
