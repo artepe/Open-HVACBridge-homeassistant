@@ -1,5 +1,6 @@
 """Local HTTP, USB and Modbus drivers. No writes occur during discovery."""
 from __future__ import annotations
+import asyncio
 import logging
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -19,17 +20,19 @@ class ModbusDriver:
             data[CONF_MODEL], data.get(CONF_FIRMWARE, ""), data.get(CONF_PROFILE, ""), data.get(CONF_APPLICATION, "")
         )
         self.client = None
+        self._io_lock = asyncio.Lock()
+        self._write_uncertain = False
 
     async def async_connect(self):
         from pymodbus.client import AsyncModbusTcpClient, AsyncModbusSerialClient
         if self.data[CONF_TRANSPORT] == "modbus_tcp":
             self.client = AsyncModbusTcpClient(
-                self.data[CONF_HOST], port=self.data[CONF_PORT], timeout=4, retries=1
+                self.data[CONF_HOST], port=self.data[CONF_PORT], timeout=4, retries=0
             )
         else:
             self.client = AsyncModbusSerialClient(
                 port=self.data[CONF_PORT], baudrate=self.data[CONF_BAUDRATE],
-                parity=self.data.get(CONF_PARITY, "N"), stopbits=1, bytesize=8, timeout=4, retries=1
+                parity=self.data.get(CONF_PARITY, "N"), stopbits=1, bytesize=8, timeout=4, retries=0
             )
         await self.client.connect()
         if not self.client.connected:
@@ -50,43 +53,58 @@ class ModbusDriver:
         return decode(result.registers, point)
 
     async def async_read(self):
-        values = {}
-        for point in self.points:
-            try:
-                value = await self._read_point(point)
-                if value is not None:
-                    values[point.key] = value
-            except Exception as err:
-                _LOGGER.warning("Ouman point %s unavailable: %s", point.key, err)
-        return values
+        async with self._io_lock:
+            if self.client is None or not self.client.connected:
+                if self.client is not None:
+                    self.client.close()
+                await self.async_connect()
+            values = {}
+            for point in self.points:
+                if not self.client.connected:
+                    break
+                try:
+                    value = await self._read_point(point)
+                    if value is not None:
+                        values[point.key] = value
+                except Exception as err:
+                    _LOGGER.debug("Modbus point %s unavailable: %s", point.key, err)
+            return values
 
     async def async_write(self, point: Register, value: float):
-        if not self.data.get(CONF_ALLOW_WRITES, False):
-            raise ValueError("Writes were not enabled during configuration")
-        if point.area != "holding":
-            raise ValueError("Input registers cannot be written")
-        # encode enforces the fixed, model-verified register write allowlist.
-        raw = encode(float(value), point)
-        if self.client is None or not self.client.connected:
-            raise ConnectionError("Modbus disconnected")
-        if len(raw) == 1:
-            response = await self.client.write_register(
-                point.address - 1, raw[0], device_id=self.data[CONF_UNIT_ID]
-            )
-        else:
-            response = await self.client.write_registers(
-                point.address - 1, raw, device_id=self.data[CONF_UNIT_ID]
-            )
-        if response.isError():
-            raise ValueError("Modbus write returned exception")
-        actual = await self._read_point(point)
-        if abs(actual - float(value)) > (0.5 / 10 ** point.decimals + 1e-6):
-            raise ValueError(f"Setpoint read-back mismatch: {actual!r}")
+        async with self._io_lock:
+            if not self.data.get(CONF_ALLOW_WRITES, False):
+                raise ValueError("Writes were not enabled during configuration")
+            if self._write_uncertain:
+                raise ValueError("Previous write uncertain; verify the controller locally before reloading")
+            # Never trust a caller-supplied Register as its own allowlist.
+            if point not in self.points or not point.writable or point.area != "holding":
+                raise ValueError("Point is not in this controller's write allowlist")
+            raw = encode(float(value), point)
+            if self.client is None or not self.client.connected:
+                raise ConnectionError("Modbus disconnected")
+            try:
+                if len(raw) == 1:
+                    response = await self.client.write_register(
+                        point.address - 1, raw[0], device_id=self.data[CONF_UNIT_ID])
+                else:
+                    response = await self.client.write_registers(
+                        point.address - 1, raw, device_id=self.data[CONF_UNIT_ID])
+                if response.isError():
+                    raise ValueError("Modbus write returned exception")
+                actual = await self._read_point(point)
+                if actual is None or abs(actual - float(value)) > (0.5 / 10 ** point.decimals + 1e-6):
+                    raise ValueError(f"Setpoint read-back mismatch: {actual!r}")
+            except (Exception, asyncio.CancelledError):
+                # The controller may already have applied the write. Never
+                # resend automatically, even if the acknowledgement was lost.
+                self._write_uncertain = True
+                raise
 
     async def async_close(self):
-        if self.client is not None:
-            self.client.close()
-            self.client = None
+        async with self._io_lock:
+            if self.client is not None:
+                self.client.close()
+                self.client = None
 
 class HttpDriver:
     """EH-800 HTTP via the same verified library as HA core's integration."""
