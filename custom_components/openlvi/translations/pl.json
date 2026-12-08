@@ -40,7 +40,9 @@
           "bacnet_device_id": "Instancja urządzenia BACnet",
           "bacnet_local_address": "Lokalny adres BACnet IP/CIDR",
           "bacnet_local_instance": "Lokalna instancja klienta BACnet",
-          "lab_confirm": "Akceptuję eksperymentalne EMMY USB tylko na urządzeniu testowym; reset hosta może zakłócić port serwisowy"
+          "lab_confirm": "Akceptuję eksperymentalne EMMY USB tylko na urządzeniu testowym; reset hosta może zakłócić port serwisowy",
+          "source_max_age": "Maksymalny wiek danych źródłowych (sekundy)",
+          "samsung_confirm": "Potwierdź MIM-B19N, jedną jednostkę wewnętrzną (indeks 0), izolowane RS485 i brak innego mastera"
         }
       }
     },
