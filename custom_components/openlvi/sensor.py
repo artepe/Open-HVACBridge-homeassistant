@@ -1,5 +1,6 @@
 """Sensor entities for model-specific Ouman points."""
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
+from .heatpump_profiles import NEW_TRANSPORTS
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN, CONF_MODEL, CONF_VENDOR, CONF_ALLOW_WRITES
 
@@ -44,6 +45,17 @@ class OumanSensor(CoordinatorEntity, SensorEntity):
             self._attr_translation_key = f"eh800b_{point.key}"
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{point.key}_sensor"
         self._attr_native_unit_of_measurement = point.unit
+        if coordinator.config_entry.data.get("transport") in NEW_TRANSPORTS:
+            if point.unit == "°C":
+                self._attr_device_class = SensorDeviceClass.TEMPERATURE
+            if point.unit in ("°C", "K", "rpm", "%"):
+                self._attr_state_class = SensorStateClass.MEASUREMENT
+
+    @property
+    def available(self):
+        if self.coordinator.config_entry.data.get("transport") in NEW_TRANSPORTS:
+            return super().available and self.point.key in (self.coordinator.data or {})
+        return super().available
 
     @property
     def native_value(self):
