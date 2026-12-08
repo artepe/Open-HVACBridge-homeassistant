@@ -6,7 +6,7 @@ Local ESPHome relay example for the traditional Tehowatti electric boiler's NO t
 
 **Validation:** manufacturer-documented / hardware-unverified  
 **Module:** jaspi-tehowatti-contact  
-**Source commit:** 2c72df09bf7c4247a62ad28a4b1b11565da57394
+**Source commit:** ae34a4d91e64c9c01bf23bc544a1e846596244ec
 
 ## Install
 
