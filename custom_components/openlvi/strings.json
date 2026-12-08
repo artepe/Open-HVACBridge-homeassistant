@@ -40,7 +40,9 @@
           "bacnet_device_id": "Remote BACnet device instance",
           "bacnet_local_address": "Local BACnet IP/CIDR (e.g. 192.168.1.50/24)",
           "bacnet_local_instance": "Local BACnet client instance",
-          "lab_confirm": "I accept experimental EMMY USB on a test device only; host reset can interrupt the controller console"
+          "lab_confirm": "I accept experimental EMMY USB on a test device only; host reset can interrupt the controller console",
+          "source_max_age": "Maximum source age (seconds)",
+          "samsung_confirm": "Confirm MIM-B19N, one indoor unit (index 0), isolated RS485 and no other master"
         }
       }
     },

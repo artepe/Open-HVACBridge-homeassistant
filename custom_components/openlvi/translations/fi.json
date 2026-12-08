@@ -40,7 +40,9 @@
           "bacnet_device_id": "BACnet-kohdelaitteen instanssi",
           "bacnet_local_address": "Paikallinen BACnet IP/CIDR",
           "bacnet_local_instance": "BACnet-asiakkaan instanssi",
-          "lab_confirm": "Hyväksyn kokeellisen EMMY USB -yhteyden vain testilaitteella; isäntäkoneen nollaus voi häiritä ohjaimen huoltoporttia"
+          "lab_confirm": "Hyväksyn kokeellisen EMMY USB -yhteyden vain testilaitteella; isäntäkoneen nollaus voi häiritä ohjaimen huoltoporttia",
+          "source_max_age": "Lähdetiedon enimmäisikä (sekuntia)",
+          "samsung_confirm": "Vahvistan MIM-B19N:n, yhden sisäyksikön (indeksi 0), erotetun RS485:n ja ettei väylällä ole muuta masteria"
         }
       }
     },

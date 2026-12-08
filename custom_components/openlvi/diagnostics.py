@@ -51,7 +51,7 @@ async def async_get_config_entry_diagnostics(hass, entry):
     """Redacted native HA diagnostics for the two experimental heat pump profiles."""
     from .heatpump_profiles import NEW_TRANSPORTS
     coordinator = getattr(entry, "runtime_data", None)
-    if entry.data.get("transport") not in NEW_TRANSPORTS:
+    if entry.data.get("transport") not in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
         return {"diagnostics": "Detailed export not implemented for this legacy profile"}
     if coordinator is None:
         return {"available": False}

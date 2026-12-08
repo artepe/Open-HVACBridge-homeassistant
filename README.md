@@ -56,6 +56,8 @@ optional companion feature rather than a separate primary product.
 
 ## Development modules
 
+The multi-vendor expansion candidate adds a common read-only HA entity bridge for existing integrations and a native Samsung MIM-B19N RTU alpha adapter. See [upstream compatibility and setup](docs/OPENHVAC_UPSTREAM_EXPANSION.md). Third-party integrations and gateways remain separate installations; this is not plug-and-play native support.
+
 | Module | Interface | Hardware evidence | Development |
 |---|---|---|---|
 | **NIBE Direct USB** | EMMY COM / USB CDC ACM | F1355-28, 9445R7: selected reads; S1 curve write and readback restoration | [Development hub](modules/development/nibe-direct-usb/README.md) |

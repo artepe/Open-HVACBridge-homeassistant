@@ -45,15 +45,15 @@ class OumanSensor(CoordinatorEntity, SensorEntity):
             self._attr_translation_key = f"eh800b_{point.key}"
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{point.key}_sensor"
         self._attr_native_unit_of_measurement = point.unit
-        if coordinator.config_entry.data.get("transport") in NEW_TRANSPORTS:
+        if coordinator.config_entry.data.get("transport") in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
             if point.unit == "°C":
                 self._attr_device_class = SensorDeviceClass.TEMPERATURE
-            if point.unit in ("°C", "K", "rpm", "%"):
+            if point.unit in ("°C", "K", "rpm", "%", "kW", "Hz", "ppm") or point.key == "measured_cop":
                 self._attr_state_class = SensorStateClass.MEASUREMENT
 
     @property
     def available(self):
-        if self.coordinator.config_entry.data.get("transport") in NEW_TRANSPORTS:
+        if self.coordinator.config_entry.data.get("transport") in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
             return super().available and self.point.key in (self.coordinator.data or {})
         return super().available
 

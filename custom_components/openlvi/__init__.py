@@ -32,9 +32,18 @@ class OumanCoordinator(DataUpdateCoordinator):
             values = await self.driver.async_read()
             if not values:
                 raise ValueError("No points responded")
-            values.update(derive_plant_metrics(values))
-            values.update(derive_cop_metrics(values))
-            self.diagnostic_messages = diagnostic_notes(values)
+            if self.config_entry.data.get("transport") == "ha_entity_bridge":
+                # The bridge computes paired metrics only when reporting times
+                # are sufficiently aligned. Never recompute them from raw values.
+                missing = set(self.driver.mapping) - set(values)
+                self.diagnostic_messages = (["Missing/stale source points: " + ", ".join(sorted(missing))]
+                                            if missing else [])
+                if values.get("controller_alarm_active") == 1:
+                    self.diagnostic_messages.append("Mapped controller alarm is active")
+            else:
+                values.update(derive_plant_metrics(values))
+                values.update(derive_cop_metrics(values))
+                self.diagnostic_messages = diagnostic_notes(values)
             if self.guide:
                 self.guide.baseline(values)
                 if (self.config_entry.options.get(CONF_AI_AUTO, False)
@@ -55,7 +64,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     effective_config = dict(entry.data)
     effective_config[CONF_ALLOW_WRITES] = bool(entry.options.get(
         CONF_ALLOW_WRITES, entry.data.get(CONF_ALLOW_WRITES, False)))
-    if effective_config.get("transport") in NEW_TRANSPORTS:
+    if effective_config.get("transport") in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
         # Experimental adapters cannot be switched to write mode via options.
         effective_config[CONF_ALLOW_WRITES] = False
     driver = make_transport(hass, effective_config)
