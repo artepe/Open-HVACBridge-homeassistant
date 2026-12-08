@@ -6,7 +6,7 @@
 
 
 
-[Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Supported equipment](#supported-equipment) · [Developer guide](CONTRIBUTING.md)
+[Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Equipment and verification limits](#equipment-and-verification-limits) · [Developer guide](CONTRIBUTING.md)
 
 [![Module packages](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml)
 [![Core checks](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml)
