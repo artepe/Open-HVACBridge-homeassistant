@@ -34,6 +34,19 @@ class WriterTests(unittest.TestCase):
             c.write_curve_point(0,1,6)
         c.request.assert_not_called()
 
+    def test_invalid_unit(self):
+        for unit in (0, 248):
+            with self.assertRaises(ValueError):
+                Client(Mock(),unit)
+
+    def test_interrupted_write_is_uncertain(self):
+        a,data,c,audit=self.fixture(apply=True)
+        c.write_curve_point.side_effect=KeyboardInterrupt
+        with patch("builtins.input",return_value="APPLY"),self.assertRaises(RuntimeError):
+            execute(c,a,audit)
+        c.write_curve_point.assert_called_once()
+        self.assertEqual(audit.call_args.args[0],"outcome_uncertain")
+
     def test_bad_ack(self):
         c=Client(Mock())
         c.request=Mock(return_value=b"bad")
