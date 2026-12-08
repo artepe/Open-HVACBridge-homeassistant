@@ -34,6 +34,17 @@ local ownership of equipment, and make device protocols openly testable.
 > Mango Tuya Local supports a captured device profile, not every Tuya heat
 > pump. Never assume a supported brand implies plug-and-play operation.
 
+## Developers and hardware testers needed
+
+OpenHVAC is actively looking for developers, HVAC technicians, building
+automation specialists and Home Assistant users to help move experimental
+integrations toward reliable, reproducible hardware support.
+
+You do not need to know how to code to contribute. Access to real equipment
+and the ability to verify readings against the controller are valuable.
+
+[Join the project or volunteer to test](#contribute) · [Open an issue](https://github.com/artepe/Open-HVACBridge-homeassistant/issues/new)
+
 ## What works today
 
 Start with the individual downloadable modules below. The project is experimental,
@@ -160,9 +171,27 @@ See [Security](SECURITY.md) for vulnerability reporting and safe deployment.
 
 ## Contribute
 
-Hardware testers, automation specialists and developers are welcome.
-Please provide the precise device model, firmware, interface, redacted logs
-and reproduction steps. Unsupported functions should remain read-only.
+We need contributors in the following areas:
+
+- **Hardware testing:** verify readings on real heat pumps, ventilation units
+  and building automation controllers, especially NIBE, Thermia, Ouman,
+  Swegon and other documented research targets.
+- **Development:** improve Python and Home Assistant integrations, Modbus,
+  BACnet and USB protocol support, automated tests and error handling.
+- **Documentation and field feedback:** improve installation instructions,
+  document firmware differences and report reproducible compatibility issues.
+
+To volunteer, open an issue titled `Hardware tester: manufacturer and model`
+or `Developer: area of interest`. For hardware reports, include the exact
+model, firmware version, interface, expected and observed behavior, and
+redacted logs where available. Do not share credentials or local keys.
+
+Start with read-only testing. Verify readings against the physical controller
+and do not enable unreviewed writes on live equipment. Unsupported functions
+should remain read-only. Developers can submit focused pull requests with
+tests and documented evidence.
+
+Both small contributions and longer-term collaboration are welcome.
 
 [Report an issue](https://github.com/artepe/Open-HVACBridge-homeassistant/issues) · [Contributing guide](CONTRIBUTING.md) ·
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
