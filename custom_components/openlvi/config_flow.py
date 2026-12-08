@@ -114,13 +114,13 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 elif kind == "http" and not str(trial[CONF_URL]).startswith("http://"):
                     raise ValueError("EH-800 requires a local http:// URL")
-                if kind in NEW_TRANSPORTS:
-                    # Reject duplicates before opening a physical connection.
+                if kind in (*NEW_TRANSPORTS, "usb", "modbus_rtu", "mbus_serial", "modbus_tcp"):
+                    # Reject duplicates involving the new profiles before opening a connection.
                     from .heatpump_connections import connection_key
                     key = await self.hass.async_add_executor_job(connection_key, trial)
                     for existing in self.hass.config_entries.async_entries(DOMAIN):
                         other = await self.hass.async_add_executor_job(connection_key, existing.data)
-                        if key == other:
+                        if key is not None and key == other and (kind in NEW_TRANSPORTS or existing.data.get(CONF_TRANSPORT) in NEW_TRANSPORTS):
                             return self.async_abort(reason="already_configured")
                 # Connection check is read-only. Never write to a device here.
                 driver = make_transport(self.hass, trial)
