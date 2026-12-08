@@ -2,9 +2,9 @@
 
 # Open HVAC
 
-### The universal HVAC integration for Home Assistant
+### Local HVAC monitoring and control for Home Assistant (experimental)
 
-**One Home Assistant experience. Multiple manufacturers. Local control.**
+
 
 [Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Supported equipment](#supported-equipment) · [Developer guide](CONTRIBUTING.md)
 
@@ -34,25 +34,22 @@ local ownership of equipment, and make device protocols openly testable.
 > Mango Tuya Local supports a captured device profile, not every Tuya heat
 > pump. Never assume a supported brand implies plug-and-play operation.
 
-## Home Assistant-first roadmap
+## What works today
 
-The goal is one coherent integration experience: choose a manufacturer,
-model and supported connection in Home Assistant, then expose verified
-measurements, alarms and reviewed controls as native devices and entities.
+Start with the individual downloadable modules below. The project is experimental,
+not a universal plug-and-play integration. Only the legacy Ouman USB module has
+a documented hardware-tested release; this does not certify the newer core.
 
-| Layer | Role |
+| Evidence level | Scope |
 |---|---|
-| Home Assistant integration | Primary product: configuration, device registry, entities, automations and dashboards |
-| Vendor drivers | NIBE, Thermia, Ouman, Mango and other model-specific adapters |
-| Diagnostics | Data quality, alarm interpretation, energy analysis and local service views within Home Assistant |
-| Research and developer tools | Optional standalone CLI, offline analysis and protocol evidence; not required for normal use |
+| Hardware-tested legacy release | Ouman EH-800B USB, v0.1.2, one controller |
+| Selected field observations | Mango R290 captured profile; NIBE F1355-28 USB; Thermia Genesis Modbus |
+| Offline tests | Selected OpenLVI register maps, protocol decoding and package checks |
+| Research / unverified | Other model names and site-specific maps; no compatibility promise |
 
-A single HACS-installable core is a future goal, not a current installation
-claim. Retain the existing `openlvi` domain and entity identifiers; do not
-rename existing integrations or force migrations. Manufacturer-specific
-alpha packages may be developed independently while moving toward a
-common configuration experience. Service Studio, if developed, is an
-optional companion feature rather than a separate primary product.
+NIBE and Thermia field observations are **not** released Home Assistant drivers.
+The [development index](modules/development/README.md) lists their separate status.
+A single HACS-installable core is a goal, not available today.
 
 ## Development modules
 
@@ -67,7 +64,7 @@ Planned independent driver alpha releases are not yet published; the primary acc
 
 **Choose only what you need.** Each link opens a small, dedicated download
 branch. Select **Code → Download ZIP** on that branch. These snapshots are
-automatically maintained from the main project and contain no unrelated modules.
+automatically maintained from main. Back up your HA configuration before installing.
 
 | Module | What you get | Validation | Download |
 |---|---|---|---|
@@ -111,9 +108,9 @@ Installation guides: [Danfoss MCX / DEVIreg 330](docs/DANFOSS_MCX_DEVIREG330.md)
 [SCADA](docs/OPENLVI_EXTENSIONS.md) ·
 [ESP32](esp32_s3/README.md).
 
-## Supported equipment
+## Equipment and verification limits
 
-Support is tied to a **specific protocol and firmware**, not merely a brand name.
+A manufacturer in the setup menu is not evidence of compatibility. These are specific documented or experimental interfaces; only the indicated physical tests have been reported.
 
 | Equipment | Interface / scope | Current validation |
 |---|---|---|
