@@ -6,7 +6,7 @@ LAN-local Tuya 3.5 heat pump integration; 770 model-specific parameter routes.
 
 **Validation:** beta  
 **Module:** mango-tuya-local  
-**Source commit:** 71b6ac3d654735f476dbd939f047b03b2d434b98
+**Source commit:** 97d5ceb93a470cfa1386bb33c46081649cc674c8
 
 ## Install
 
