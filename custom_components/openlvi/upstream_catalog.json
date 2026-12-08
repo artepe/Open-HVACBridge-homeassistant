@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "note": "External routes consume already installed HA entities; not native drivers or physical verification. License labels describe upstream root licenses, not dependencies. No upstream firmware bundled.",
+  "devices": [
+    {
+      "vendor": "LG",
+      "model": "Therma V",
+      "domain": "lg_heatpump",
+      "repo": "lg-heatpump/lg_heatpump",
+      "license": "Apache-2.0",
+      "interface": "Modbus",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Samsung",
+      "model": "EHS MIM-B19N",
+      "domain": "samsung_ehs",
+      "repo": "andyharding1983/ha-samsung-ehs",
+      "license": "MIT",
+      "interface": "Modbus RTU",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Stiebel Eltron",
+      "model": "ISG",
+      "domain": "stiebel_eltron_isg",
+      "repo": "pail23/stiebel_eltron_isg_component",
+      "license": "MIT",
+      "interface": "Modbus TCP",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Tecalor",
+      "model": "ISG",
+      "domain": "stiebel_eltron_isg",
+      "repo": "pail23/stiebel_eltron_isg_component",
+      "license": "MIT",
+      "interface": "Modbus TCP",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "IDM",
+      "model": "Navigator",
+      "domain": "idm_heatpump",
+      "repo": "Xerolux/idm-heatpump-hass",
+      "license": "MIT",
+      "interface": "Modbus TCP",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Panasonic",
+      "model": "Aquarea",
+      "domain": "mqtt",
+      "repo": "heishamon/HeishaMon",
+      "license": "MPL-2.0",
+      "interface": "HeishaMon gateway / MQTT",
+      "route": "external_gateway"
+    },
+    {
+      "vendor": "Mitsubishi",
+      "model": "Ecodan / Zubadan",
+      "domain": "esphome",
+      "repo": "gekkekoe/esphome-ecodan-hp",
+      "license": "GPL-3.0",
+      "interface": "CN105 / ESPHome",
+      "route": "external_gateway"
+    },
+    {
+      "vendor": "Daikin",
+      "model": "Altherma",
+      "domain": "mqtt",
+      "repo": "Arnold-n/P1P2MQTT",
+      "license": "CC-BY-NC-ND-4.0 (software; see project terms)",
+      "interface": "P1/P2 / MQTT",
+      "route": "external_gateway"
+    },
+    {
+      "vendor": "Bosch",
+      "model": "EMS-compatible equipment",
+      "domain": "mqtt",
+      "repo": "emsesp/EMS-ESP32",
+      "license": "GPL-3.0",
+      "interface": "EMS / MQTT",
+      "route": "external_gateway"
+    },
+    {
+      "vendor": "Buderus",
+      "model": "EMS-compatible equipment",
+      "domain": "mqtt",
+      "repo": "emsesp/EMS-ESP32",
+      "license": "GPL-3.0",
+      "interface": "EMS / MQTT",
+      "route": "external_gateway"
+    },
+    {
+      "vendor": "Alpha Innotec",
+      "model": "Luxtronik",
+      "domain": "luxtronik2",
+      "repo": "BenPru/luxtronik",
+      "license": "MIT",
+      "interface": "Ethernet",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Novelan",
+      "model": "Luxtronik",
+      "domain": "luxtronik2",
+      "repo": "BenPru/luxtronik",
+      "license": "MIT",
+      "interface": "Ethernet",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Midea",
+      "model": "Compatible Heatman profile",
+      "domain": "heatman",
+      "repo": "NetoSimoes/ha-heatman",
+      "license": "MIT",
+      "interface": "Modbus",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Swegon",
+      "model": "CASA",
+      "domain": "swegon_modbus",
+      "repo": "majorfrog/swegon_modbus",
+      "license": "MIT",
+      "interface": "Modbus RTU",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Vallox",
+      "model": "MyVallox",
+      "domain": "vallox",
+      "repo": "home-assistant/core",
+      "license": "Apache-2.0 (core; verify dependencies)",
+      "interface": "Local HA integration",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Systemair",
+      "model": "SAVE",
+      "domain": "systemair_modbus",
+      "repo": "Howard0000/home-assistant-systemair-modbus",
+      "license": "MIT",
+      "interface": "Modbus TCP/RTU (model dependent)",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Komfovent",
+      "model": "C5",
+      "domain": "komfovent_c5",
+      "repo": "siku2/hass-komfovent-c5",
+      "license": "MIT",
+      "interface": "Modbus TCP",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Komfovent",
+      "model": "C6",
+      "domain": "pykomfovent",
+      "repo": "mostaszewski/hass-pykomfovent",
+      "license": "MIT",
+      "interface": "Local network (verify model)",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Zehnder",
+      "model": "ComfoAir",
+      "domain": "comfoconnect",
+      "repo": "home-assistant/core",
+      "license": "Apache-2.0 (core; verify dependencies)",
+      "interface": "ComfoConnect LAN gateway",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Helios",
+      "model": "Legacy RS485",
+      "domain": "helios_vallox_ventilation",
+      "repo": "Tom-Bom-badil/home-assistant_helios-vallox",
+      "license": "GPL-3.0",
+      "interface": "RS485",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Vallox",
+      "model": "Legacy SE RS485",
+      "domain": "helios_vallox_ventilation",
+      "repo": "Tom-Bom-badil/home-assistant_helios-vallox",
+      "license": "GPL-3.0",
+      "interface": "RS485",
+      "route": "external_ha"
+    },
+    {
+      "vendor": "Elco",
+      "model": "Unspecified",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Unverified",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Wolf",
+      "model": "Unspecified",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Unverified",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Enervent",
+      "model": "eAir / eWind",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Koja",
+      "model": "KojaControl",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Regin",
+      "model": "Corrigo",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing OpenLVI profiles",
+      "route": "existing_core"
+    },
+    {
+      "vendor": "Ouman",
+      "model": "EH / Ouflex",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing OpenLVI modules",
+      "route": "existing_core"
+    },
+    {
+      "vendor": "Danfoss",
+      "model": "ECL / MCX",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing OpenLVI profiles",
+      "route": "existing_core"
+    },
+    {
+      "vendor": "Siemens",
+      "model": "Climatix / Desigo",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Honeywell",
+      "model": "CentraLine",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Fidelix",
+      "model": "FX",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Schneider",
+      "model": "SpaceLogic",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Grundfos",
+      "model": "CIM500",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Wilo",
+      "model": "Stratos",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing catalog; site map required",
+      "route": "research_only"
+    },
+    {
+      "vendor": "Kamstrup",
+      "model": "MULTICAL",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing OpenLVI M-Bus route",
+      "route": "existing_core"
+    },
+    {
+      "vendor": "NIBE",
+      "model": "F1355-28",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Native USB alpha PR #45",
+      "route": "existing_core"
+    },
+    {
+      "vendor": "Thermia",
+      "model": "Genesis",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Native Modbus alpha PR #45",
+      "route": "existing_core"
+    },
+    {
+      "vendor": "Mango",
+      "model": "Tuya Local",
+      "domain": null,
+      "repo": null,
+      "license": null,
+      "interface": "Existing separate integration",
+      "route": "existing_core"
+    }
+  ],
+  "diagnostics": [
+    {
+      "repo": "waermewacht/integration",
+      "domain": "waermewacht",
+      "license": "MIT",
+      "route": "external optional diagnostics; no code imported"
+    }
+  ]
+}
