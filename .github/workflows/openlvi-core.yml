@@ -7,6 +7,7 @@ on:
       - 'tests/test_ouman_universal_profiles.py'
       - 'tests/test_openlvi_vendor_profiles.py'
       - 'tests/test_openlvi_modbus_safety.py'
+      - 'tests/test_openlvi_modbus_wire.py'
       - 'tests/test_openlvi_usb_controls.py'
       - 'tests/test_openlvi_ai_guide.py'
       - 'tests/test_openlvi_localization.py'
@@ -27,6 +28,7 @@ on:
       - 'tests/test_ouman_universal_profiles.py'
       - 'tests/test_openlvi_vendor_profiles.py'
       - 'tests/test_openlvi_modbus_safety.py'
+      - 'tests/test_openlvi_modbus_wire.py'
       - 'tests/test_openlvi_localization.py'
       - 'tests/test_openlvi_register_offsets.py'
       - 'tests/test_openlvi_lorawan_inspector.py'
@@ -70,3 +72,5 @@ jobs:
           sig = inspect.signature(AsyncModbusTcpClient.read_holding_registers)
           assert 'device_id' in sig.parameters, str(sig)
           PY
+      - name: Test real Modbus TCP client against local wire peer
+        run: python -m unittest discover -s tests -p 'test_openlvi_modbus_wire.py' -v
