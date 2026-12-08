@@ -15,12 +15,12 @@ Verified scope: CDC ACM identity, selected RI reads, register 47007 correspondin
 ## Target module layout
 
 - Dedicated transport and typed register metadata.
-- Read-only diagnostics CLI, offline export analyzer and optional Service Studio UI.
-- Separate local maintenance write tool, disabled by default; exact model/firmware and reviewed parameter allowlist.
+- Home Assistant config entry, coordinated read-only polling, sensor and alarm entities, native diagnostics and dashboard support. Optional CLI and offline export analyzer for development.
+- Native settings entities only after separate write acceptance; disabled by default, exact model/firmware and reviewed parameter allowlist. Local maintenance CLI remains optional.
 - Tests and fixtures, installation guide, compatibility matrix, changelog and independent ZIP.
 
 ## Alpha gates
 
-Review the archive and upstream MIT attribution, exclude customer exports and vendor firmware, test reply parsing and failed/partial I/O, verify exclusive access and RTS/CRLF shutdown, establish safe uncertain-write handling and confirm physical-panel restoration. No raw memory access or generic remote write endpoint. Document the console's USB-reset hang risk and test the supported host platforms on authorized equipment. Home Assistant and long-duration service operation remain separate acceptance targets.
+Review the archive and upstream MIT attribution, exclude customer exports and vendor firmware, test reply parsing and failed/partial I/O, verify exclusive access and RTS/CRLF shutdown, establish safe uncertain-write handling and confirm physical-panel restoration. No raw memory access or generic remote write endpoint. Document the console's USB-reset hang risk and test the supported host platforms on authorized equipment. Home Assistant OS USB access, stable entity IDs, config-entry setup/unload, availability, recorder compatibility and long-duration operation are primary alpha acceptance targets. Do not expose a raw write service. Preserve existing integration domains.
 
 Do not package the entire research directory. No download branch or release is created by this index.
