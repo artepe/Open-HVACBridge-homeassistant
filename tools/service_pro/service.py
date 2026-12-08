@@ -10,11 +10,15 @@ from contextlib import closing, contextmanager
 from datetime import datetime
 from connection_tools import profiles, usb_ports, lan_devices, connection_check, tcp_check, log_error
 from mango import PROFILE as MANGO_PROFILE, REGISTERS as MANGO_REGISTERS, TIMEOUT as MANGO_TIMEOUT
-from mango import ha_diagnostic_inputs, ha_snapshots, measurement, modbus_snapshots, websocket_url
+from mango import ha_current_rows, ha_diagnostic_inputs, ha_snapshots, measurement, modbus_snapshots, websocket_url
 import mango_mirror as mirror
 import parameter_engine as engineering
 from service_history import ServiceHistory, Transitions
 from drivers.nibe_emmy.nibe_usb_driver import Console, REGISTER_IDS
+from workbench import Recorder, Inventory, readings
+from analysis_engine import Alarms, observations, pressure_ratio
+from ai_diagnostics import AI
+from thermodynamics import state_points
 from waveshare_monitor import ReplyError, SessionView, monitor
 ROOT=Path(__file__).resolve().parent
 DATA=Path(os.environ.get('OPENHVAC_DATA',str(Path.home()/'Library'/'Application Support'/'OpenHVAC Service Pro')))
@@ -204,7 +208,10 @@ def config(d, *, require_authorization=True):
     if c['parity'] not in ('N','E','O'): raise ValueError('Virheellinen pariteetti')
     if (mode in ('thermia','nibe_tcp','tcp','waveshare') or (mode=='mango' and c['transport']=='modbus')) and (not c['host'] or len(c['host'])>253 or not re.fullmatch(r'[A-Za-z0-9.:%_-]+',c['host'])): raise ValueError('Syötä laitteen IP tai host')
     if mode in ('tcp','rtu','waveshare') and c['address']+c['count']>65536: raise ValueError('Osoitealue ylittää 65535')
-    if mode=='rtu' and not c['serial'].startswith('/dev/cu.'): raise ValueError('Valitse macOS USB-RS485 /dev/cu.*')
+    if mode=='rtu':
+        supported=('/dev/cu.',) if sys.platform=='darwin' else ('/dev/serial/by-id/','/dev/ttyUSB','/dev/ttyACM')
+        if not c['serial'].startswith(supported):
+            raise ValueError('Valitse paikallinen USB-RS485-portti')
     if require_authorization and mode!='demo' and d.get('authorized') is not True: raise ValueError('Vahvista käyttöoikeus laitteeseen')
     return c
 
@@ -327,6 +334,10 @@ class Engine:
         self.tuya_inflight = False
         self.ha_parameter_values = {}
         self.journal = engineering.Journal(database)
+        self.recorder = Recorder(database)
+        self.inventory = Inventory()
+        self.alarms = Alarms(database)
+        self.ai = AI(database,self.recorder)
         self.service_history = ServiceHistory(database)
         self.transitions = Transitions()
 
@@ -341,7 +352,11 @@ class Engine:
             if self.thread and self.thread.is_alive(): raise ValueError('Pysäytä edellinen yhteys ensin')
             if self.blocked: raise ValueError('Aiempi kirjoitus epävarma. Varmista fyysinen tila ennen ohjelman uudelleenkäynnistystä.')
             if c['mode']=='nibe' and self.serial_blocked: raise ValueError('USB-istunto epävarma. Tarkista ohjain ennen sovelluksen uudelleenkäynnistystä.')
+            self.recorder.end(self.session)
             self.session=str(uuid.uuid4())
+            self.inventory = Inventory()
+            with self.alarms.lock:
+                self.alarms.runtime.clear()
             self.c=dict(c, session_id=self.session)
             self.hist=[];self.pending=None;self.stop=threading.Event()
             self.write_session = self.parameter_scope = None
@@ -359,21 +374,49 @@ class Engine:
     def disconnect(self):
         with self.lock:
             self.stop.set(); self.pending=None; self.write_session=None
+            self.recorder.end(self.session)
             if not self.thread or not self.thread.is_alive(): self.latest={'status':'stopped','mode':self.c['mode'] if self.c else None,'rows':[]}
     def publish(self,identity,rows, **metadata):
-        ts=time.time(); derived,findings=(diagnostics(rows) if self.c['mode']!='mango' else ({},[])); sample={'status':'live','mode':self.c['mode'],'identity':identity,'time':ts,'rows':rows,'derived':derived,'findings':findings}
+        ts=time.time()
+        if metadata.get('mango_ha'):
+            rows=ha_current_rows(rows,ts)
+        derived,findings=(diagnostics(rows) if self.c['mode']!='mango' else ({},[])); sample={'status':'live','mode':self.c['mode'],'identity':identity,'time':ts,'rows':rows,'derived':derived,'findings':findings}
         sample.update(metadata)
+        sample['device_profile'] = {'model':self.c.get('model') or identity,
+                                    'firmware':identity.rsplit('version:',1)[-1].split(',')[0].strip()
+                                    if self.c['mode']=='nibe' and 'version:' in identity else
+                                    identity.removeprefix('Genesis ') if self.c['mode']=='thermia' else None,
+                                    'source':self.c.get('transport',self.c['mode'])}
+
         values = {row['key']: row['value'] for row in rows}
         if 'snapshot_fresh' in metadata:
             sample['status'] = 'live' if metadata['snapshot_fresh'] else 'stale'
             sample['mango_diagnostics'] = mirror.diagnostics(rows)
             values.update({item['key']: item['value'] for item in sample['mango_diagnostics']})
+        with self.lock:
+            pref = self.recorder.prefs
+            selected = set(pref.get('selection',[])+pref.get('cards',[]))
+            cop = pref.get('cop_source')
+            if cop:
+                selected.add(cop)
+            with closing(database()) as db:
+                for payload, in db.execute('SELECT payload FROM workbench_rules'):
+                    selected.update(test['key'] for test in json.loads(payload)['tests'])
+            extras = list(self.inventory.rows(ts, selected)) if metadata.get('mango_ha') else []
+        sample['workbench_entities'] = extras
         ha_inputs = ha_diagnostic_inputs(rows, ts) if metadata.get('mango_ha') else []
         if metadata.get('mango_ha'):
+            for extra in extras:
+                if extra['key']==cop and extra['value'] is not None and extra['unit'] in ('W','kW'):
+                    ha_inputs = [r for r in ha_inputs if r['key']!='mango_grid_input_kw']
+                    ha_inputs.append(dict(extra,key='mango_grid_input_kw',unit='kW',
+                                          value=extra['value']/1000 if extra['unit']=='W' else extra['value']))
             sample['mango_diagnostics'] = mirror.diagnostics(ha_inputs)
             values.update({item['key']: item['value'] for item in sample['mango_diagnostics']})
         with closing(database()) as db, db:
-            db.execute('INSERT INTO samples VALUES(?,?,?)',(self.session,ts,json.dumps(sample,ensure_ascii=False)))
+            self.recorder.capture(db,self.session,sample,self.c.get('transport',self.c['mode']))
+            if not self.stop.is_set() and self.c['mode']!='demo':
+                self.alarms.evaluate(db,self.session,ts,readings(sample,ts))
             if 'snapshot_fresh' in metadata:
                 self.transitions.record(db, self.session, rows)
             elif metadata.get('mango_ha'):
@@ -435,7 +478,15 @@ class Engine:
             values = engineering.ha_mango_parameters(states, registry, time.time())
             with self.lock:
                 self.ha_parameter_values = values
-        stream = (ha_snapshots(c, self.stop, ha_token, update_parameters) if via_ha
+        def observe(event, first, second):
+            with self.lock:
+                if event=='initial':
+                    self.inventory.reset(first,second)
+                elif event=='state':
+                    self.inventory.update(first,second)
+                else:
+                    self.inventory.set_devices(first)
+        stream = (ha_snapshots(c, self.stop, ha_token, update_parameters, observe) if via_ha
                   else modbus_snapshots(c, self.stop, TCP, ModbusError))
         try:
             with closing(stream):
@@ -523,11 +574,16 @@ class Engine:
                 state['transport'] = self.c['transport']
             if state.get('mango_ha') and state.get('status')=='live':
                 now = time.time()
-                state['mango_diagnostics'] = mirror.diagnostics(ha_diagnostic_inputs(state['rows'], now))
-                state['rows'] = [dict(r, value=None, quality='stale')
-                                 if r['key'] in ('mango_grid_input_kw','mango_liquid_temperature') and
-                                 not mirror.valid_age(mirror.timestamp(r['updated']),now,mirror.POINT_AGE)
-                                 else r for r in state['rows']]
+                state['rows'] = ha_current_rows(state['rows'],now)
+                inputs = ha_diagnostic_inputs(state['rows'],now)
+                cop = self.recorder.prefs.get('cop_source')
+                if cop:
+                    for meter in self.inventory.rows(now,{cop}):
+                        if meter['value'] is not None and meter['unit'] in ('W','kW'):
+                            inputs = [r for r in inputs if r['key']!='mango_grid_input_kw']
+                            inputs.append(dict(meter,key='mango_grid_input_kw',unit='kW',
+                                               value=meter['value']/1000 if meter['unit']=='W' else meter['value']))
+                state['mango_diagnostics'] = mirror.diagnostics(inputs)
             if state.get('transport') == 'mirror' and 'snapshot_fresh' in state:
                 now = time.time()
                 fresh = state['snapshot_fresh'] and mirror.valid_age(
@@ -541,6 +597,23 @@ class Engine:
                 wave = self.wave.snapshot()
                 state.update(status=wave['status'], waveshare=wave, rows=list(self.wave.rows))
             return state
+    def alarm_watchdog(self, stop):
+        while not stop.wait(5):
+            try:
+                with self.lock:
+                    current = self.state()
+                    session = self.session
+                    if not session or not self.c or self.c['mode']=='demo' or self.stop.is_set():
+                        continue
+                    now = time.time()
+                    connection_lost = current.get('status') in ('error','stale')
+                    if not connection_lost:
+                        continue
+                    with closing(database()) as db,db:
+                        self.alarms.evaluate(db,session,now,{},connection_lost=True)
+            except (OSError,ValueError,sqlite3.Error):
+                logging.getLogger('openhvac').exception('Local alarm evaluation failed')
+
     def _nibe_ready(self):
         if (not self.c or self.c['mode']!='nibe' or self.serial_blocked
                 or self.stop.is_set() or self.latest.get('status')!='snapshot'
@@ -595,7 +668,7 @@ class Engine:
                     or request.get('confirm') != 'APPLY' or request.get('authorized') is not True):
                 raise ValueError('Muutoksen vahvistus puuttuu tai on vanhentunut')
             try:
-                actual = engineering.apply(self.journal, self._nibe_adapter, pending['plan'])
+                actual = engineering.apply(self.journal, self._nibe_adapter, pending['plan'], session=self.session)
             except Exception:
                 self.serial_blocked = True
                 raise
@@ -704,9 +777,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.valid():return self.reply(403,{'error':'Forbidden'})
         if self.path=='/':return self.reply(200,(ROOT/'index.html').read_text().replace('__TOKEN__',TOKEN).encode(),'text/html; charset=utf-8')
-        if self.path in ('/engineering.js','/engineering.css'):
+        if self.path in ('/engineering.js','/engineering.css','/scada.js','/scada.css','/process.js','/trend.js','/echarts.min.js'):
             name = self.path[1:]
             mime = 'text/javascript' if name.endswith('.js') else 'text/css'
+            if not (ROOT/name).is_file():
+                return self.reply(404,{'error':'Tiedosto puuttuu'})
             return self.reply(200,(ROOT/name).read_bytes(),mime+'; charset=utf-8')
         if self.headers.get('X-OpenHVAC-Token')!=TOKEN:return self.reply(403,{'error':'Forbidden'})
         if self.path=='/api/mango/profile':return self.reply(200,{'rows':[measurement(r) for r in MANGO_REGISTERS],'notes':MANGO_PROFILE['notes']})
@@ -753,7 +828,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.valid() or self.headers.get('X-OpenHVAC-Token')!=TOKEN or self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}':return self.reply(403,{'error':'Forbidden'})
         try:
             n=int(self.headers.get('Content-Length',0))
-            if not 0<n<=8192:raise ValueError('Virheellinen pyyntö')
+            if not 0<n<=65536:raise ValueError('Virheellinen pyyntö')
             d=json.loads(self.rfile.read(n))
             if self.path=='/api/connect':
                 c = config(d)
@@ -772,6 +847,45 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=='/api/connection-check':r=connection_check(config(d))
             elif self.path=='/api/profiles/save':r=profiles(database,'save',d.get('name'),config(d['config'],require_authorization=False))
             elif self.path=='/api/profiles/delete':r=profiles(database,'delete',d.get('name'))
+            elif self.path=='/api/workbench':
+                with E.lock:
+                    current=E.state()
+                    r=dict(prefs=E.recorder.prefs,session=E.session,
+                           entities=list(E.inventory.rows(time.time())) if current.get('status')=='live' else [],
+                           rows=current.get('rows',[]),derived=current.get('mango_diagnostics',[]),
+                           recordings=E.recorder.sessions() if d.get('recordings') else [])
+            elif self.path=='/api/workbench/save':r=E.recorder.save(d)
+            elif self.path=='/api/recording':r=E.recorder.control(E.session,d)
+            elif self.path in ('/api/trend','/api/trend.csv'):
+                if self.path.endswith('.csv'):
+                    return self.reply(200,E.recorder.export(d).encode('utf-8-sig'),
+                                      'text/csv; charset=utf-8','trend.csv')
+                r=E.recorder.range(d.get('session') or E.session,d.get('from'),d.get('to'),d.get('keys',[]))
+                r['findings']=observations(r)
+            elif self.path=='/api/replay':r=E.recorder.frame(d['session'],d['time'])
+            elif self.path=='/api/alarms':
+                if d.get('action')=='save': E.alarms.save(d)
+                if d.get('action')=='ack': E.alarms.acknowledge(d.get('id'))
+                if d.get('action')=='remove': E.alarms.remove(d.get('id'))
+                r=E.alarms.list()
+            elif self.path=='/api/pressure':
+                state=E.state()
+                now=time.time()
+                latest=readings(state,now) if state.get('status')=='live' and now-state.get('time',0)<30 else {}
+                low=latest.get('hp_low_pressure',latest.get('low_pressure'))
+                high=latest.get('hp_high_pressure',latest.get('high_pressure'))
+                reference=d.get('reference')
+                value=None
+                if low and high and low[1]==high[1] and low[1] in ('bar','bar(a)','bar(g)'):
+                    if (low[1]=='bar(g)' and reference!='gauge' or low[1]=='bar(a)' and reference!='absolute'):
+                        raise ValueError('Referenssi on ristiriidassa rekisterikartan kanssa')
+                    if low[3] is None or high[3] is None or abs(low[3]-high[3])<=30:
+                        value=pressure_ratio(low[0],high[0],reference,d.get('ambient'))
+                r={'value':value,'reason':'Tarvitaan hyväksytyt paineet, painereferenssi ja ylipaineelle mitattu ilmanpaine'}
+            elif self.path=='/api/thermodynamics':r=state_points(d)
+            elif self.path=='/api/ai/settings':r=E.ai.settings(d)
+            elif self.path=='/api/ai/analyze':r=E.ai.analyze(d)
+            elif self.path=='/api/ai/history':r=E.ai.history()
             elif self.path=='/api/parameters':r=E.parameters(d)
             elif self.path=='/api/parameter-favorite':r={'favorites':E.journal.favorites(d.get('key'),d.get('favorite'))}
             elif self.path=='/api/parameter-arm':r=E.arm(d)
@@ -830,11 +944,14 @@ def main():
         print('Open HVAC Service Pro:', url, flush=True)
         if not args.no_browser:
             webbrowser.open(url)
+        watchdog_stop=threading.Event()
+        threading.Thread(target=E.alarm_watchdog,args=(watchdog_stop,),daemon=True).start()
         try:
             server.serve_forever()
         finally:
             # Stop polling first. A request accepted just before shutdown may
             # still be running, so drain handlers and stop the engine again.
+            watchdog_stop.set()
             E.stop.set()
             server.server_close()
             E.disconnect()

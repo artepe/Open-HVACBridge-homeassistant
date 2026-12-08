@@ -1,0 +1,49 @@
+:root{--surface:#141b23;--canvas:#0d131a;--edge:#303c47;--active:#72d7c6;--ink:#eef3f6;--sub:#afbdc8}
+body{background:var(--canvas);color:var(--ink)}
+body.scada-ready>header{height:60px;padding:8px 24px;border-bottom:1px solid var(--edge);background:#101820}
+body.scada-ready>main{display:none}
+#scadaShell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:calc(100vh - 60px)}
+#scadaNav{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:17px 12px;border-right:1px solid var(--edge);background:#111821}
+#scadaNav button{width:100%;text-align:left;padding:10px 12px;margin:2px 0;border:1px solid transparent;background:transparent;color:var(--sub);font-weight:550;white-space:nowrap}
+#scadaNav button[aria-current="page"]{color:var(--ink);background:#243139;border-color:#416461;border-left:3px solid var(--active)}
+.scada-content{padding:18px clamp(14px,2vw,34px);min-width:0}
+.workspace-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.workspace-bar h2{font-size:clamp(22px,2vw,32px);margin:0}
+.scada-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:8px 14px;margin:10px 0}
+.scada-toolbar button,.workspace-bar button,.scada-content section>button{width:auto;margin:0}
+.scada-toolbar label{min-width:100px;margin:0}
+.scada-toolbar input:not([type=checkbox]),.scada-toolbar select{max-width:330px}
+.scada-content section,.scada-content aside{background:var(--surface);border-color:var(--edge);max-width:none;margin-bottom:12px}
+.scada-content aside{position:static;width:auto}
+.scada-content table th{background:#1b2630;z-index:1}
+.scada-table{max-height:64vh;overflow:auto}
+.scada-table table{min-width:900px}
+.scada-table th{position:sticky;top:0}
+.scada-table small{display:block;color:var(--sub);margin-top:4px}
+.scada-table button{width:auto;margin:0}
+.scada-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.scada-metrics .metric{min-height:82px;padding:13px;border:1px solid var(--edge)}
+.scada-metrics .value{font-size:clamp(22px,2vw,30px);font-variant-numeric:tabular-nums}
+#plantDiagram{width:100%;max-height:74vh;min-height:300px;display:block;background:#0e151d;border:1px solid var(--edge);border-radius:8px}
+#plantDiagram text{fill:#e9f2f7;font-size:17px;font-family:system-ui,sans-serif}
+#plantDiagram .reading{fill:#a8e8df;font-size:15px;font-variant-numeric:tabular-nums}
+#plantDiagram .tag{fill:#a7bac8;font-size:13px;letter-spacing:1.2px}
+#plantDiagram .equipment{cursor:pointer;outline:none}
+#plantDiagram .equipment:focus-visible .panel,#plantDiagram .equipment:hover .panel{stroke:#d9fffa;stroke-width:3}
+#plantDiagram .flow-overlay{animation:pipeflow var(--rate,3s) linear infinite}
+#plantDiagram .rotating{animation:rotateplant var(--rate,2s) linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pipeflow{to{stroke-dashoffset:-48}}@keyframes rotateplant{to{transform:rotate(360deg)}}
+#trendChart{height:min(64vh,720px);min-height:420px;min-width:0}
+#trendPrint.trend-max{position:fixed;inset:62px 0 0;z-index:15;margin:0;overflow:auto}
+#trendPrint.trend-max #trendChart{height:72vh}
+#legacyProcessMount .split section>svg{display:none}
+.focus-scada #scadaShell{grid-template-columns:minmax(0,1fr)}
+.focus-scada #scadaNav{display:none}
+#aiOutput{white-space:pre-wrap;max-height:55vh}
+#reportOutput img{max-width:100%;max-height:220px}
+#reportOutput svg{width:100%;max-height:500px;background:#0e151d}
+@media(max-width:850px){#scadaShell{grid-template-columns:164px minmax(0,1fr)}#scadaNav{padding:8px 4px}#scadaNav button{font-size:12px;padding:7px}.scada-content{padding:10px}#trendChart{min-height:340px}}
+@media(prefers-reduced-motion:reduce){#plantDiagram .rotating,#plantDiagram .flow-overlay{animation:none}}
+@media print{body.scada-ready>main,#scadaNav,.workspace-bar,.scada-toolbar,#reportMount{display:none!important}#scadaShell{display:block!important}.scada-content{padding:0}#reportOutput *{color:#111!important}#reportOutput svg text{fill:#fff}#trendChart{height:470px}}
+
+#phGraph:not(:empty){height:430px;min-width:0;background:#dfe8ee}

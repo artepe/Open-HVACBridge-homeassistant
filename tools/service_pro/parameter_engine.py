@@ -151,6 +151,8 @@ class Journal:
                 id TEXT PRIMARY KEY, created REAL NOT NULL, device TEXT NOT NULL,
                 identity TEXT NOT NULL, parameter TEXT NOT NULL, original INTEGER NOT NULL,
                 target INTEGER NOT NULL, status TEXT NOT NULL, verified REAL)''')
+            if 'session' not in {row[1] for row in db.execute('PRAGMA table_info(parameter_changes)')}:
+                db.execute('ALTER TABLE parameter_changes ADD COLUMN session TEXT')
             db.execute('CREATE TABLE IF NOT EXISTS parameter_favorites(key TEXT PRIMARY KEY)')
             db.execute('''CREATE TABLE IF NOT EXISTS parameter_backups(
                 id TEXT PRIMARY KEY, created REAL NOT NULL, label TEXT NOT NULL,
@@ -160,15 +162,17 @@ class Journal:
         with closing(self.database()) as db:
             return db.execute("SELECT EXISTS(SELECT 1 FROM parameter_changes WHERE status IN ('pending','uncertain'))").fetchone()[0] == 1
 
-    def begin(self, plan):
+    def begin(self, plan, session=None):
         change_id = secrets.token_hex(16)
         with closing(self.database()) as db, db:
             db.execute('BEGIN IMMEDIATE')
             if db.execute("SELECT 1 FROM parameter_changes WHERE status IN ('pending','uncertain') LIMIT 1").fetchone():
                 raise RuntimeError('Aiempi muutos on epävarma')
-            db.execute('INSERT INTO parameter_changes VALUES (?,?,?,?,?,?,?,?,NULL)',
+            db.execute('''INSERT INTO parameter_changes(
+                           id,created,device,identity,parameter,original,target,status,verified,session)
+                           VALUES (?,?,?,?,?,?,?,?,NULL,?)''',
                        (change_id, time.time(), plan['device'], plan['identity'], plan['parameter'],
-                        plan['original'], plan['target'], 'pending'))
+                        plan['original'], plan['target'], 'pending', session))
         return change_id
 
     def finish(self, change_id, verified):
@@ -180,7 +184,7 @@ class Journal:
         with closing(self.database()) as db:
             db.row_factory = sqlite3.Row
             return [dict(row) for row in db.execute('''SELECT id, created, identity, parameter,
-                original, target, status, verified FROM parameter_changes ORDER BY created DESC LIMIT 100''')]
+                original, target, status, verified, session FROM parameter_changes ORDER BY created DESC LIMIT 100''')]
 
     def restoration(self, change_id, adapter):
         with closing(self.database()) as db:
@@ -226,14 +230,14 @@ def preview(adapter, request):
                 identity=adapter.identity, device=adapter.device)
 
 
-def apply(journal, open_adapter, plan):
+def apply(journal, open_adapter, plan, *, session=None):
     change_id = None
     try:
         with open_adapter() as adapter:
             request = dict(parameter=plan['parameter'], expected=plan['original'], value=plan['target'])
             if preview(adapter, request) != plan:
                 raise ValueError('Laitteen tunniste muuttui')
-            change_id = journal.begin(plan)
+            change_id = journal.begin(plan,session)
             adapter.write(plan['parameter'], plan['original'], plan['target'])
             if adapter.read(plan['parameter']) != plan['target']:
                 raise RuntimeError('Takaisinluku ei täsmää')

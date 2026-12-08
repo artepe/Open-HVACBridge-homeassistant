@@ -185,6 +185,10 @@ def diagnostics(rows):
     derive('saturation_delta', 'Lauhdutus- ja höyrystymislämpötilan erotus', 'K',
            [('hp_cond_sat_temperature', '°C'), ('hp_evap_sat_temperature', '°C')],
            lambda cond, evap: cond - evap)
+    derive('condenser_water_approach', 'Lauhdutuslämpötila − menovesi', 'K',
+           [('hp_cond_sat_temperature','°C'),('hp_menovesi','°C')],lambda sat, water: sat-water)
+    derive('evaporator_ambient_approach', 'Ulkoilma − höyrystyminen (ulkoanturi)', 'K',
+           [('hp_ulkolampotila','°C'),('hp_evap_sat_temperature','°C')],lambda ambient, sat: ambient-sat)
     derive('compressor_error', 'Kompressorin nopeuspoikkeama (toteuma − tavoite)', 'rps',
            [('hp_running_speed', 'rps'), ('hp_compressor_target_speed', 'rps')],
            lambda actual, target: actual - target)

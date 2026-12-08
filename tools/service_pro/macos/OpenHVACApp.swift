@@ -2,6 +2,7 @@ import AppKit
 import OSLog
 import SwiftUI
 import WebKit
+import UserNotifications
 
 @MainActor
 final class LocalService: ObservableObject {
@@ -167,7 +168,9 @@ struct ServiceWebView: NSViewRepresentable {
     func makeNSView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
-        config.userContentController.add(context.coordinator, name: "printService")
+        for name in ["printService", "fullScreen", "detachTrend", "notifyAlarm"] {
+            config.userContentController.add(context.coordinator, name: name)
+        }
         let web = WKWebView(frame: .zero, configuration: config)
         context.coordinator.web = web
         web.navigationDelegate = context.coordinator
@@ -180,6 +183,7 @@ struct ServiceWebView: NSViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, WKScriptMessageHandler {
         weak var web: WKWebView?
+        private var trendWindow: NSWindow?
         let origin: URL
         private var destinations: [ObjectIdentifier: (folder: URL, file: URL)] = [:]
 
@@ -207,8 +211,44 @@ struct ServiceWebView: NSViewRepresentable {
 
         func userContentController(_ userContentController: WKUserContentController,
                                    didReceive message: WKScriptMessage) {
-            guard message.name == "printService", message.frameInfo.isMainFrame,
-                  let web, let window = web.window else { return }
+            guard message.frameInfo.isMainFrame, let web, let window = web.window else { return }
+            if message.name == "notifyAlarm", let info = message.body as? [String: Any] {
+                let center = UNUserNotificationCenter.current()
+                if info["request"] as? Bool == true {
+                    center.requestAuthorization(options: [.alert, .sound]) { _, _ in }
+                } else if let id = info["id"] as? String, let title = info["title"] as? String {
+                    let content = UNMutableNotificationContent()
+                    content.title = "OpenHVAC · " + String(title.prefix(100))
+                    content.sound = .default
+                    center.add(UNNotificationRequest(identifier: "openhvac-alarm-" + id,
+                                                     content: content, trigger: nil)) { _ in }
+                }
+                return
+            }
+            if message.name == "fullScreen" {
+                window.toggleFullScreen(nil)
+                return
+            }
+            if message.name == "detachTrend" {
+                if let trendWindow {
+                    trendWindow.makeKeyAndOrderFront(nil)
+                    return
+                }
+                var address = URLComponents(url: origin, resolvingAgainstBaseURL: false)
+                address?.fragment = "trend"
+                guard let url = address?.url else { return }
+                let detached = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1280, height: 820),
+                                        styleMask: [.titled, .closable, .resizable, .miniaturizable],
+                                        backing: .buffered, defer: false)
+                detached.isReleasedWhenClosed = false
+                detached.title = "OpenHVAC · Trend Analyzer"
+                detached.contentView = NSHostingView(rootView: ServiceWebView(url: url))
+                detached.center()
+                trendWindow = detached
+                detached.makeKeyAndOrderFront(nil)
+                return
+            }
+            guard message.name == "printService" else { return }
             let info = NSPrintInfo.shared.copy() as! NSPrintInfo
             info.orientation = .landscape
             web.printOperation(with: info).runModal(for: window, delegate: nil,
