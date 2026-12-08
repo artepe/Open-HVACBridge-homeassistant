@@ -55,7 +55,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     effective_config = dict(entry.data)
     effective_config[CONF_ALLOW_WRITES] = bool(entry.options.get(
         CONF_ALLOW_WRITES, entry.data.get(CONF_ALLOW_WRITES, False)))
-    if effective_config.get("transport") in NEW_TRANSPORTS:
+    if effective_config.get("transport") in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
         # Experimental adapters cannot be switched to write mode via options.
         effective_config[CONF_ALLOW_WRITES] = False
     driver = make_transport(hass, effective_config)
