@@ -2,9 +2,9 @@
 
 # Open HVAC
 
-### Local-first building automation for Home Assistant
+### The universal HVAC integration for Home Assistant
 
-**One project. Independent modules. Your equipment, your network.**
+**One Home Assistant experience. Multiple manufacturers. Local control.**
 
 [Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Supported equipment](#supported-equipment) · [Developer guide](CONTRIBUTING.md)
 
@@ -17,11 +17,12 @@
 
 ---
 
-Open HVAC is an open-source umbrella project for connecting heat pumps,
-heating controllers, ventilation equipment and building automation to
-Home Assistant via **local interfaces where technically supported**.
-The OpenLVI Bridge integration is its multi-vendor core; other integrations
-ship as independently installable modules.
+OpenHVAC is a Home Assistant-first open-source project for heat pumps,
+heating controllers, ventilation and building automation using **local
+interfaces where technically supported**. Home Assistant is the primary
+user interface, automation engine and deployment target. The existing
+OpenLVI Bridge integration (`openlvi`) is the multi-vendor core; existing
+independently installable integrations remain supported.
 
 The goal is to reduce unnecessary vendor-cloud dependencies, preserve
 local ownership of equipment, and make device protocols openly testable.
@@ -33,14 +34,25 @@ local ownership of equipment, and make device protocols openly testable.
 > Mango Tuya Local supports a captured device profile, not every Tuya heat
 > pump. Never assume a supported brand implies plug-and-play operation.
 
-## Project structure
+## Home Assistant-first roadmap
 
-| Product track | Purpose | Status |
-|---|---|---|
-| **OpenHVAC Bridge** | Continuous local telemetry, Home Assistant integrations and automation | Existing modules; mixed validation |
-| **OpenHVAC Service Studio** | Standalone service diagnostics, register inspection and commissioning tools | Development direction; not a released desktop application |
+The goal is one coherent integration experience: choose a manufacturer,
+model and supported connection in Home Assistant, then expose verified
+measurements, alarms and reviewed controls as native devices and entities.
 
-The same vendor transport may serve both tracks. Device-specific compatibility and write permissions remain explicit. Research evidence is separate from installable code.
+| Layer | Role |
+|---|---|
+| Home Assistant integration | Primary product: configuration, device registry, entities, automations and dashboards |
+| Vendor drivers | NIBE, Thermia, Ouman, Mango and other model-specific adapters |
+| Diagnostics | Data quality, alarm interpretation, energy analysis and local service views within Home Assistant |
+| Research and developer tools | Optional standalone CLI, offline analysis and protocol evidence; not required for normal use |
+
+A single HACS-installable core is a future goal, not a current installation
+claim. Retain the existing `openlvi` domain and entity identifiers; do not
+rename existing integrations or force migrations. Manufacturer-specific
+alpha packages may be developed independently while moving toward a
+common configuration experience. Service Studio, if developed, is an
+optional companion feature rather than a separate primary product.
 
 ## Development modules
 
@@ -49,7 +61,7 @@ The same vendor transport may serve both tracks. Device-specific compatibility a
 | **NIBE Direct USB** | EMMY COM / USB CDC ACM | F1355-28, 9445R7: selected reads; S1 curve write and readback restoration | [Development hub](modules/development/nibe-direct-usb/README.md) |
 | **Thermia Genesis** | Modbus TCP | Selected field reads; complete module acceptance pending | [Development hub](modules/development/thermia-genesis/README.md) |
 
-Planned independent alpha releases are not yet published. Neither module is in the main distribution catalog. [Development index and release gates](modules/development/README.md).
+Planned independent driver alpha releases are not yet published; the primary acceptance target is Home Assistant. Neither module is in the main distribution catalog. [Development index and release gates](modules/development/README.md).
 
 ## Download modules
 
