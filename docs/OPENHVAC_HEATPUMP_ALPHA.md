@@ -41,8 +41,8 @@ the cleanup cannot be guaranteed.
   examples/lovelace-openlvi-heatpump.yaml.
 - Example measured COP and seasonal performance templates:
   examples/openlvi-heatpump-efficiency.yaml. No inferred COP from RPM.
-- Build via the existing core module packager. No new standalone release
-  artifacts or HACS publication yet.
+- Build via the existing core module packager. A single-domain HACS candidate
+  is staged by tools/stage_hacs_candidate.py and CI; no HACS publication yet.
 
 ## Remaining release gates
 
@@ -51,10 +51,11 @@ the cleanup cannot be guaranteed.
    run a controlled hardware endurance test. Existing fixture tests are
    not end-to-end hardware or HA tests.
 3. Validate fault indications, sensor quality, firmware and all values.
-4. Review single-domain HACS packaging: the current core imports a separate
-   ouman_eh800 domain and the umbrella repository distributes multiple
-   domains. Do not add a misleading HACS manifest before dependency
-   isolation, package tests and installation validation.
+4. Validate the single-domain staging artifact and USB fallback in Home Assistant.
+   HACS requires a single integration per distribution repository; the main
+   development repository still has multiple domains. Review the separate
+   distribution repository, HACS validation and Home Assistant Brands before
+   public release. See https://hacs.dev/docs/publish/integration/.
 5. Review the NIBE bounded S1 setting separately before offering any HA
    write control. Thermia writes have no verified physical acceptance.
 6. Build independent alpha ZIPs only from reviewed allowlisted files;
