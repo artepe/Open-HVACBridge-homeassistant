@@ -6,7 +6,7 @@
 
 **One project. Independent modules. Your equipment, your network.**
 
-[Download modules](#download-modules) · [Getting started](#getting-started) · [Supported equipment](#supported-equipment) · [Developer guide](CONTRIBUTING.md)
+[Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Supported equipment](#supported-equipment) · [Developer guide](CONTRIBUTING.md)
 
 [![Module packages](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml)
 [![Core checks](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml)
@@ -32,6 +32,24 @@ local ownership of equipment, and make device protocols openly testable.
 > while OpenLVI multi-vendor drivers are largely simulator-tested.
 > Mango Tuya Local supports a captured device profile, not every Tuya heat
 > pump. Never assume a supported brand implies plug-and-play operation.
+
+## Project structure
+
+| Product track | Purpose | Status |
+|---|---|---|
+| **OpenHVAC Bridge** | Continuous local telemetry, Home Assistant integrations and automation | Existing modules; mixed validation |
+| **OpenHVAC Service Studio** | Standalone service diagnostics, register inspection and commissioning tools | Development direction; not a released desktop application |
+
+The same vendor transport may serve both tracks. Device-specific compatibility and write permissions remain explicit. Research evidence is separate from installable code.
+
+## Development modules
+
+| Module | Interface | Hardware evidence | Development |
+|---|---|---|---|
+| **NIBE Direct USB** | EMMY COM / USB CDC ACM | F1355-28, 9445R7: selected reads; S1 curve write and readback restoration | [Development hub](modules/development/nibe-direct-usb/README.md) |
+| **Thermia Genesis** | Modbus TCP | Selected field reads; complete module acceptance pending | [Development hub](modules/development/thermia-genesis/README.md) |
+
+Planned independent alpha releases are not yet published. Neither module is in the main distribution catalog. [Development index and release gates](modules/development/README.md).
 
 ## Download modules
 
@@ -97,7 +115,9 @@ Support is tied to a **specific protocol and firmware**, not merely a brand name
 | Roth Touchline PL, 8-channel 230V | Standalone ESPHome read-only monitoring of unused isolated heat-source relay; **no Modbus** | Manufacturer-documented output; hardware unverified |
 | Danfoss MCX programmable controllers | Optional RS485 Modbus RTU with application-exported, operator-supplied read-only point list | Hardware/program unknown; no automatic register map or writes |
 | DEVIreg 330 (+5...+45 C) | External 5 C setback, via separate correctly installed relay and per-zone HA price blueprint; **not Modbus** | Manufacturer-documented feature; hardware unverified |
-| Vallox, Siemens, Honeywell, NIBE, Uponor, Tosibox and others | Candidate integrations and/or site-specific maps | Research; not universal plug-and-play |
+| Vallox, Siemens, Honeywell, Uponor, Tosibox and others | Candidate integrations and/or site-specific maps | Research; not universal plug-and-play |
+
+For the NIBE and Thermia research tracks, see [Development modules](#development-modules). These tracks are not yet released integrations.
 
 For exact point maps, limitations and references, read the
 [engineering reference](docs/ENGINEERING_REFERENCE.md),
