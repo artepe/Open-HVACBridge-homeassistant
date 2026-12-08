@@ -3,9 +3,11 @@ from datetime import timedelta
 from time import monotonic
 import voluptuous as vol
 import logging
+import asyncio
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, SupportsResponse
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import DOMAIN, CONF_ALLOW_WRITES
@@ -56,7 +58,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         CONF_ALLOW_WRITES, entry.data.get(CONF_ALLOW_WRITES, False)))
     driver = make_transport(hass, effective_config)
     try:
-        await driver.async_connect()
+        try:
+            await driver.async_connect()
+        except (ConnectionError, OSError, TimeoutError) as err:
+            raise ConfigEntryNotReady("Local controller not reachable") from err
         coordinator = OumanCoordinator(hass, driver, entry)
         await coordinator.async_config_entry_first_refresh()
         coordinator.guide = OpenLVIGuide(hass, entry, coordinator)
@@ -70,8 +75,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
             entry.async_create_background_task(
                 hass, coordinator.guide.review(), "OpenLVI first local AI review")
         return True
-    except Exception:
-        await driver.async_close()
+    except (Exception, asyncio.CancelledError):
+        try:
+            await driver.async_close()
+        except Exception:
+            _LOGGER.warning("Driver cleanup after failed setup failed", exc_info=True)
         raise
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
