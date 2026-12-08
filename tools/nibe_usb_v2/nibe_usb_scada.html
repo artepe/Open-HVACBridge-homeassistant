@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIBE USB · SCADA</title>
+<style>
+  :root { color-scheme: dark; font: 16px system-ui; background: #10191e; color: #e7f2ef }
+  body { max-width: 860px; padding: 2rem 1rem; margin: auto }
+  h1 { font-size: 1.8rem; margin-bottom: .35rem }
+  p { color: #b7cfca }
+  table { width: 100%; border-collapse: collapse; border-top: 2px solid #65cfb1 }
+  th, td { padding: .8rem .5rem; border-bottom: 1px solid #384b52; text-align: left }
+  td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums }
+</style>
+<h1>NIBE F1355-28 · USB SCADA</h1>
+<p>Simulaatio</p>
+<p id="status" role="status">Odotetaan näytettä</p>
+<table>
+  <thead><tr><th>Tunnus</th><th>Mittaus</th><th>Arvo</th></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+<script>
+  const status = document.getElementById('status');
+  const values = document.getElementById('values');
+  const format = new Intl.NumberFormat('fi-FI');
+  async function refresh() {
+    try {
+      const response = await fetch('/api/v1/snapshot', {cache: 'no-store'});
+      if (!response.ok) throw new Error();
+      const snapshot = await response.json();
+      const rows = Object.entries(snapshot.values).map(([id, sample]) => {
+        const row = document.createElement('tr');
+        for (const text of [id, sample.title, sample.value === null ? '—' :
+          [format.format(sample.value), sample.unit].filter(Boolean).join(' ')]) {
+          row.insertCell().textContent = text;
+        }
+        return row;
+      });
+      values.replaceChildren(...rows);
+      status.textContent = 'Näyte ' + new Date(snapshot.timestamp).toLocaleTimeString('fi-FI');
+    } catch {
+      status.textContent = 'Yhteys simulaattoriin katkesi. Taulukossa on viimeksi saatu näyte.';
+    }
+    setTimeout(refresh, 2000);
+  }
+  refresh();
+</script>
