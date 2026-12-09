@@ -12,6 +12,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .const import DOMAIN, CONF_ALLOW_WRITES
 from .transport import make_transport
+from .heatpump_profiles import NEW_TRANSPORTS
 from .diagnostics import derive_plant_metrics, diagnostic_notes
 from .engineering import derive_cop_metrics
 from .ai_guide import (OpenLVIGuide, CONF_AI_AUTO, CONF_AI_URL, REVIEW_INTERVAL_SECONDS)
@@ -33,9 +34,18 @@ class OumanCoordinator(DataUpdateCoordinator):
             values = await self.driver.async_read()
             if not values:
                 raise ValueError("No points responded")
-            values.update(derive_plant_metrics(values))
-            values.update(derive_cop_metrics(values))
-            self.diagnostic_messages = diagnostic_notes(values)
+            if self.config_entry.data.get("transport") == "ha_entity_bridge":
+                # The bridge computes paired metrics only when reporting times
+                # are sufficiently aligned. Never recompute them from raw values.
+                missing = set(self.driver.mapping) - set(values)
+                self.diagnostic_messages = (["Missing/stale source points: " + ", ".join(sorted(missing))]
+                                            if missing else [])
+                if values.get("controller_alarm_active") == 1:
+                    self.diagnostic_messages.append("Mapped controller alarm is active")
+            else:
+                values.update(derive_plant_metrics(values))
+                values.update(derive_cop_metrics(values))
+                self.diagnostic_messages = diagnostic_notes(values)
             if self.guide:
                 self.guide.baseline(values)
                 if (self.config_entry.options.get(CONF_AI_AUTO, False)
@@ -56,6 +66,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     effective_config = dict(entry.data)
     effective_config[CONF_ALLOW_WRITES] = bool(entry.options.get(
         CONF_ALLOW_WRITES, entry.data.get(CONF_ALLOW_WRITES, False)))
+    if effective_config.get("transport") in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
+        # Experimental adapters cannot be switched to write mode via options.
+        effective_config[CONF_ALLOW_WRITES] = False
     driver = make_transport(hass, effective_config)
     try:
         try:
@@ -67,7 +80,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         coordinator.guide = OpenLVIGuide(hass, entry, coordinator)
         coordinator.guide.baseline(coordinator.data or {})
         entry.runtime_data = coordinator
-        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        await hass.config_entries.async_forward_entry_setups(entry, entry_platforms(entry))
         entry.async_on_unload(entry.add_update_listener(async_update_options))
         if (entry.options.get(CONF_AI_AUTO, False)
             and entry.options.get(CONF_AI_URL, "").strip()):
@@ -82,8 +95,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
             _LOGGER.warning("Driver cleanup after failed setup failed", exc_info=True)
         raise
 
+def entry_platforms(entry):
+    if entry.data.get("transport") == "thermia_genesis_tcp":
+        return [*PLATFORMS, "binary_sensor"]
+    return PLATFORMS
+
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
-    if await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+    if await hass.config_entries.async_unload_platforms(entry, entry_platforms(entry)):
         await entry.runtime_data.driver.async_close()
         return True
     return False

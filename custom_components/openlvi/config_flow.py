@@ -1,5 +1,8 @@
 """OpenLVI Bridge setup: manufacturer, model, transport, credentials."""
 import voluptuous as vol
+import hashlib
+import json
+from .entity_bridge import EXTERNAL_MODELS, parse_mapping
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import AbortFlow
 from homeassistant.helpers import selector
@@ -12,6 +15,8 @@ from .const import (
 )
 from .profiles import profile_for
 from .transport import make_transport
+from .heatpump_profiles import (NIBE_MODEL, NIBE_VERSION, THERMIA_MODEL, THERMIA_VERSION,
+                                NIBE_TRANSPORT, THERMIA_TRANSPORT, NEW_TRANSPORTS)
 from .ai_guide import (CONF_AI_URL, CONF_AI_MODEL, CONF_AI_AUTO,
                        DEFAULT_MODEL, validate_local_ai_url, validate_model)
 
@@ -38,6 +43,20 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             self._data.update(user_input)
             model = self._data[CONF_MODEL]
+            if model in EXTERNAL_MODELS.get(self._data[CONF_VENDOR], ()):
+                self._data[CONF_TRANSPORT] = "ha_entity_bridge"
+                self._data[CONF_ALLOW_WRITES] = False
+                return await self.async_step_connection()
+            if self._data[CONF_VENDOR] == "Samsung" and model == "EHS MIM-B19N (direct RTU alpha)":
+                self._data[CONF_TRANSPORT] = "samsung_ehs_rtu"
+                self._data[CONF_ALLOW_WRITES] = False
+                return await self.async_step_connection()
+            if (self._data[CONF_VENDOR], model) in (("NIBE", NIBE_MODEL), ("Thermia", THERMIA_MODEL)):
+                is_nibe = self._data[CONF_VENDOR] == "NIBE"
+                self._data[CONF_TRANSPORT] = NIBE_TRANSPORT if is_nibe else THERMIA_TRANSPORT
+                self._data[CONF_FIRMWARE] = NIBE_VERSION if is_nibe else THERMIA_VERSION
+                self._data[CONF_ALLOW_WRITES] = False
+                return await self.async_step_connection()
             if self._data[CONF_VENDOR] == "Ouman" and model in ("EH-800", "EH-800B"):
                 self._data[CONF_TRANSPORT] = "http" if model == "EH-800" else "usb"
                 return await self.async_step_connection()
@@ -107,13 +126,27 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     )
                 elif kind == "http" and not str(trial[CONF_URL]).startswith("http://"):
                     raise ValueError("EH-800 requires a local http:// URL")
+                if kind == "ha_entity_bridge":
+                    mapping = parse_mapping(trial[CONF_PROFILE])
+                    digest = hashlib.sha256(json.dumps(mapping, sort_keys=True).encode()).hexdigest()
+                    await self.async_set_unique_id("ha_entity_bridge:" + digest)
+                    self._abort_if_unique_id_configured()
+                if kind in (*NEW_TRANSPORTS, "samsung_ehs_rtu", "usb", "modbus_rtu", "mbus_serial", "modbus_tcp"):
+                    # Reject duplicates involving the new profiles before opening a connection.
+                    from .heatpump_connections import connection_key
+                    key = await self.hass.async_add_executor_job(connection_key, trial)
+                    for existing in self.hass.config_entries.async_entries(DOMAIN):
+                        other = await self.hass.async_add_executor_job(connection_key, existing.data)
+                        if key is not None and key == other and (kind in (*NEW_TRANSPORTS, "samsung_ehs_rtu") or existing.data.get(CONF_TRANSPORT) in (*NEW_TRANSPORTS, "samsung_ehs_rtu")):
+                            return self.async_abort(reason="already_configured")
                 identifier = ":".join(str(trial.get(k, "")) for k in (
                     CONF_VENDOR, CONF_MODEL, CONF_TRANSPORT, CONF_HOST,
                     CONF_PORT, CONF_UNIT_ID, CONF_URL, CONF_BACNET_DEVICE_ID,
                 ))
-                await self.async_set_unique_id(identifier)
-                self._abort_if_unique_id_configured()
-                # Check duplicates before touching the bus. Discovery is always read-only.
+                if kind != "ha_entity_bridge":
+                    await self.async_set_unique_id(identifier)
+                    self._abort_if_unique_id_configured()
+                # Discovery is always read-only and follows duplicate checks.
                 driver = make_transport(self.hass, {**trial, CONF_ALLOW_WRITES: False})
                 try:
                     await driver.async_connect()
@@ -139,6 +172,29 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_USERNAME): str,
                 vol.Required(CONF_PASSWORD): selector.TextSelector(
                     selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
+            }
+        elif kind == "ha_entity_bridge":
+            schema = {
+                vol.Required(CONF_PROFILE): selector.TextSelector(selector.TextSelectorConfig(multiline=True)),
+                vol.Required("source_max_age", default=900): vol.All(vol.Coerce(int), vol.Range(min=60, max=3600)),
+            }
+        elif kind == "samsung_ehs_rtu":
+            schema = {
+                vol.Required(CONF_PORT): str,
+                vol.Required(CONF_BAUDRATE, default=9600): vol.In([9600, 19200]),
+                vol.Required(CONF_UNIT_ID, default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=247)),
+                vol.Required("samsung_confirm", default=False): bool,
+            }
+        elif kind == NIBE_TRANSPORT:
+            schema = {
+                vol.Required(CONF_PORT): str,
+                vol.Required("lab_confirm", default=False): bool,
+            }
+        elif kind == THERMIA_TRANSPORT:
+            schema = {
+                vol.Required(CONF_HOST): str,
+                vol.Required(CONF_PORT, default=502): vol.All(vol.Coerce(int), vol.Range(min=1, max=65535)),
+                vol.Required(CONF_UNIT_ID, default=1): vol.All(vol.Coerce(int), vol.Range(min=1, max=247)),
             }
         elif kind == "usb":
             schema = {

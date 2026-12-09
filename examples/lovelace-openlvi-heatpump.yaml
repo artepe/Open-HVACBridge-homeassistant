@@ -1,0 +1,31 @@
+# Manual native Lovelace card example. Replace every entity ID with your
+# actual registered OpenLVI entities; remove unavailable / unsupported rows.
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |
+      ## OpenHVAC | Heat pump
+      Local telemetry — experimental read-only
+  - type: entities
+    title: Operating values
+    entities:
+      - sensor.replace_outdoor
+      - sensor.replace_supply
+      - sensor.replace_supply_target
+      - sensor.replace_brine_in
+      - sensor.replace_brine_out
+      - sensor.replace_brine_delta_t
+  - type: history-graph
+    title: Temperature history
+    hours_to_show: 24
+    entities:
+      - sensor.replace_supply
+      - sensor.replace_supply_target
+      - sensor.replace_brine_in
+      - sensor.replace_brine_out
+  - type: entities
+    title: Controller diagnostics
+    entities:
+      - sensor.replace_diagnostics
+      # NIBE: add the raw alarm/status code sensor.
+      # Thermia: add the native controller alarm binary sensor.

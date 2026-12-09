@@ -171,7 +171,12 @@ class UsbDriver:
     """
 
     def __init__(self, hass, data):
-        from custom_components.ouman_eh800.ouman import OumanUSB
+        try:
+            from custom_components.ouman_eh800.ouman import OumanUSB
+        except ModuleNotFoundError as err:
+            if err.name not in ("custom_components.ouman_eh800", "custom_components.ouman_eh800.ouman"):
+                raise
+            from .ouman_usb_fallback import OumanUSB
         from .usb_setpoints import USB_SAFE_SETPOINTS
 
         self.hass = hass
@@ -247,6 +252,15 @@ class UsbDriver:
 
 def make_transport(hass, data):
     protocol = data[CONF_TRANSPORT]
+    if protocol == "ha_entity_bridge":
+        from .entity_bridge import EntityBridgeDriver
+        return EntityBridgeDriver(hass, data)
+    if protocol == "samsung_ehs_rtu":
+        from .samsung_readonly import SamsungReadOnlyDriver
+        return SamsungReadOnlyDriver(data)
+    if protocol in ("nibe_emmy_usb", "thermia_genesis_tcp"):
+        from .heatpump_transports import NibeEmmyDriver, ThermiaGenesisDriver
+        return NibeEmmyDriver(hass, data) if protocol == "nibe_emmy_usb" else ThermiaGenesisDriver(data)
     if protocol == "http":
         return HttpDriver(hass, data)
     if protocol == "usb":

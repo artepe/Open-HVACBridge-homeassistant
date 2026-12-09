@@ -44,7 +44,7 @@ local ownership of equipment, and make device protocols openly testable.
 | **Mango Energy R290** | Local Tuya 3.5 | Partial evidence for a captured device profile | [Downloadable device-specific beta](#download-modules) |
 | **Ouman EH-800, A203, S203, C203, H23** | HTTP / limited model-specific Modbus | Experimental profiles | Experimental OpenLVI core |
 
-NIBE and Thermia are active, hardware-informed development tracks, not merely candidate manufacturers. They are not yet production-ready or released Home Assistant integrations. NIBE direct USB is a distinct transport from RS485 Modbus; Thermia compatibility is firmware-specific. No general write support is claimed for either driver. Ouman is not the project's only hardware-investigated manufacturer.
+NIBE and Thermia have native read-only alpha drivers in the OpenLVI core, with hardware-informed profiles. They are not production-ready or independently released Home Assistant integrations. NIBE direct USB is a distinct transport from RS485 Modbus; Thermia compatibility is firmware-specific. No general write support is claimed for either driver. Ouman is not the project's only hardware-investigated manufacturer.
 
 ## Developers and hardware testers needed
 
@@ -70,11 +70,12 @@ a documented hardware-tested release; this does not certify the newer core.
 | Offline tests | Selected OpenLVI register maps, protocol decoding and package checks |
 | Research / unverified | Other model names and site-specific maps; no compatibility promise |
 
-NIBE and Thermia have dedicated driver development and documented field evidence,
-but their Home Assistant drivers are **not yet released**. The
+NIBE and Thermia have experimental native read-only drivers in this source tree, with documented field evidence. Dedicated driver releases and physical acceptance of the HA adapters are pending. The
 [development index](modules/development/README.md) links the implementation branches,
 verification details and release gates.
-A single HACS-installable core is a goal, not available today.
+A single-domain HACS candidate ZIP is built in CI; it is not a published HACS integration.
+
+The core includes a [native heat pump alpha](docs/OPENHVAC_HEATPUMP_ALPHA.md) and a [read-only entity bridge for existing integrations and a Samsung RTU alpha](docs/OPENHVAC_UPSTREAM_EXPANSION.md). Third-party integrations and gateways remain separate installations. These additions are not hardware acceptance or plug-and-play guarantees.
 
 ## Development modules
 
@@ -83,7 +84,7 @@ A single HACS-installable core is a goal, not available today.
 | **NIBE Direct USB** | EMMY COM / USB CDC ACM | F1355-28, 9445R7: selected reads; S1 curve write and readback restoration | [Development hub](modules/development/nibe-direct-usb/README.md) |
 | **Thermia Genesis** | Modbus TCP | Selected field reads; complete module acceptance pending | [Development hub](modules/development/thermia-genesis/README.md) |
 
-Planned independent driver alpha releases are not yet published; the primary acceptance target is Home Assistant. Neither module is in the main distribution catalog. [Development index and release gates](modules/development/README.md).
+Planned independent driver alpha releases are not yet published; the primary acceptance target is Home Assistant. The native read-only alpha adapters are included in the experimental OpenLVI core. The separate Thermia diagnostic module is in the distribution catalog. [Development index and release gates](modules/development/README.md).
 
 ## Download modules
 
@@ -155,7 +156,7 @@ A manufacturer in the setup menu is not evidence of compatibility. These are spe
 | DEVIreg 330 (+5...+45 C) | External 5 C setback, via separate correctly installed relay and per-zone HA price blueprint; **not Modbus** | Manufacturer-documented feature; hardware unverified |
 | Vallox, Siemens, Honeywell, Uponor, Tosibox and others | Candidate integrations and/or site-specific maps | Research; not universal plug-and-play |
 
-For the NIBE and Thermia research tracks, see [Development modules](#development-modules). These tracks are not yet released integrations.
+For the NIBE and Thermia research tracks, see [Development modules](#development-modules). The native alpha adapters are experimental and not independently released.
 
 For exact point maps, limitations and references, read the
 [engineering reference](docs/ENGINEERING_REFERENCE.md),
