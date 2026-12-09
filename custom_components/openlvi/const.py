@@ -35,7 +35,8 @@ VENDOR_MODELS = {
     "Siemens": ("Climatix POL6xx", "Desigo PXC4", "Desigo PXC5", "Desigo PXC7", "Desigo DXR2", "Synco OZW672", "Synco RMU7xx"),
     "Produal": ("Proxima",),
     "Koja": ("KojaControl",),
-    "NIBE": ("S-series",),
+    "NIBE": ("S-series", "F1355-28"),
+    "Thermia": ("Genesis 12 (Mega)",),
     "Jäspi": ("Tehowatti AIR (MODBUS 40)",),
     "Uponor": ("Smatrix Base PRO X-148", "Smatrix Base PRO X-147 KNX", "Smatrix Pulse R-208"),
     "Roth": ("Touchline SL Modbus", "Touchline SL WiFi"),
@@ -58,3 +59,9 @@ VENDOR_MODELS["Wilo"] = ("Stratos MAXO", "Stratos GIGA")
 VENDOR_MODELS["Belimo"] = ("Modbus actuator", "Modbus VAV", "BACnet actuator")
 VENDOR_MODELS["Schneider Electric"] = ("SpaceLogic MP-C",)
 VENDOR_MODELS["Siemens"] += ("Desigo PXC4 E16", "Desigo PXC5 E24", "Desigo PXC7 E400")
+
+# External integration routes are separate from physical native drivers.
+from .entity_bridge import EXTERNAL_MODELS
+for _vendor, _models in EXTERNAL_MODELS.items():
+    VENDOR_MODELS[_vendor] = tuple(VENDOR_MODELS.get(_vendor, ())) + tuple(_models)
+VENDOR_MODELS["Samsung"] += ("EHS MIM-B19N (direct RTU alpha)",)

@@ -45,3 +45,25 @@ def diagnostic_notes(data: dict) -> list[str]:
     if target is not None and supply is not None and abs(target - supply) > 15:
         notes.append("L1 supply differs from target by over 15 °C: check the heat source and mixing valve")
     return notes
+
+
+async def async_get_config_entry_diagnostics(hass, entry):
+    """Redacted native HA diagnostics for the two experimental heat pump profiles."""
+    from .heatpump_profiles import NEW_TRANSPORTS
+    coordinator = getattr(entry, "runtime_data", None)
+    if entry.data.get("transport") not in (*NEW_TRANSPORTS, "ha_entity_bridge", "samsung_ehs_rtu"):
+        return {"diagnostics": "Detailed export not implemented for this legacy profile"}
+    if coordinator is None:
+        return {"available": False}
+    # Only known typed point values. Do not return hosts, paths, IDs or options.
+    values = coordinator.data or {} if coordinator.last_update_success else {}
+    allowed = {point.key for point in coordinator.driver.points}
+    allowed.add("controller_alarm_active")
+    return {
+        "model": entry.data.get("model"),
+        "firmware_profile": entry.data.get("firmware"),
+        "transport": entry.data.get("transport"),
+        "available": bool(coordinator.last_update_success),
+        "read_only": True,
+        "measurements": {key: value for key, value in values.items() if key in allowed},
+    }

@@ -39,7 +39,10 @@
           "password": "Lösenord",
           "bacnet_device_id": "BACnet-enhetsinstans",
           "bacnet_local_address": "Lokal BACnet IP/CIDR",
-          "bacnet_local_instance": "Lokal BACnet-klientinstans"
+          "bacnet_local_instance": "Lokal BACnet-klientinstans",
+          "lab_confirm": "Jag godkänner experimentell EMMY USB endast på en testenhet; omstart av värddatorn kan störa serviceporten",
+          "source_max_age": "Maximal ålder på källdata (sekunder)",
+          "samsung_confirm": "Bekräfta MIM-B19N, en inomhusenhet (index 0), isolerad RS485 och ingen annan master"
         }
       }
     },

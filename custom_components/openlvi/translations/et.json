@@ -39,7 +39,10 @@
           "password": "Parool",
           "bacnet_device_id": "BACneti seadme eksemplar",
           "bacnet_local_address": "Kohalik BACnet IP/CIDR",
-          "bacnet_local_instance": "Kohalik BACneti kliendi eksemplar"
+          "bacnet_local_instance": "Kohalik BACneti kliendi eksemplar",
+          "lab_confirm": "Nõustun katselise EMMY USB ühendusega ainult testseadmel; hosti taaskäivitus võib häirida hooldusporti",
+          "source_max_age": "Allika maksimaalne vanus (sekundit)",
+          "samsung_confirm": "Kinnita MIM-B19N, üks siseseade (indeks 0), isoleeritud RS485 ja muu masteri puudumine"
         }
       }
     },
