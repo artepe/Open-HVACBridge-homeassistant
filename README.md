@@ -93,6 +93,7 @@ automatically maintained from main. Back up your HA configuration before install
 
 | Module | What you get | Validation | Download |
 |---|---|---|---|
+| **Thermia Genesis Diagnostics** | Read-only Modbus TCP, terminal, JSON and MQTT Discovery | Operator TCP read verified; register profile experimental | [Module guide](modules/thermia-genesis/README.md) |
 | **OpenLVI Bridge Core** | Ouman, Modbus, BACnet/IP, M-Bus, monitoring and selected controls | Experimental | [OpenLVI ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/openlvi-bridge) |
 | **Mango Tuya Local VILP** | Local Tuya 3.5; captured Mango heat pump profile and control panel | Beta / device-specific | [Tuya VILP ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/mango-tuya-local) |
 | **Ouman EH-800B Legacy** | Separate USB integration v0.1.2 | Hardware-tested on one device | [Ouman ZIP branch](https://github.com/artepe/Open-HVACBridge-homeassistant/tree/download/ouman-eh800b-legacy) |
@@ -139,6 +140,7 @@ A manufacturer in the setup menu is not evidence of compatibility. These are spe
 
 | Equipment | Interface / scope | Current validation |
 |---|---|---|
+| Thermia Mega S / Genesis | Standalone read-only Modbus TCP and MQTT Discovery | Operator TCP read verified; register mapping requires validation |
 | Ouman EH-800B | USB monitoring; legacy and experimental control paths | Legacy tested on one unit |
 | **NIBE F1355-28 (9445R7)** | Direct EMMY COM / USB CDC ACM; selected reads and specific S1 curve write/readback/restoration | Hardware evidence on one unit; [development driver, unreleased](modules/development/nibe-direct-usb/README.md) |
 | **Thermia Genesis** | Modbus TCP; firmware-specific telemetry and diagnostics | Selected field reads; [development driver, unreleased](modules/development/thermia-genesis/README.md); physical writes unverified |

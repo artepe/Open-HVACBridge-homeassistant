@@ -10,6 +10,7 @@ on:
       - 'tools/package_modules.py'
       - 'tools/sync_download_branches.py'
       - 'tests/test_module_distribution.py'
+      - 'tests/test_thermia_genesis.py'
       - 'custom_components/**'
       - 'blueprints/**'
       - 'www/**'
@@ -39,6 +40,7 @@ jobs:
           python -m compileall -q tools/package_modules.py tools/sync_download_branches.py
           python -m unittest discover -s tests -p 'test_module_distribution.py' -v
           python -m unittest discover -s tests -p 'test_mango_tuya_bundle.py' -v
+          python -B -m unittest discover -s tests -p 'test_thermia_genesis.py' -v
       - name: Build standalone module ZIP files and SHA256 manifest
         run: |
           python tools/package_modules.py --out dist

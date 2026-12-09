@@ -37,6 +37,8 @@ a version tag beginning with v.
 
 ## Installation destinations
 
+- **Thermia Genesis:** standalone Python module under `modules/thermia-genesis`; follow the [module guide](../modules/thermia-genesis/README.md). Its isolated ZIP is built by the package workflow. It is not a native HACS integration.
+
 - **OpenLVI Bridge:** extract custom_components/openlvi and the included
   custom_components/ouman_eh800 reader under /config/custom_components/.
   Do not configure two USB pollers on one port.
