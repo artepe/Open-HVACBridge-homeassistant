@@ -39,7 +39,8 @@
           "password": "Lösenord",
           "bacnet_device_id": "BACnet-enhetsinstans",
           "bacnet_local_address": "Lokal BACnet IP/CIDR",
-          "bacnet_local_instance": "Lokal BACnet-klientinstans"
+          "bacnet_local_instance": "Lokal BACnet-klientinstans",
+          "lab_confirm": "Jag godkänner experimentell EMMY USB endast på en testenhet; omstart av värddatorn kan störa serviceporten"
         }
       }
     },

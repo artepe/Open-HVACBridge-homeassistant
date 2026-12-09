@@ -1,0 +1,29 @@
+# Example HA package, not automatically installed.
+# Replace all entity IDs. Heat and electric meters must cover identical
+# system boundaries and periods; heat output is measured, not inferred RPM.
+# Power sensors: kW; energy sensors: kWh. Use heating-only meters for heating COP.
+template:
+  - sensor:
+      - name: "OpenHVAC measured heating COP"
+        unique_id: openhvac_measured_heating_cop_example
+        state_class: measurement
+        availability: >-
+          {{ is_number(states('sensor.replace_thermal_kw')) and
+             is_number(states('sensor.replace_electrical_kw')) and
+             states('sensor.replace_thermal_kw') | float(0) > 0 and
+             states('sensor.replace_electrical_kw') | float(0) > 0 }}
+        state: >-
+          {% set q = states('sensor.replace_thermal_kw') | float(0) %}
+          {% set p = states('sensor.replace_electrical_kw') | float(0) %}
+          {{ (q / p) | round(2) if q > 0 and p > 0 else none }}
+      - name: "OpenHVAC seasonal heating performance"
+        unique_id: openhvac_seasonal_heating_performance_example
+        availability: >-
+          {{ is_number(states('sensor.replace_season_heat_kwh')) and
+             is_number(states('sensor.replace_season_electric_kwh')) and
+             states('sensor.replace_season_heat_kwh') | float(0) >= 0 and
+             states('sensor.replace_season_electric_kwh') | float(0) > 0 }}
+        state: >-
+          {% set q = states('sensor.replace_season_heat_kwh') | float(0) %}
+          {% set p = states('sensor.replace_season_electric_kwh') | float(0) %}
+          {{ (q / p) | round(2) if q >= 0 and p > 0 else none }}

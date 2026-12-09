@@ -10,6 +10,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .const import DOMAIN, CONF_ALLOW_WRITES
 from .transport import make_transport
+from .heatpump_profiles import NEW_TRANSPORTS
 from .diagnostics import derive_plant_metrics, diagnostic_notes
 from .engineering import derive_cop_metrics
 from .ai_guide import (OpenLVIGuide, CONF_AI_AUTO, CONF_AI_URL, REVIEW_INTERVAL_SECONDS)
@@ -54,6 +55,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     effective_config = dict(entry.data)
     effective_config[CONF_ALLOW_WRITES] = bool(entry.options.get(
         CONF_ALLOW_WRITES, entry.data.get(CONF_ALLOW_WRITES, False)))
+    if effective_config.get("transport") in NEW_TRANSPORTS:
+        # Experimental adapters cannot be switched to write mode via options.
+        effective_config[CONF_ALLOW_WRITES] = False
     driver = make_transport(hass, effective_config)
     try:
         await driver.async_connect()
@@ -62,7 +66,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         coordinator.guide = OpenLVIGuide(hass, entry, coordinator)
         coordinator.guide.baseline(coordinator.data or {})
         entry.runtime_data = coordinator
-        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        await hass.config_entries.async_forward_entry_setups(entry, entry_platforms(entry))
         entry.async_on_unload(entry.add_update_listener(async_update_options))
         if (entry.options.get(CONF_AI_AUTO, False)
             and entry.options.get(CONF_AI_URL, "").strip()):
@@ -74,8 +78,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         await driver.async_close()
         raise
 
+def entry_platforms(entry):
+    if entry.data.get("transport") == "thermia_genesis_tcp":
+        return [*PLATFORMS, "binary_sensor"]
+    return PLATFORMS
+
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
-    if await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+    if await hass.config_entries.async_unload_platforms(entry, entry_platforms(entry)):
         await entry.runtime_data.driver.async_close()
         return True
     return False

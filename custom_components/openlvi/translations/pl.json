@@ -39,7 +39,8 @@
           "password": "Hasło",
           "bacnet_device_id": "Instancja urządzenia BACnet",
           "bacnet_local_address": "Lokalny adres BACnet IP/CIDR",
-          "bacnet_local_instance": "Lokalna instancja klienta BACnet"
+          "bacnet_local_instance": "Lokalna instancja klienta BACnet",
+          "lab_confirm": "Akceptuję eksperymentalne EMMY USB tylko na urządzeniu testowym; reset hosta może zakłócić port serwisowy"
         }
       }
     },

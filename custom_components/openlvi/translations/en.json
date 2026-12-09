@@ -39,7 +39,8 @@
           "password": "Password",
           "bacnet_device_id": "Remote BACnet device instance",
           "bacnet_local_address": "Local BACnet IP/CIDR (e.g. 192.168.1.50/24)",
-          "bacnet_local_instance": "Local BACnet client instance"
+          "bacnet_local_instance": "Local BACnet client instance",
+          "lab_confirm": "I accept experimental EMMY USB on a test device only; host reset can interrupt the controller console"
         }
       }
     },
