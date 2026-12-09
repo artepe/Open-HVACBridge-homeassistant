@@ -43,7 +43,7 @@ local ownership of equipment, and make device protocols openly testable.
 | **Thermia Genesis** | Modbus TCP | Selected field reads; separate collector reported reading 445/445 addresses in one Genesis 12 inventory; register semantics and full module acceptance pending | [Driver development](modules/development/thermia-genesis/README.md); alpha not released |
 | **Mango Energy R290** | Local Tuya 3.5 | Partial evidence for a captured device profile | [Downloadable device-specific beta](#download-modules) |
 | **Ouman EH-800, A203, S203, C203, H23** | HTTP / limited model-specific Modbus | Experimental profiles | Experimental OpenLVI core |
-
+| **Swegon CASA ILTO 300–400 Genius** | SEM/SEC Modbus RTU | Manufacturer SCB 4.3 register map; reported SW 4.3.600; no field communication test | [Research and 70-point inventory](modules/development/swegon-casa-genius/README.md); existing partial profile experimental |
 | **Grundfos MAGNA / MAGNA3** | Legacy GENIbus RS485 / CIM 200 RTU / CIM 500 TCP | Community protocol maps; no OpenHVAC hardware test | [Research](modules/development/grundfos-magna/README.md); no driver released |
 
 NIBE and Thermia are active, hardware-informed development tracks, not merely candidate manufacturers. They are not yet production-ready or released Home Assistant integrations. NIBE direct USB is a distinct transport from RS485 Modbus; Thermia compatibility is firmware-specific. No general write support is claimed for either driver. Ouman is not the project's only hardware-investigated manufacturer.
@@ -84,7 +84,7 @@ A single HACS-installable core is a goal, not available today.
 |---|---|---|---|
 | **NIBE Direct USB** | EMMY COM / USB CDC ACM | F1355-28, 9445R7: selected reads; S1 curve write and readback restoration | [Development hub](modules/development/nibe-direct-usb/README.md) |
 | **Thermia Genesis** | Modbus TCP | Selected field reads; complete module acceptance pending | [Development hub](modules/development/thermia-genesis/README.md) |
-
+| **Swegon CASA ILTO 300–400 Genius** | SEM/SEC Modbus RTU | Manufacturer documented; hardware unverified | [Register research](modules/development/swegon-casa-genius/README.md) |
 | **Grundfos MAGNA / MAGNA3** | GENIbus / Modbus | External community implementations only | [Research and validation plan](modules/development/grundfos-magna/README.md) |
 
 Planned independent driver alpha releases are not yet published; the primary acceptance target is Home Assistant. These development tracks are not part of the main distribution catalog. [Development index and release gates](modules/development/README.md).
