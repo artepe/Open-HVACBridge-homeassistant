@@ -6,7 +6,7 @@ Separate EH-800B USB implementation v0.1.2 verified on one controller.
 
 **Validation:** hardware-tested  
 **Module:** ouman-eh800b-legacy  
-**Source commit:** 99b186b4a6799324403ff389668f51e7c0601b99
+**Source commit:** e90b99eb2607fb46973ab7aea09c094a4a78a02a
 
 ## Install
 
