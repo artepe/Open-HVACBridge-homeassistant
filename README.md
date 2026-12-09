@@ -6,7 +6,7 @@
 
 
 
-[Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Equipment and verification limits](#equipment-and-verification-limits) · [Developer guide](CONTRIBUTING.md)
+[Device support](#device-support-at-a-glance) · [Download modules](#download-modules) · [Development modules](#development-modules) · [Getting started](#getting-started) · [Equipment and verification limits](#equipment-and-verification-limits) · [Developer guide](CONTRIBUTING.md)
 
 [![Module packages](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/module-packages.yml)
 [![Core checks](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml/badge.svg)](https://github.com/artepe/Open-HVACBridge-homeassistant/actions/workflows/openlvi-core.yml)
@@ -28,11 +28,23 @@ The goal is to reduce unnecessary vendor-cloud dependencies, preserve
 local ownership of equipment, and make device protocols openly testable.
 
 > [!IMPORTANT]
-> **Experimental project.** The modules have different verification levels.
-> Ouman EH-800B legacy v0.1.2 has been physically tested on one controller,
-> while OpenLVI multi-vendor drivers are largely simulator-tested.
-> Mango Tuya Local supports a captured device profile, not every Tuya heat
-> pump. Never assume a supported brand implies plug-and-play operation.
+> **Experimental project.** Hardware evidence exists for Ouman EH-800B,
+> NIBE F1355-28, Thermia Genesis and a captured Mango R290 profile.
+> Evidence is specific to the tested interface, model, firmware and operation.
+> A successful field test is not the same as a released Home Assistant driver.
+> Never assume a listed brand implies plug-and-play operation.
+
+## Device support at a glance
+
+| Manufacturer / model | Interface | Hardware evidence | Home Assistant availability |
+|---|---|---|---|
+| **Ouman EH-800B** | USB | Legacy v0.1.2 physically tested on one controller | [Downloadable legacy module](#download-modules) |
+| **NIBE F1355-28** | Direct EMMY COM / USB CDC ACM | Selected register reads; S1 heating curve register 47007 write, readback and restoration on display firmware 9445R7 | [Driver development](modules/development/nibe-direct-usb/README.md); alpha not released |
+| **Thermia Genesis** | Modbus TCP | Selected field reads; separate collector reported reading 445/445 addresses in one Genesis 12 inventory; register semantics and full module acceptance pending | [Driver development](modules/development/thermia-genesis/README.md); alpha not released |
+| **Mango Energy R290** | Local Tuya 3.5 | Partial evidence for a captured device profile | [Downloadable device-specific beta](#download-modules) |
+| **Ouman EH-800, A203, S203, C203, H23** | HTTP / limited model-specific Modbus | Experimental profiles | Experimental OpenLVI core |
+
+NIBE and Thermia are active, hardware-informed development tracks, not merely candidate manufacturers. They are not yet production-ready or released Home Assistant integrations. NIBE direct USB is a distinct transport from RS485 Modbus; Thermia compatibility is firmware-specific. No general write support is claimed for either driver. Ouman is not the project's only hardware-investigated manufacturer.
 
 ## Developers and hardware testers needed
 
@@ -58,8 +70,10 @@ a documented hardware-tested release; this does not certify the newer core.
 | Offline tests | Selected OpenLVI register maps, protocol decoding and package checks |
 | Research / unverified | Other model names and site-specific maps; no compatibility promise |
 
-NIBE and Thermia field observations are **not** released Home Assistant drivers.
-The [development index](modules/development/README.md) lists their separate status.
+NIBE and Thermia have dedicated driver development and documented field evidence,
+but their Home Assistant drivers are **not yet released**. The
+[development index](modules/development/README.md) links the implementation branches,
+verification details and release gates.
 A single HACS-installable core is a goal, not available today.
 
 ## Development modules
@@ -126,6 +140,8 @@ A manufacturer in the setup menu is not evidence of compatibility. These are spe
 | Equipment | Interface / scope | Current validation |
 |---|---|---|
 | Ouman EH-800B | USB monitoring; legacy and experimental control paths | Legacy tested on one unit |
+| **NIBE F1355-28 (9445R7)** | Direct EMMY COM / USB CDC ACM; selected reads and specific S1 curve write/readback/restoration | Hardware evidence on one unit; [development driver, unreleased](modules/development/nibe-direct-usb/README.md) |
+| **Thermia Genesis** | Modbus TCP; firmware-specific telemetry and diagnostics | Selected field reads; [development driver, unreleased](modules/development/thermia-genesis/README.md); physical writes unverified |
 | Mango Energy R290 heat pump | Captured Tuya 3.5 profile with 770 parameter routes | Partial device evidence; other routes experimental |
 | Ouman EH-800, A203, S203, C203, H23 | HTTP / limited model-specific Modbus profiles | Experimental |
 | Swegon CASA Genius, Danfoss ECL, Regin Corrigo | Documented Modbus subsets | Automated tests only |
