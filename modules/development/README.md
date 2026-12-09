@@ -6,7 +6,7 @@ This directory indexes vendor-driver development for the primary Home Assistant 
 |---|---|---|---|
 | [NIBE Direct USB](nibe-direct-usb/README.md) | Home Assistant | nibe-direct-usb-v0.1.0-alpha.1 | One F1355-28, 9445R7: USB identity, selected register reads, S1 curve write and readback restoration |
 | [Thermia Genesis](thermia-genesis/README.md) | Home Assistant | thermia-genesis-v0.1.0-alpha.1 | Field Modbus reads on selected Genesis equipment; candidate module and simulator tests |
-
+| [Swegon CASA ILTO 300–400 Genius](swegon-casa-genius/README.md) | SEM/SEC Modbus research | Not scheduled | Official SCB 4.3 source; 70 selected register references; no hardware communication test |
 | [Grundfos MAGNA / MAGNA3](grundfos-magna/README.md) | GENIbus and Modbus research | Not scheduled | Community protocol maps and external integrations; no OpenHVAC hardware validation or runtime driver |
 
 ## Release lifecycle
