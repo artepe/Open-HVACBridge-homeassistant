@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "research_only",
+  "models": [
+    {
+      "brand": "Jämä",
+      "model": "Star Inverter 43 kW",
+      "candidate": "NIBE F1355-43",
+      "evidence": "manufacturer_model_reference",
+      "source": "https://jaspi.fi/wp-content/uploads/2017/02/Jama-Star-28-43-Inverter-Asentajankasikirja-FI-431774-1.pdf",
+      "page": 46,
+      "interfaces": [
+        "AA4-XF4 research only",
+        "AA101-X10 research only"
+      ],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jämä",
+      "model": "Star Inverter 28 kW",
+      "candidate": "NIBE F1355-28",
+      "evidence": "candidate",
+      "source": "https://jaspi.fi/wp-content/uploads/2017/02/Jama-Star-28-43-Inverter-Asentajankasikirja-FI-431774-1.pdf",
+      "page": 12,
+      "interfaces": [
+        "AA4-XF4 research only",
+        "AA101-X10 research only"
+      ],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jämä",
+      "model": "Star RST 6",
+      "candidate": "NIBE F1245",
+      "evidence": "third_party_report",
+      "source": "https://github.com/elupus/esphome-nibe/blob/master/README.md",
+      "interfaces": [
+        "NibeGW"
+      ],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jämä",
+      "model": "Star Inverter 6/12/16 kW",
+      "candidate": "NIBE F1155 family",
+      "evidence": "candidate",
+      "source": "https://jaspi.fi/wp-content/uploads/2018/03/JAMA_STAR-Inverter_Asentajankasikirja_FI_331373-5.pdf",
+      "page": 9,
+      "interfaces": [
+        "USB memory export",
+        "AA4-XJ4 research only"
+      ],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jämä",
+      "model": "Star RST Inverter",
+      "candidate": "NIBE F1255 family",
+      "evidence": "candidate",
+      "source": "https://jaspi.fi/tuote/jama-star-rst-inverter-maalampopumppu/",
+      "interfaces": [],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jämä",
+      "model": "Star 24–60 kW",
+      "candidate": "NIBE F1345 family",
+      "evidence": "candidate",
+      "source": "https://jaspi.fi/tuote/jama-star-kiinteistomaalampopumppu/",
+      "interfaces": [],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jäspi",
+      "model": "Tehowatti Air / TW AIR",
+      "candidate": null,
+      "evidence": "manufacturer_interface_documentation",
+      "source": "https://jaspi.fi/wp-content/uploads/2026/01/D104224-JASPI_Tehowatti-AIR-asentajan-kasikirja_v14.pdf",
+      "page": 69,
+      "interfaces": [
+        "MODBUS 40 RTU accessory"
+      ],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jäspi",
+      "model": "MCU 40",
+      "candidate": "NIBE SMO 40 family (unverified)",
+      "evidence": "manufacturer_interface_documentation",
+      "source": "https://jaspi.fi/wp-content/uploads/2017/01/D102989_5-MCU40_ASENTAJANOHJE.pdf",
+      "page": 55,
+      "interfaces": [
+        "MODBUS 40 RTU accessory",
+        "AA4-XJ4 research only"
+      ],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jäspi",
+      "model": "Basic Split",
+      "candidate": "MCU 40 controller",
+      "evidence": "manufacturer_controller_documentation",
+      "source": "https://jaspi.fi/tuote/basic-split-ilma-vesilampopumppu/",
+      "interfaces": [
+        "MCU 40 depending on installation"
+      ],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    },
+    {
+      "brand": "Jäspi",
+      "model": "Basic Mono / Basic Evo R290 / Tehowatti Air Evo R290",
+      "candidate": null,
+      "evidence": "candidate",
+      "source": null,
+      "interfaces": [],
+      "openhvac_hardware_verified": false,
+      "enabled": false,
+      "allow_writes": false,
+      "firmware": null
+    }
+  ]
+}
