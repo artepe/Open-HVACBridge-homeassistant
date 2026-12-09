@@ -61,6 +61,8 @@ https://www.vallox.com/en/support-and-instructions/frequently-asked-questions/
 
 ### 3. Swegon CASA Genius, SEM/SEC interface, SW4.0+
 
+[ILTO 300–400 Genius research and 70-point inventory](../modules/development/swegon-casa-genius/README.md). Reported firmware 4.3.600; no physical communication verification. Existing runtime profile unchanged.
+
 Manufacturer SCB4.3 register list, revised 2025-09-10:
 https://www.swegon.com/globalassets/digizuite/18172-en-casa_modbusregisters_en.pdf
 
