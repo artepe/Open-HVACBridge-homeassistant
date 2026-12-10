@@ -11,6 +11,7 @@ from ouman_native.health import HealthWindow
 from ouman_native.profile import EH201V, controller_time, identity, profile_values, sensor_faults
 from ouman_native.protocol import ProtocolError, Rejected, checksum, read_request, read_response
 from ouman_native.serial_client import Client, ScanInterrupted
+from ouman_native.write_research import MODEL, compare_panel_captures
 
 FIXTURE = Path(__file__).with_name("fixtures") / "ouman_eh201v" / "frames.json"
 FRAMES = {
@@ -171,6 +172,58 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(report["dhw_temperature"]["mean_c"], 51)
         self.assertEqual(report["reported_valve_position"]["changes"], 3)
         self.assertEqual(report["reported_valve_position"]["direction_reversals"], 1)
+
+class WriteResearchTests(unittest.TestCase):
+    def setUp(self):
+        capture = json.loads((ROOT / "research" / "ouman-eh201v" /
+                              "ouman_eh201v_device_backup.json").read_text())
+        self.original = bytes.fromhex(capture["settings_blocks"]["16"])
+        self.changed = self.original[:1] + (510).to_bytes(2, "big") + self.original[3:]
+
+    def capture(self, block, device=None, errors=None):
+        return {"device": MODEL.copy() if device is None else device,
+                "settings_blocks": {"16": block.hex()},
+                "errors": {} if errors is None else errors}
+
+    def compare(self, a, b, c):
+        return compare_panel_captures(a, b, c, 500, 510)
+
+    def test_candidate_offline_frame_preserves_other_bytes(self):
+        result = self.compare(self.capture(self.original), self.capture(self.changed),
+                              self.capture(self.original))
+        frame = bytes.fromhex(result["candidate_frame_offline"])
+        self.assertEqual(frame[:5], bytes.fromhex("02 82 21 00 10"))
+        self.assertEqual(frame[5:-1], self.changed)
+        self.assertEqual(frame[-1], checksum(frame[1:-1]))
+        self.assertEqual(len(frame), 37)
+        self.assertFalse(result["transmit_allowed"])
+        self.assertFalse(result["hardware_write_verified"])
+        self.assertEqual(bytes.fromhex(result["restoration_frame_offline"])[5:-1], self.original)
+
+    def test_rejects_unrestored_baseline_and_unrelated_mutation(self):
+        with self.assertRaisesRegex(ValueError, "not restored"):
+            self.compare(self.capture(self.original), self.capture(self.changed),
+                         self.capture(self.changed))
+        unrelated = self.changed[:-1] + bytes((self.changed[-1] ^ 1,))
+        with self.assertRaisesRegex(ValueError, "outside"):
+            self.compare(self.capture(self.original), self.capture(unrelated),
+                         self.capture(self.original))
+
+    def test_rejects_wrong_model_errors_length_and_range(self):
+        a, b = self.capture(self.original), self.capture(self.changed)
+        for invalid in (self.capture(self.original, device=MODEL | {"firmware": "1.29"}),
+                        self.capture(self.original, errors={"16": "timeout"}),
+                        self.capture(self.original[:-1])):
+            with self.assertRaises(ValueError):
+                self.compare(invalid, b, a)
+        for target in (True, 520, 510.0):
+            with self.assertRaises(ValueError):
+                compare_panel_captures(a, b, a, 500, target)
+
+    def test_rejects_no_change(self):
+        a = self.capture(self.original)
+        with self.assertRaises(ValueError):
+            self.compare(a, a, a)
 
 
 if __name__ == "__main__":

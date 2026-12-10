@@ -214,3 +214,45 @@ statukset, aikakatkaisun ja seuraavalla avauksella palautuvan yhteyden.
   [CLI-diagnostiikka](ouman_eh201v_diagnostics.json) ja
   [Service Pron terveysraportti](service-pro-physical-report.json)
   ovat fyysisen laitteen lukutuloksia.
+
+
+## Kirjoitustutkimus: offline-esikatselu
+
+`feature/ouman-eh201v-write-research` lisää erillisen, sarjaporttia
+käyttämättömän vertailutyökalun. ID 16:n 31 tavun lohkon offset 1
+(u16 BE / 10) on **ehdokas**, ei varmennettu kirjoituskenttä. Operaatiokoodi
+0x82 ja kehysrakenne perustuvat yllä dokumentoituihin vertailulähteisiin;
+EH-201/V:n fyysinen kirjoituskuittaus on edelleen tuntematon.
+
+Seuraava koe tehdään vain eristetyllä, luvallisella penkkisäätimellä, jonka
+toimilaitteet eivät ohjaa todellista käyttövesiverkostoa. Älä tee koetta
+asiakaskohteessa. Tarkista toimivat anturit, normaali käyttötila, laitteen
+identiteetti ja näytöltä alkuperäinen asetus. Älä muuta PID:tä, hälytysrajoja,
+suojauksia tai käsiajoa. Varmista, että vain yksi prosessi käyttää porttia.
+
+1. Lue alkuperäinen lohko komennolla
+   `python ouman201.py --output before.json backup`.
+2. Jos paikallisnäyttö vahvistaa alkuperäisen 50 °C:n arvon ja
+   eristetyn koejärjestelyn turvallisuuden, muuta vain kyseistä asetusta
+   näytöltä 51 °C:een, lue `changed.json` samalla komennolla.
+3. Palauta paikallisnäytöltä 50 °C ja lue `restored.json`.
+4. Vertaile tiedostoja offline:
+
+       python tools/eh201v_write_preview.py before.json changed.json restored.json --original-tenths 500 --target-tenths 510
+
+Työkalu hyväksyy vain täsmälleen firmware 1.28 / Oct 15 07 -tunnisteen,
+virheettömät 31 tavun lohkot, 50/51 °C:n ehdokaskentän muutoksen ja
+koko alkuperäisen lohkon palautumisen. Varmista itse, että kaikki kolme
+tallennetta ovat samalta fyysiseltä laitteelta; julkinen identiteetti ei
+sisällä sarjanumeroa. Testit käyttävät fyysisesti luettua alkuperäislohkoa
+ja simuloituja muutoslohkoja. Ne eivät todista kentän merkitystä.
+
+Tulos näyttää alkuperäisen ja ehdotetun lohkon, muuttuneet tavut,
+ehdokaskirjoituskehyksen ja palautuskehyksen tarkistussummineen.
+`transmit_allowed` ja `hardware_write_verified` ovat aina false.
+Työkalu ei lähetä mitään laitteelle. Älä lähetä muodostettuja kehyksiä
+käsin. Ennen live-kirjoitusta tarvitaan katselmoitu kenttä- ja
+kuittausnäyttö, rajattu penkkitesti, pysyvä muutosloki, tuore
+ennakkoluku ja koko lohkon takaisinluku. Epävarmaa kirjoitusta ei
+saa yrittää automaattisesti uudelleen. Service Pron ja HA:n
+kirjoitusoikeudet pysyvät estettyinä tässä haarassa.
