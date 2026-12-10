@@ -39,6 +39,7 @@ local ownership of equipment, and make device protocols openly testable.
 | Manufacturer / model | Interface | Hardware evidence | Home Assistant availability |
 |---|---|---|---|
 | **Ouman EH-800B** | USB | Legacy v0.1.2 physically tested on one controller | [Downloadable legacy module](#download-modules) |
+| **Ouman EH-201/V (1.28)** | Native RS232 / USB adapter | Preliminary read-only hardware support reported; 58 responding IDs; 17 HA Core test entities | [Development evidence and follow-up](docs/OUMAN_EH201V_FOLLOWUP.md); local implementation pending publication and review |
 | **NIBE F1355-28** | Direct EMMY COM / USB CDC ACM | Selected register reads; S1 heating curve register 47007 write, readback and restoration on display firmware 9445R7 | [Driver development](modules/development/nibe-direct-usb/README.md); alpha not released |
 | **Thermia Genesis** | Modbus TCP | Selected field reads; separate collector reported reading 445/445 addresses in one Genesis 12 inventory; register semantics and full module acceptance pending | [Driver development](modules/development/thermia-genesis/README.md); alpha not released |
 | **Mango Energy R290** | Local Tuya 3.5 | Partial evidence for a captured device profile | [Downloadable device-specific beta](#download-modules) |
