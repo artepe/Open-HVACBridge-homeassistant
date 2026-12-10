@@ -81,7 +81,8 @@ def analyze(samples, *, max_gap_s=30, deviation_c=3, deviation_s=300,
 
     findings, checks = result["findings"], result["checks"]
     end, current = segment[-1]
-    measured = [p for p in current.values() if isinstance(p, dict)]
+    sensor_keys = ("dhw_supply", "dhw_return", "measurement_9", "measurement_10", "measurement_11")
+    measured = [current[k] for k in sensor_keys if isinstance(current.get(k), dict)]
     if measured:
         checks["sensor_fault"] = ("no_marker_observed" if any(
             p.get("quality") == "verified_route" for p in measured) else "unavailable")
