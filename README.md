@@ -6,7 +6,7 @@ Read-only Thermia Mega diagnostics and local JSON/MQTT bridge.
 
 **Validation:** operator TCP read verified / register profile unverified  
 **Module:** thermia-genesis  
-**Source commit:** 6bb11f7c182c58192896dce48de349db8a0564c6
+**Source commit:** 94d6dfbb5e9fb83eabcc6b32e6e7e6ae72c3218b
 
 ## Install
 
