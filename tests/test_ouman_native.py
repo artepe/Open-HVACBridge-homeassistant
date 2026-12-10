@@ -175,7 +175,9 @@ class NativeTests(unittest.TestCase):
 
 class WriteResearchTests(unittest.TestCase):
     def setUp(self):
-        self.original = read_response(FRAMES[16, 6], 16)
+        capture = json.loads((ROOT / "research" / "ouman-eh201v" /
+                              "ouman_eh201v_device_backup.json").read_text())
+        self.original = bytes.fromhex(capture["settings_blocks"]["16"])
         self.changed = self.original[:1] + (510).to_bytes(2, "big") + self.original[3:]
 
     def capture(self, block, device=None, errors=None):
