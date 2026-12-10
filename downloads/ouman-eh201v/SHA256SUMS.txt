@@ -1,0 +1,2 @@
+77f8bfa56331b793817b1deb42a17b423e020db411b7b8a5b5bdec9f00dd48ca  OpenHVAC-Service-Pro-EH201V-macOS-arm64.zip
+b913d6e5354907a796a4726b6b6c9013f26ac7f0c65c2d2f4f4edbb52a472872  OpenLVI-Bridge-EH201V-Home-Assistant.zip
