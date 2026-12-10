@@ -7,7 +7,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .const import (
     CONF_MODEL, CONF_TRANSPORT, CONF_HOST, CONF_PORT, CONF_BAUDRATE,
     CONF_UNIT_ID, CONF_FIRMWARE, CONF_PROFILE, CONF_ALLOW_WRITES,
-    CONF_URL, CONF_USERNAME, CONF_PASSWORD, CONF_APPLICATION, CONF_PARITY,
+    CONF_URL, CONF_USERNAME, CONF_PASSWORD, CONF_APPLICATION, CONF_PARITY, NATIVE_OUMAN,
 )
 from .profiles import Register, profile_for, decode, encode
 
@@ -247,6 +247,9 @@ class UsbDriver:
 
 def make_transport(hass, data):
     protocol = data[CONF_TRANSPORT]
+    if protocol == NATIVE_OUMAN:
+        from .native_adapter import NativeOumanDriver
+        return NativeOumanDriver(hass, data)
     if protocol == "http":
         return HttpDriver(hass, data)
     if protocol == "usb":

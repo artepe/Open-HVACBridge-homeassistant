@@ -34,9 +34,10 @@ def usb_ports():
     for p in sorted(comports()):
         emmy = ((p.vid, p.pid, p.product) == (0x03eb, 0x6119, 'NIBE EMMY COM')
                 and p.device.startswith('/dev/cu.usbmodem'))
+        ftdi = (p.vid, p.pid) == (0x0403, 0x6001)
         ports.append({'device': p.device, 'description': p.description, 'product': p.product,
                       'vid_pid': f'{p.vid:04X}:{p.pid:04X}' if p.vid is not None and p.pid is not None else None,
-                      'kind': 'emmy' if emmy else 'usb' if p.vid is not None else 'serial'})
+                      'kind': 'emmy' if emmy else 'ftdi' if ftdi else 'usb' if p.vid is not None else 'serial'})
     return {'ports': ports}
 
 
@@ -60,6 +61,15 @@ def connection_check(c):
     mode = c['mode']
     if mode == 'demo':
         return {'message': 'Simulaatio: synteettiset arvot. Fyysistä yhteyttä ei testattu.'}
+    if mode == 'ouman_native':
+        from drivers.ouman.native import resolve_port
+        try:
+            path = resolve_port(c['serial'])
+        except OSError as error:
+            return {'ok': False, 'message': str(error)}
+        ports = usb_ports()
+        known = any(p['device'] == path for p in ports['ports'])
+        return {'ok': known, 'message': f'{path} · {"sarjaportti näkyy" if known else "tarkista portti"}'}
     if mode in ('rtu', 'nibe'):
         inventory = usb_ports()
         if 'message' in inventory:

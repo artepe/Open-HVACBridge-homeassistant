@@ -1,0 +1,419 @@
+{
+  "time": 1796895736.300721,
+  "device": {
+    "model": "EH-201/V",
+    "firmware": "1.28",
+    "build_date": "Oct 15 07"
+  },
+  "serial": {
+    "serial": {
+      "baud": 4800,
+      "data_bits": 8,
+      "parity": "N",
+      "stop_bits": 1,
+      "flow_control": "none"
+    },
+    "stats": {
+      "opens": 1,
+      "io_errors": 0,
+      "tx_frames": 17,
+      "rx_frames": 17,
+      "tx_bytes": 102,
+      "rx_bytes": 221,
+      "timeouts": 0,
+      "invalid": 0,
+      "rejected": 0,
+      "accepted": 17,
+      "alternate_status": 0,
+      "unexpected_rx_bytes": 0
+    },
+    "last_response_ms": 115.2,
+    "last_accepted_status": 6,
+    "last_error": null,
+    "trace": [
+      {
+        "time": "2026-12-10T09:42:02.485004+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 01 84",
+        "address": 1
+      },
+      {
+        "time": "2026-12-10T09:42:02.549775+00:00",
+        "direction": "RX",
+        "hex": "[tunnistetiedot peitetty]",
+        "address": 1
+      },
+      {
+        "time": "2026-12-10T09:42:02.568733+00:00",
+        "direction": "RX",
+        "hex": "[tunnistetiedot peitetty]",
+        "address": 1
+      },
+      {
+        "time": "2026-12-10T09:42:02.586801+00:00",
+        "direction": "RX",
+        "hex": "[tunnistetiedot peitetty]",
+        "address": 1
+      },
+      {
+        "time": "2026-12-10T09:42:02.600075+00:00",
+        "direction": "RX",
+        "hex": "[tunnistetiedot peitetty]",
+        "address": 1
+      },
+      {
+        "time": "2026-12-10T09:42:02.613333+00:00",
+        "direction": "RX",
+        "hex": "[tunnistetiedot peitetty]",
+        "address": 1
+      },
+      {
+        "time": "2026-12-10T09:42:02.799552+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 18 9B",
+        "address": 24
+      },
+      {
+        "time": "2026-12-10T09:42:02.837979+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00 18 86 5A 02",
+        "address": 24
+      },
+      {
+        "time": "2026-12-10T09:42:03.023570+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 19 9C",
+        "address": 25
+      },
+      {
+        "time": "2026-12-10T09:42:03.050428+00:00",
+        "direction": "RX",
+        "hex": "02",
+        "address": 25
+      },
+      {
+        "time": "2026-12-10T09:42:03.062460+00:00",
+        "direction": "RX",
+        "hex": "06 04 00 19 00 00 23",
+        "address": 25
+      },
+      {
+        "time": "2026-12-10T09:42:03.248072+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 21 A4",
+        "address": 33
+      },
+      {
+        "time": "2026-12-10T09:42:03.273710+00:00",
+        "direction": "RX",
+        "hex": "02",
+        "address": 33
+      },
+      {
+        "time": "2026-12-10T09:42:03.287356+00:00",
+        "direction": "RX",
+        "hex": "06 04 00 21 00 00 2B",
+        "address": 33
+      },
+      {
+        "time": "2026-12-10T09:42:03.472996+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 22 A5",
+        "address": 34
+      },
+      {
+        "time": "2026-12-10T09:42:03.510649+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00 22 00 00 2C",
+        "address": 34
+      },
+      {
+        "time": "2026-12-10T09:42:03.696753+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 29 AC",
+        "address": 41
+      },
+      {
+        "time": "2026-12-10T09:42:03.734909+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00",
+        "address": 41
+      },
+      {
+        "time": "2026-12-10T09:42:03.747998+00:00",
+        "direction": "RX",
+        "hex": "29 00 00 33",
+        "address": 41
+      },
+      {
+        "time": "2026-12-10T09:42:03.933682+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 2D B0",
+        "address": 45
+      },
+      {
+        "time": "2026-12-10T09:42:03.959135+00:00",
+        "direction": "RX",
+        "hex": "02 06",
+        "address": 45
+      },
+      {
+        "time": "2026-12-10T09:42:03.972402+00:00",
+        "direction": "RX",
+        "hex": "04 00 2D FE 03 38",
+        "address": 45
+      },
+      {
+        "time": "2026-12-10T09:42:04.157089+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 33 B6",
+        "address": 51
+      },
+      {
+        "time": "2026-12-10T09:42:04.183562+00:00",
+        "direction": "RX",
+        "hex": "02 06",
+        "address": 51
+      },
+      {
+        "time": "2026-12-10T09:42:04.197244+00:00",
+        "direction": "RX",
+        "hex": "03 00 33 1E 5A",
+        "address": 51
+      },
+      {
+        "time": "2026-12-10T09:42:04.383412+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 10 93",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:04.452690+00:00",
+        "direction": "RX",
+        "hex": "02 06 21 00",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:04.471981+00:00",
+        "direction": "RX",
+        "hex": "10 00 01 F4 00 00 00 41",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:04.485094+00:00",
+        "direction": "RX",
+        "hex": "00 64 00 46 00 12 00 00",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:04.504461+00:00",
+        "direction": "RX",
+        "hex": "00 01 00 0F 00 05 00",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:04.517644+00:00",
+        "direction": "RX",
+        "hex": "18 00 4B FF FF FF FF 00",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:04.535855+00:00",
+        "direction": "RX",
+        "hex": "00 9D",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:14.544313+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 18 9B",
+        "address": 24
+      },
+      {
+        "time": "2026-12-10T09:42:14.575901+00:00",
+        "direction": "RX",
+        "hex": "02 06",
+        "address": 24
+      },
+      {
+        "time": "2026-12-10T09:42:14.595281+00:00",
+        "direction": "RX",
+        "hex": "04 00 18 86 5A 02",
+        "address": 24
+      },
+      {
+        "time": "2026-12-10T09:42:14.781243+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 19 9C",
+        "address": 25
+      },
+      {
+        "time": "2026-12-10T09:42:14.814029+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00 19 00",
+        "address": 25
+      },
+      {
+        "time": "2026-12-10T09:42:14.833626+00:00",
+        "direction": "RX",
+        "hex": "00 23",
+        "address": 25
+      },
+      {
+        "time": "2026-12-10T09:42:15.019226+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 21 A4",
+        "address": 33
+      },
+      {
+        "time": "2026-12-10T09:42:15.056521+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00 21 00 00",
+        "address": 33
+      },
+      {
+        "time": "2026-12-10T09:42:15.069652+00:00",
+        "direction": "RX",
+        "hex": "2B",
+        "address": 33
+      },
+      {
+        "time": "2026-12-10T09:42:15.254331+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 22 A5",
+        "address": 34
+      },
+      {
+        "time": "2026-12-10T09:42:15.292951+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00 22 00",
+        "address": 34
+      },
+      {
+        "time": "2026-12-10T09:42:15.312107+00:00",
+        "direction": "RX",
+        "hex": "00 2C",
+        "address": 34
+      },
+      {
+        "time": "2026-12-10T09:42:15.498320+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 29 AC",
+        "address": 41
+      },
+      {
+        "time": "2026-12-10T09:42:15.537173+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00 29 00 00 33",
+        "address": 41
+      },
+      {
+        "time": "2026-12-10T09:42:15.722865+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 2D B0",
+        "address": 45
+      },
+      {
+        "time": "2026-12-10T09:42:15.760930+00:00",
+        "direction": "RX",
+        "hex": "02 06 04 00 2D FE 03",
+        "address": 45
+      },
+      {
+        "time": "2026-12-10T09:42:15.774044+00:00",
+        "direction": "RX",
+        "hex": "38",
+        "address": 45
+      },
+      {
+        "time": "2026-12-10T09:42:15.955074+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 33 B6",
+        "address": 51
+      },
+      {
+        "time": "2026-12-10T09:42:15.985442+00:00",
+        "direction": "RX",
+        "hex": "02 06 03",
+        "address": 51
+      },
+      {
+        "time": "2026-12-10T09:42:15.998601+00:00",
+        "direction": "RX",
+        "hex": "00 33 1E 5A",
+        "address": 51
+      },
+      {
+        "time": "2026-12-10T09:42:16.184330+00:00",
+        "direction": "TX",
+        "hex": "02 81 02 00 10 93",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:16.222455+00:00",
+        "direction": "RX",
+        "hex": "02 06 21",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:16.241834+00:00",
+        "direction": "RX",
+        "hex": "00 10 00 01 F4 00 00",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:16.254223+00:00",
+        "direction": "RX",
+        "hex": "00 41 00 64 00 46 00 12",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:16.273744+00:00",
+        "direction": "RX",
+        "hex": "00 00 00 01 00 0F 00 05",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:16.286912+00:00",
+        "direction": "RX",
+        "hex": "00 18 00 4B FF FF FF",
+        "address": 16
+      },
+      {
+        "time": "2026-12-10T09:42:16.299970+00:00",
+        "direction": "RX",
+        "hex": "FF 00 00 9D",
+        "address": 16
+      }
+    ]
+  },
+  "sensor_faults": {
+    "dhw_supply_fault": true,
+    "dhw_return_fault": null,
+    "measurement_9_fault": null,
+    "measurement_10_fault": null,
+    "measurement_11_fault": null
+  },
+  "settings": {
+    "device": {
+      "model": "EH-201/V",
+      "firmware": "1.28",
+      "build_date": "Oct 15 07"
+    },
+    "time_utc": "2026-12-10T09:42:16.300491+00:00",
+    "settings_blocks": {
+      "16": "00 01 F4 00 00 00 41 00 64 00 46 00 12 00 00 00 01 00 0F 00 05 00 18 00 4B FF FF FF FF 00 00"
+    },
+    "errors": {},
+    "restorable": false,
+    "coverage": "Observed settings block IDs only"
+  },
+  "poll_errors": {},
+  "health": {
+    "reported_valve_position": {
+      "sample_pairs": 1,
+      "changes": 0,
+      "direction_reversals": 0
+    }
+  }
+}

@@ -1,0 +1,4117 @@
+{
+  "schema_version": 1,
+  "model": "EH-201/V",
+  "firmware": "1.28",
+  "capture_date": "2026-12-10",
+  "scope": "Native read opcode 81h, prefix byte 00, low ID 0..255",
+  "summary": {
+    "rejected": 198,
+    "accepted": 58
+  },
+  "records": [
+    {
+      "id": 0,
+      "hex": "0x00",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x05"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 1,
+      "hex": "0x01",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": "Laitetunnus",
+      "datatype": "31 bytes",
+      "unit": null,
+      "divisor": null,
+      "verification": "model_and_layout_verified",
+      "note": "Sarjanumero u32 LE, 4 ASCII-mallitavua, versio u8/100, 9 ASCII-päiväystavua."
+    },
+    {
+      "id": 2,
+      "hex": "0x02",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        7
+      ],
+      "name": "Säätimen paikallisaika",
+      "datatype": "u16 BE + 5 u8",
+      "unit": null,
+      "divisor": null,
+      "verification": "layout_corroborated",
+      "note": "Vuosi, kuukausi, päivä, tunti, minuutti, sekunti."
+    },
+    {
+      "id": 3,
+      "hex": "0x03",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        7
+      ],
+      "name": "Kellon toinen lukureitti",
+      "datatype": "u16 BE + 5 u8",
+      "unit": null,
+      "divisor": null,
+      "verification": "layout_corroborated",
+      "note": "Sama kellon muoto kuin ID 2. Mahdollista toiminnallista eroa ei tutkittu."
+    },
+    {
+      "id": 4,
+      "hex": "0x04",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 5,
+      "hex": "0x05",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 6,
+      "hex": "0x06",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 7,
+      "hex": "0x07",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 8,
+      "hex": "0x08",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 9,
+      "hex": "0x09",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 10,
+      "hex": "0x0A",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 11,
+      "hex": "0x0B",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 12,
+      "hex": "0x0C",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 13,
+      "hex": "0x0D",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 14,
+      "hex": "0x0E",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 15,
+      "hex": "0x0F",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 16,
+      "hex": "0x10",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": "Käyttöveden todennäköinen asetuslohko",
+      "datatype": "31 bytes",
+      "unit": null,
+      "divisor": null,
+      "verification": "wire_verified_fields_hypothetical",
+      "note": "EH-203-vertailu ja EH-201/V-ohjekirja tukevat osakenttähypoteeseja."
+    },
+    {
+      "id": 17,
+      "hex": "0x11",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 18,
+      "hex": "0x12",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 19,
+      "hex": "0x13",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 20,
+      "hex": "0x14",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 21,
+      "hex": "0x15",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 22,
+      "hex": "0x16",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 23,
+      "hex": "0x17",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 24,
+      "hex": "0x18",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": "LV-menolämpötila",
+      "datatype": "i16 BE",
+      "unit": "°C",
+      "divisor": 100,
+      "verification": "eh201v_profile+physical_frame",
+      "note": "Havaittiin vikamerkkiehdokas 0x865A."
+    },
+    {
+      "id": 25,
+      "hex": "0x19",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": "LV-kiertolämpötila",
+      "datatype": "i16 BE",
+      "unit": "°C",
+      "divisor": 100,
+      "verification": "eh201v_profile+physical_frame",
+      "note": "Havaittu nolla. Kytkennän ja aidon 0 °C:n erottelu on avoin."
+    },
+    {
+      "id": 26,
+      "hex": "0x1A",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 27,
+      "hex": "0x1B",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 28,
+      "hex": "0x1C",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 29,
+      "hex": "0x1D",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 30,
+      "hex": "0x1E",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 31,
+      "hex": "0x1F",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 32,
+      "hex": "0x20",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 33,
+      "hex": "0x21",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": "Mittaus 9",
+      "datatype": "i16 BE",
+      "unit": "°C",
+      "divisor": 100,
+      "verification": "eh201v_profile+physical_frame",
+      "note": "Havaittu tulkinnanvarainen nolla."
+    },
+    {
+      "id": 34,
+      "hex": "0x22",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": "Mittaus 10",
+      "datatype": "i16 BE",
+      "unit": "°C",
+      "divisor": 100,
+      "verification": "eh201v_profile+physical_frame",
+      "note": "Havaittu tulkinnanvarainen nolla."
+    },
+    {
+      "id": 35,
+      "hex": "0x23",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        6
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 36,
+      "hex": "0x24",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        13
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 37,
+      "hex": "0x25",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        6
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 38,
+      "hex": "0x26",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        13
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 39,
+      "hex": "0x27",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        6
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 40,
+      "hex": "0x28",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        1
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 41,
+      "hex": "0x29",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": "Mittaus 11",
+      "datatype": "i16 BE",
+      "unit": "°C",
+      "divisor": 100,
+      "verification": "eh201v_profile+physical_frame",
+      "note": "Havaittu tulkinnanvarainen nolla."
+    },
+    {
+      "id": 42,
+      "hex": "0x2A",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": "Tuntematon kaksitavuinen tila",
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "wire_verified_fields_hypothetical",
+      "note": "Käyttötapa on vertailuhypoteesi EH-203G/EH-201L-lähteistä."
+    },
+    {
+      "id": 43,
+      "hex": "0x2B",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 44,
+      "hex": "0x2C",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 45,
+      "hex": "0x2D",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": "Tilasana",
+      "datatype": "u16 BE",
+      "unit": null,
+      "divisor": 1,
+      "verification": "eh201v_profile+physical_frame",
+      "note": "Dig1 0x0001, Dig2 0x0002, rele 1 0x0008, rele 2 0x0010."
+    },
+    {
+      "id": 46,
+      "hex": "0x2E",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02"
+      ],
+      "payload_lengths": [
+        29
+      ],
+      "name": "Tuntematon lohko, kellonmuotoinen jakso",
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "wire_verified_fields_hypothetical",
+      "note": "Hälytystietue on hypoteesi. Havaittu vaihtoehtoinen vastauskoodi 0x02."
+    },
+    {
+      "id": 47,
+      "hex": "0x2F",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 48,
+      "hex": "0x30",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 49,
+      "hex": "0x31",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        1
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 50,
+      "hex": "0x32",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        1
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 51,
+      "hex": "0x33",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x02",
+        "0x06"
+      ],
+      "payload_lengths": [
+        1
+      ],
+      "name": "LV-venttiilin ilmoittama asento",
+      "datatype": "u8",
+      "unit": "%",
+      "divisor": 1,
+      "verification": "eh201v_profile+physical_frame",
+      "note": "Havaittiin 30 %. Ilmoitetun ja fyysisen asennon välistä eroa ei mitattu."
+    },
+    {
+      "id": 52,
+      "hex": "0x34",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        1
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 53,
+      "hex": "0x35",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 54,
+      "hex": "0x36",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 55,
+      "hex": "0x37",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        1
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 56,
+      "hex": "0x38",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 57,
+      "hex": "0x39",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        2
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 58,
+      "hex": "0x3A",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 59,
+      "hex": "0x3B",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 60,
+      "hex": "0x3C",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 61,
+      "hex": "0x3D",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 62,
+      "hex": "0x3E",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 63,
+      "hex": "0x3F",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 64,
+      "hex": "0x40",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 65,
+      "hex": "0x41",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 66,
+      "hex": "0x42",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 67,
+      "hex": "0x43",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 68,
+      "hex": "0x44",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 69,
+      "hex": "0x45",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 70,
+      "hex": "0x46",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 71,
+      "hex": "0x47",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 72,
+      "hex": "0x48",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 73,
+      "hex": "0x49",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 74,
+      "hex": "0x4A",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 75,
+      "hex": "0x4B",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 76,
+      "hex": "0x4C",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 77,
+      "hex": "0x4D",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 78,
+      "hex": "0x4E",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 79,
+      "hex": "0x4F",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 80,
+      "hex": "0x50",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 81,
+      "hex": "0x51",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 82,
+      "hex": "0x52",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 83,
+      "hex": "0x53",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 84,
+      "hex": "0x54",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 85,
+      "hex": "0x55",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 86,
+      "hex": "0x56",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 87,
+      "hex": "0x57",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 88,
+      "hex": "0x58",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 89,
+      "hex": "0x59",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 90,
+      "hex": "0x5A",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 91,
+      "hex": "0x5B",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 92,
+      "hex": "0x5C",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 93,
+      "hex": "0x5D",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 94,
+      "hex": "0x5E",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 95,
+      "hex": "0x5F",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 96,
+      "hex": "0x60",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 97,
+      "hex": "0x61",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 98,
+      "hex": "0x62",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 99,
+      "hex": "0x63",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 100,
+      "hex": "0x64",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 101,
+      "hex": "0x65",
+      "status": "accepted",
+      "response_status_bytes": [
+        "0x06"
+      ],
+      "payload_lengths": [
+        31
+      ],
+      "name": null,
+      "datatype": "opaque",
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_frame_only",
+      "note": null
+    },
+    {
+      "id": 102,
+      "hex": "0x66",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 103,
+      "hex": "0x67",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 104,
+      "hex": "0x68",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 105,
+      "hex": "0x69",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 106,
+      "hex": "0x6A",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 107,
+      "hex": "0x6B",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 108,
+      "hex": "0x6C",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 109,
+      "hex": "0x6D",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 110,
+      "hex": "0x6E",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 111,
+      "hex": "0x6F",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 112,
+      "hex": "0x70",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 113,
+      "hex": "0x71",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 114,
+      "hex": "0x72",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 115,
+      "hex": "0x73",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 116,
+      "hex": "0x74",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 117,
+      "hex": "0x75",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 118,
+      "hex": "0x76",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 119,
+      "hex": "0x77",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 120,
+      "hex": "0x78",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 121,
+      "hex": "0x79",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 122,
+      "hex": "0x7A",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 123,
+      "hex": "0x7B",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 124,
+      "hex": "0x7C",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 125,
+      "hex": "0x7D",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 126,
+      "hex": "0x7E",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 127,
+      "hex": "0x7F",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 128,
+      "hex": "0x80",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 129,
+      "hex": "0x81",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 130,
+      "hex": "0x82",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 131,
+      "hex": "0x83",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 132,
+      "hex": "0x84",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 133,
+      "hex": "0x85",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 134,
+      "hex": "0x86",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 135,
+      "hex": "0x87",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 136,
+      "hex": "0x88",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 137,
+      "hex": "0x89",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 138,
+      "hex": "0x8A",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 139,
+      "hex": "0x8B",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 140,
+      "hex": "0x8C",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 141,
+      "hex": "0x8D",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 142,
+      "hex": "0x8E",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 143,
+      "hex": "0x8F",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 144,
+      "hex": "0x90",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 145,
+      "hex": "0x91",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 146,
+      "hex": "0x92",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 147,
+      "hex": "0x93",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 148,
+      "hex": "0x94",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 149,
+      "hex": "0x95",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 150,
+      "hex": "0x96",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 151,
+      "hex": "0x97",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 152,
+      "hex": "0x98",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 153,
+      "hex": "0x99",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 154,
+      "hex": "0x9A",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 155,
+      "hex": "0x9B",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 156,
+      "hex": "0x9C",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 157,
+      "hex": "0x9D",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 158,
+      "hex": "0x9E",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 159,
+      "hex": "0x9F",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 160,
+      "hex": "0xA0",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 161,
+      "hex": "0xA1",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 162,
+      "hex": "0xA2",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 163,
+      "hex": "0xA3",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 164,
+      "hex": "0xA4",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 165,
+      "hex": "0xA5",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 166,
+      "hex": "0xA6",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 167,
+      "hex": "0xA7",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 168,
+      "hex": "0xA8",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 169,
+      "hex": "0xA9",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 170,
+      "hex": "0xAA",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 171,
+      "hex": "0xAB",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 172,
+      "hex": "0xAC",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 173,
+      "hex": "0xAD",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 174,
+      "hex": "0xAE",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 175,
+      "hex": "0xAF",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 176,
+      "hex": "0xB0",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 177,
+      "hex": "0xB1",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 178,
+      "hex": "0xB2",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 179,
+      "hex": "0xB3",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 180,
+      "hex": "0xB4",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 181,
+      "hex": "0xB5",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 182,
+      "hex": "0xB6",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 183,
+      "hex": "0xB7",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 184,
+      "hex": "0xB8",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 185,
+      "hex": "0xB9",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 186,
+      "hex": "0xBA",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 187,
+      "hex": "0xBB",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 188,
+      "hex": "0xBC",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 189,
+      "hex": "0xBD",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 190,
+      "hex": "0xBE",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 191,
+      "hex": "0xBF",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 192,
+      "hex": "0xC0",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 193,
+      "hex": "0xC1",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 194,
+      "hex": "0xC2",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 195,
+      "hex": "0xC3",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 196,
+      "hex": "0xC4",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 197,
+      "hex": "0xC5",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 198,
+      "hex": "0xC6",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 199,
+      "hex": "0xC7",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 200,
+      "hex": "0xC8",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 201,
+      "hex": "0xC9",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 202,
+      "hex": "0xCA",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 203,
+      "hex": "0xCB",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 204,
+      "hex": "0xCC",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 205,
+      "hex": "0xCD",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 206,
+      "hex": "0xCE",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 207,
+      "hex": "0xCF",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 208,
+      "hex": "0xD0",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 209,
+      "hex": "0xD1",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 210,
+      "hex": "0xD2",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 211,
+      "hex": "0xD3",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 212,
+      "hex": "0xD4",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 213,
+      "hex": "0xD5",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 214,
+      "hex": "0xD6",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 215,
+      "hex": "0xD7",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 216,
+      "hex": "0xD8",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 217,
+      "hex": "0xD9",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 218,
+      "hex": "0xDA",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 219,
+      "hex": "0xDB",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 220,
+      "hex": "0xDC",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 221,
+      "hex": "0xDD",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 222,
+      "hex": "0xDE",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 223,
+      "hex": "0xDF",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 224,
+      "hex": "0xE0",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 225,
+      "hex": "0xE1",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 226,
+      "hex": "0xE2",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 227,
+      "hex": "0xE3",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 228,
+      "hex": "0xE4",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 229,
+      "hex": "0xE5",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 230,
+      "hex": "0xE6",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 231,
+      "hex": "0xE7",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 232,
+      "hex": "0xE8",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 233,
+      "hex": "0xE9",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 234,
+      "hex": "0xEA",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 235,
+      "hex": "0xEB",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 236,
+      "hex": "0xEC",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 237,
+      "hex": "0xED",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 238,
+      "hex": "0xEE",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 239,
+      "hex": "0xEF",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 240,
+      "hex": "0xF0",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 241,
+      "hex": "0xF1",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 242,
+      "hex": "0xF2",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 243,
+      "hex": "0xF3",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 244,
+      "hex": "0xF4",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 245,
+      "hex": "0xF5",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 246,
+      "hex": "0xF6",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 247,
+      "hex": "0xF7",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 248,
+      "hex": "0xF8",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 249,
+      "hex": "0xF9",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 250,
+      "hex": "0xFA",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 251,
+      "hex": "0xFB",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 252,
+      "hex": "0xFC",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 253,
+      "hex": "0xFD",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 254,
+      "hex": "0xFE",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    },
+    {
+      "id": 255,
+      "hex": "0xFF",
+      "status": "rejected",
+      "response_status_bytes": [
+        "0x01"
+      ],
+      "payload_lengths": [],
+      "name": null,
+      "datatype": null,
+      "unit": null,
+      "divisor": null,
+      "verification": "physical_rejection",
+      "note": null
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": 16,
+      "name": "LV:n asetusarvo",
+      "offset": 1,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 0.1,
+      "observed_if_hypothesis_correct": 50,
+      "unit": "°C",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "LV:n korotus",
+      "offset": 4,
+      "size": 1,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 0,
+      "unit": "°C",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "LV:n yläraja",
+      "offset": 6,
+      "size": 1,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 65,
+      "unit": "°C",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "Ennakointi",
+      "offset": 7,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 100,
+      "unit": "°C",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "P-alue",
+      "offset": 9,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 70,
+      "unit": "°C",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "I-aika",
+      "offset": 11,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 18,
+      "unit": "s",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "D-aika",
+      "offset": 13,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 0.1,
+      "observed_if_hypothesis_correct": 0,
+      "unit": "s",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "Venttiilin ajoaika",
+      "offset": 17,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 15,
+      "unit": "s",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "Pika-ajo",
+      "offset": 19,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 5,
+      "unit": "%",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "LV-hälytysviive",
+      "offset": 21,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 10.0,
+      "observed_if_hypothesis_correct": 240,
+      "unit": "s",
+      "verification": "hypothesis"
+    },
+    {
+      "id": 16,
+      "name": "LV-poikkeamahälytys",
+      "offset": 23,
+      "size": 2,
+      "endian": "big",
+      "signed": false,
+      "multiplier": 1.0,
+      "observed_if_hypothesis_correct": 75,
+      "unit": "°C",
+      "verification": "hypothesis"
+    }
+  ],
+  "sources": {
+    "model_profile": "https://ouman.fi/ouman-sovellukset/",
+    "talologger": "https://olammi.iki.fi/sw/taloLogger/oumanSerial.php",
+    "manual": "https://ouman.fi/documentbank/EH-201V__manual__en.pdf",
+    "eh203_comparison": "https://github.com/ollavarma-create/ouman-eh203"
+  }
+}

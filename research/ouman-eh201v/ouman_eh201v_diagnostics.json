@@ -1,0 +1,96 @@
+{
+  "serial": {
+    "baud": 4800,
+    "data_bits": 8,
+    "parity": "N",
+    "stop_bits": 1,
+    "flow_control": "none"
+  },
+  "stats": {
+    "opens": 1,
+    "io_errors": 0,
+    "tx_frames": 8,
+    "rx_frames": 8,
+    "tx_bytes": 48,
+    "rx_bytes": 92,
+    "timeouts": 0,
+    "invalid": 0,
+    "rejected": 0,
+    "accepted": 8,
+    "alternate_status": 0,
+    "unexpected_rx_bytes": 0
+  },
+  "last_response_ms": 44.1,
+  "last_accepted_status": 6,
+  "last_error": null,
+  "device": {
+    "model": "EH-201/V",
+    "firmware": "1.28",
+    "build_date": "Oct 15 07"
+  },
+  "points": {
+    "dhw_supply": {
+      "value": null,
+      "quality": "sensor_fault_marker",
+      "raw": "86 5A"
+    },
+    "dhw_return": {
+      "value": null,
+      "quality": "zero_ambiguous",
+      "raw": "00 00"
+    },
+    "measurement_9": {
+      "value": null,
+      "quality": "zero_ambiguous",
+      "raw": "00 00"
+    },
+    "measurement_10": {
+      "value": null,
+      "quality": "zero_ambiguous",
+      "raw": "00 00"
+    },
+    "measurement_11": {
+      "value": null,
+      "quality": "zero_ambiguous",
+      "raw": "00 00"
+    },
+    "status_word": {
+      "value": 65027,
+      "quality": "verified_route",
+      "raw": "FE 03"
+    },
+    "digital_input_1": {
+      "value": true,
+      "quality": "verified_route",
+      "raw": "FE 03"
+    },
+    "digital_input_2": {
+      "value": true,
+      "quality": "verified_route",
+      "raw": "FE 03"
+    },
+    "relay_1": {
+      "value": false,
+      "quality": "verified_route",
+      "raw": "FE 03"
+    },
+    "relay_2": {
+      "value": false,
+      "quality": "verified_route",
+      "raw": "FE 03"
+    },
+    "dhw_valve_position": {
+      "value": 30,
+      "quality": "verified_route",
+      "raw": "1E"
+    }
+  },
+  "errors": {},
+  "sensor_faults": {
+    "dhw_supply_fault": true,
+    "dhw_return_fault": null,
+    "measurement_9_fault": null,
+    "measurement_10_fault": null,
+    "measurement_11_fault": null
+  }
+}

@@ -5,12 +5,13 @@ from homeassistant.helpers import selector
 from .const import (
     DOMAIN, VENDOR_MODELS, CONF_VENDOR, CONF_MODEL, CONF_FIRMWARE,
     CONF_APPLICATION, CONF_TRANSPORT, CONF_HOST, CONF_PORT, CONF_BAUDRATE,
-    CONF_PARITY, CONF_UNIT_ID, CONF_PROFILE, CONF_ALLOW_WRITES,
+    CONF_PARITY, CONF_UNIT_ID, CONF_PROFILE, CONF_ALLOW_WRITES, NATIVE_OUMAN,
     CONF_URL, CONF_USERNAME, CONF_PASSWORD, CONF_BACNET_LOCAL_ADDRESS,
     CONF_BACNET_DEVICE_ID, CONF_BACNET_LOCAL_INSTANCE,
 )
 from .profiles import profile_for
 from .transport import make_transport
+from .ouman_native.protocol import ProtocolError
 from .ai_guide import (CONF_AI_URL, CONF_AI_MODEL, CONF_AI_AUTO,
                        DEFAULT_MODEL, validate_local_ai_url, validate_model)
 
@@ -39,6 +40,9 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             model = self._data[CONF_MODEL]
             if self._data[CONF_VENDOR] == "Ouman" and model in ("EH-800", "EH-800B"):
                 self._data[CONF_TRANSPORT] = "http" if model == "EH-800" else "usb"
+                return await self.async_step_connection()
+            if self._data[CONF_VENDOR] == "Ouman" and model == "EH-201/V":
+                self._data.update({CONF_TRANSPORT: NATIVE_OUMAN, CONF_ALLOW_WRITES: False})
                 return await self.async_step_connection()
             if model == "MCX (site-programmed)" and self._data[CONF_VENDOR] == "Danfoss":
                 # MCX is application-programmed; never grant writes or assume a map.
@@ -111,6 +115,8 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 try:
                     await driver.async_connect()
                     values = await driver.async_read()
+                    if kind == NATIVE_OUMAN:
+                        device_key = driver.device_key
                     if not values:
                         raise ValueError("No sensor values could be read")
                 finally:
@@ -119,12 +125,14 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     CONF_VENDOR, CONF_MODEL, CONF_TRANSPORT, CONF_HOST,
                     CONF_PORT, CONF_UNIT_ID, CONF_URL, CONF_BACNET_DEVICE_ID,
                 ))
-                await self.async_set_unique_id(identifier)
+                await self.async_set_unique_id(device_key if kind == NATIVE_OUMAN else identifier)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title=f"{trial[CONF_VENDOR]} {trial[CONF_MODEL]}",
                     data=trial,
                 )
+            except ProtocolError:
+                errors["base"] = "cannot_connect"
             except ValueError:
                 errors["base"] = "invalid_profile"
             except Exception:
@@ -137,6 +145,8 @@ class OpenLVIBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_PASSWORD): selector.TextSelector(
                     selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)),
             }
+        elif kind == NATIVE_OUMAN:
+            schema = {vol.Required(CONF_PORT, default="auto"): str}
         elif kind == "usb":
             schema = {
                 vol.Required(CONF_PORT, default="/dev/serial/by-id/usb-OUMAN_Ouman_EH-800-if00"): str,
@@ -183,6 +193,8 @@ class OpenLVIAIOptionsFlow(config_entries.OptionsFlow):
     """Configure only the local AI advisor, without re-adding the controller."""
 
     async def async_step_init(self, user_input=None):
+        if self.config_entry.data["transport"] == NATIVE_OUMAN:
+            return self.async_abort(reason="native_options_unavailable")
         errors = {}
         if user_input is not None:
             try:

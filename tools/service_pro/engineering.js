@@ -72,8 +72,9 @@ const engineering = (() => {
             const source = text('a',p.verification);
             source.href=p.source;
             const identity = text('small',[p.manufacturer,p.model,p.firmware].join(' · '));
-            const shownValue = text('span',fmt(current?.value,current?.quality==='raw'?'raw':p.unit));
-            const previousValue = previous ? text('small','Varmuuskopio '+fmt(previous.value,p.unit)) : null;
+            const display = (value, unit) => typeof value==='string' && val('peProfile')==='ouman_native' ? value : fmt(value,unit);
+            const shownValue = text('span',display(current?.value,current?.quality==='raw'?'raw':p.unit));
+            const previousValue = previous ? text('small','Varmuuskopio '+display(previous.value,p.unit)) : null;
             const bounds = [current?.minimum??p.minimum,current?.maximum??p.maximum];
             const lastWrite = p.write ? data.changes.find(change=>change.parameter===p.key && change.verified) : null;
             const reading=[timeLabel(current?.time),...(lastWrite?[text('small','Kirjoituksen takaisinluku '+timeLabel(lastWrite.verified))]:[])];
@@ -87,7 +88,7 @@ const engineering = (() => {
                 reading.push(read);
             }
             const cells = [[favorite],[name,description],[p.address],[shownValue,previousValue].filter(Boolean),
-                [proposal],[p.datatype+(bounds[0]!=null?' · '+bounds.join('–'):'')],[p.read?(p.write?'Luku / sallittu kirjoitus':'Vain luku'):'Luettelo'],
+                [val('peProfile')==='ouman_native'?'—':proposal],[p.datatype+(bounds[0]!=null?' · '+bounds.join('–'):'')],[p.read?(p.write?'Luku / sallittu kirjoitus':'Vain luku'):'Luettelo'],
                 [source,identity],reading];
             for (const elements of cells) {
                 const cell=document.createElement('td');

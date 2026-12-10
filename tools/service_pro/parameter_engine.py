@@ -8,6 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 from drivers.mango_tuya.client import MangoClient
+from drivers.ouman import native as ouman_native
 from drivers.mango_tuya.protocol import Profile
 
 ROOT = Path(__file__).parent
@@ -76,6 +77,19 @@ def catalog(kind, firmware, nibe_points, labels):
         return [parameter(address, name, f'FC04/{address}', 'NIBE', firmware, '—',
                           NIBE_TCP_SOURCE, datatype='s16', unit='°C')
                 for address, _, name in NIBE_POINTS_TCP]
+    if kind == 'ouman_native':
+        common = ('Ouman', 'EH-201/V', '1.28', ouman_native.TREND)
+        fields = [parameter(f'{field.address}/0x{field.mask:X}' if field.mask else field.address,
+                            ouman_native.LABELS[field.key],
+                            f'{field.address}/0x{field.mask:X}' if field.mask else field.address,
+                            *common, unit=field.unit or '',
+                            datatype='bit' if field.mask else f"{'i' if field.signed else 'u'}{field.size*8}",
+                            description='Lukureitti havaittu. Kentän merkitys valmistajan EH-201/V-profiilista.',
+                            verified=True)
+                  for field in ouman_native.EH201V.fields]
+        return fields + [parameter(16, 'Käyttöveden asetuslohko', 16, *common,
+                                   category='Asetukset', datatype='31-byte HEX',
+                                   description='Lohko luettu EH-201/V:stä. Yksittäiset kentät odottavat varmennusta.')]
     if kind == 'ouman':
         return [parameter(address, name, f'PROPERTY {address}', 'Ouman', 'EH-800B', '—',
                           GITHUB+'/blob/main/docs/EH800B_CONTROLS.md', category='L1',

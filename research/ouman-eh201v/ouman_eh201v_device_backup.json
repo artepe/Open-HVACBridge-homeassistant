@@ -1,0 +1,14 @@
+{
+  "device": {
+    "model": "EH-201/V",
+    "firmware": "1.28",
+    "build_date": "Oct 15 07"
+  },
+  "time_utc": "2026-12-10T09:35:55.720139+00:00",
+  "settings_blocks": {
+    "16": "00 01 F4 00 00 00 41 00 64 00 46 00 12 00 00 00 01 00 0F 00 05 00 18 00 4B FF FF FF FF 00 00"
+  },
+  "errors": {},
+  "restorable": false,
+  "coverage": "Observed settings block IDs only"
+}

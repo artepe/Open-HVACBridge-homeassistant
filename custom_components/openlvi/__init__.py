@@ -8,7 +8,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, SupportsResponse
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import DOMAIN, CONF_ALLOW_WRITES
+from .const import DOMAIN, CONF_ALLOW_WRITES, NATIVE_OUMAN
 from .transport import make_transport
 from .diagnostics import derive_plant_metrics, diagnostic_notes
 from .engineering import derive_cop_metrics
@@ -16,11 +16,16 @@ from .ai_guide import (OpenLVIGuide, CONF_AI_AUTO, CONF_AI_URL, REVIEW_INTERVAL_
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = ["sensor", "number", "button"]
+NATIVE_PLATFORMS = ["sensor", "binary_sensor"]
+
+
+def entry_platforms(entry):
+    return NATIVE_PLATFORMS if entry.data["transport"] == NATIVE_OUMAN else PLATFORMS
 
 class OumanCoordinator(DataUpdateCoordinator):
     def __init__(self, hass, driver, entry):
         super().__init__(hass, _LOGGER, name=f"OpenLVI {entry.data['vendor']} {entry.data['model']}",
-                         update_interval=timedelta(seconds=15 if entry.data['transport']=="usb" else 120 if entry.data["transport"]=="mbus_serial" else 60))
+                         update_interval=timedelta(seconds=15 if entry.data['transport'] in ("usb", NATIVE_OUMAN) else 120 if entry.data["transport"]=="mbus_serial" else 60))
         self.diagnostic_messages = []
         self.guide = None
         self.driver = driver
@@ -31,6 +36,9 @@ class OumanCoordinator(DataUpdateCoordinator):
             values = await self.driver.async_read()
             if not values:
                 raise ValueError("No points responded")
+            if self.config_entry.data["transport"] == NATIVE_OUMAN:
+                self.diagnostic_messages = [key for key, value in values.items() if key.endswith("_fault") and value is True]
+                return values
             values.update(derive_plant_metrics(values))
             values.update(derive_cop_metrics(values))
             self.diagnostic_messages = diagnostic_notes(values)
@@ -59,12 +67,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         await driver.async_connect()
         coordinator = OumanCoordinator(hass, driver, entry)
         await coordinator.async_config_entry_first_refresh()
-        coordinator.guide = OpenLVIGuide(hass, entry, coordinator)
-        coordinator.guide.baseline(coordinator.data or {})
+        if entry.data["transport"] != NATIVE_OUMAN:
+            coordinator.guide = OpenLVIGuide(hass, entry, coordinator)
+            coordinator.guide.baseline(coordinator.data or {})
         entry.runtime_data = coordinator
-        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        await hass.config_entries.async_forward_entry_setups(entry, entry_platforms(entry))
         entry.async_on_unload(entry.add_update_listener(async_update_options))
-        if (entry.options.get(CONF_AI_AUTO, False)
+        if (coordinator.guide and entry.options.get(CONF_AI_AUTO, False)
             and entry.options.get(CONF_AI_URL, "").strip()):
             coordinator.guide.last_auto_review = monotonic()
             entry.async_create_background_task(
@@ -75,7 +84,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         raise
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
-    if await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+    if await hass.config_entries.async_unload_platforms(entry, entry_platforms(entry)):
         await entry.runtime_data.driver.async_close()
         return True
     return False

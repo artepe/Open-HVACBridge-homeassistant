@@ -42,6 +42,8 @@ done
 mkdir -p "$service/tools" "$service/custom_components/openlvi"
 cp "$root/../refrigerant_state_calculator.py" "$service/tools/"
 cp "$root/../../custom_components/openlvi/engineering.py" "$service/custom_components/openlvi/"
+mkdir -p "$service/custom_components/openlvi/ouman_native"
+cp "$root"/../../custom_components/openlvi/ouman_native/*.py "$service/custom_components/openlvi/ouman_native/"
 /usr/bin/swiftc -O -target arm64-apple-macos13.0 "$root/macos/Keychain.swift" -o "$service/openid-keychain"
 runtime="$resources/Python/bin/python3.12"
 installer="${OPENHVAC_BUILD_PYTHON:-python3.12}"

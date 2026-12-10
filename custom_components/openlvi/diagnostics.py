@@ -45,3 +45,13 @@ def diagnostic_notes(data: dict) -> list[str]:
     if target is not None and supply is not None and abs(target - supply) > 15:
         notes.append("L1 supply differs from target by over 15 °C: check the heat source and mixing valve")
     return notes
+
+
+async def async_get_config_entry_diagnostics(hass, entry):
+    """Export serial health without the port path or controller serial number."""
+    coordinator = entry.runtime_data
+    payload = getattr(coordinator.driver, "diagnostic_payload", None)
+    if payload is not None:
+        return payload()
+    return {"model": entry.data.get("model"), "transport": entry.data.get("transport"),
+            "findings": coordinator.diagnostic_messages}

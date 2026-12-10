@@ -8,13 +8,14 @@ CONF_PROFILE = "profile_json"
 CONF_ALLOW_WRITES = "allow_writes"
 CONF_BAUDRATE = "baudrate"
 CONF_PORT = "port"
+NATIVE_OUMAN = "ouman_native"
 CONF_HOST = "host"
 CONF_URL = "url"
 CONF_USERNAME = "username"
 CONF_PASSWORD = "password"
 
 MODELS = (
-    "EH-800", "EH-800B", "A203", "S203", "C203", "H23",
+    "EH-800", "EH-800B", "EH-201/V", "A203", "S203", "C203", "H23",
     "Ouflex", "Ouflex A", "Ouflex A XL", "Ouflex AX",
     "Ouflex M", "Ouflex M BA", "Ouflex C",
     "H21", "S105", "EH-203", "EH-105", "EH-686",

@@ -157,3 +157,18 @@ The site and vendor address-to-PDU conversion must still be verified.
 ## Optional English AI guidance
 
 This beta includes a read-only English setup guide on the device page, a review button, the `openlvi.ask_assistant` Home Assistant action, and optional local Ollama/Qwen2.5 0.5B. It uses named, verified readings. The AI does **not** apply any controller setting. See [OpenLVI AI Guide](OPENLVI_AI_GUIDE.md).
+
+## Ouman EH-201/V native USB serial
+
+In OpenLVI setup select **Ouman → EH-201/V** and use `auto` with a single
+FT232R USB adapter, or use its OS serial device path. On Linux, prefer the
+corresponding `/dev/serial/by-id/…` path. Attach the adapter to the Home
+Assistant host and expose that serial device to the HA process or container.
+Run a single application per serial port.
+
+The controller is identified on the wire. The profile uses native RS232 at
+4800 baud, 8N1 with flow control disabled. It adds temperature and valve
+sensors, relay and digital-input binary sensors, and sensor-fault diagnostics.
+An unavailable measurement is kept unavailable in HA, with its quality
+reported under integration diagnostics. This profile exposes no controls.
+See the [physical research and service commands](../research/ouman-eh201v/ouman_eh201v_research.md).

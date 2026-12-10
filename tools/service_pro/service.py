@@ -2,6 +2,7 @@
 """Local-only experimental Open HVAC Service Pro. No cloud, no automatic writes."""
 import logging
 from logging.handlers import RotatingFileHandler
+from collections import deque
 import argparse, csv, io, json, math, os, re, secrets, socket, sqlite3, struct, sys, threading, time, uuid, webbrowser, subprocess, signal
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -20,6 +21,7 @@ from analysis_engine import Alarms, observations, pressure_ratio
 from ai_diagnostics import AI
 from thermodynamics import state_points
 from waveshare_monitor import ReplyError, SessionView, monitor
+from drivers.ouman import native as ouman_native
 ROOT=Path(__file__).resolve().parent
 DATA=Path(os.environ.get('OPENHVAC_DATA',str(Path.home()/'Library'/'Application Support'/'OpenHVAC Service Pro')))
 DATA.mkdir(parents=True,exist_ok=True)
@@ -185,7 +187,7 @@ def tempword(x):
 
 def config(d, *, require_authorization=True):
     mode=d.get('mode','demo')
-    if mode not in ('demo','thermia','nibe','nibe_tcp','ouman','tcp','rtu','waveshare','mango'): raise ValueError('Tuntematon yhteystyyppi')
+    if mode not in ('demo','thermia','nibe','nibe_tcp','ouman','ouman_native','tcp','rtu','waveshare','mango'): raise ValueError('Tuntematon yhteystyyppi')
     c={'mode':mode,'host':str(d.get('host','')).strip(),'port':integer(d.get('port',502),1,65535),'unit':integer(d.get('unit',1),1,247),'interval':numeric(d.get('interval',10),5,120),'serial':str(d.get('serial','')).strip(),'baud':integer(d.get('baud',9600),1200,115200),'parity':str(d.get('parity','N')),'stopbits':integer(d.get('stopbits',1),1,2),'fc':integer(d.get('fc',4),1,4),'address':integer(d.get('address',0),0,65535),'count':integer(d.get('count',1),1,16)}
     if mode=='mango':
         c['transport'] = d.get('transport', 'ha')
@@ -369,6 +371,8 @@ class Engine:
             kwargs = {'single_read':single_read} if self.wave else {}
             if c['mode']=='mango':
                 target, kwargs = self.mango_loop, {'ha_token':ha_token}
+            if c['mode']=='ouman_native':
+                target = self.ouman_native_loop
             self.thread = threading.Thread(target=target, kwargs=kwargs, daemon=True)
             self.thread.start()
     def disconnect(self):
@@ -467,6 +471,43 @@ class Engine:
         finally:
             with self.lock:
                 if self.stop.is_set() and self.latest.get('status')!='error': self.latest={'status':'stopped','mode':c['mode'],'rows':[]}
+    def ouman_native_loop(self):
+        trace_rows = deque(maxlen=80)
+        health = ouman_native.HealthWindow()
+
+        def trace(timestamp, direction, data, address):
+            if address is not None:
+                hex_data = "[tunnistetiedot peitetty]" if direction == "RX" and address == 1 else data.hex(" ").upper()
+                trace_rows.append(dict(time=timestamp, direction=direction, hex=hex_data, address=address))
+
+        with ouman_native.Client(self.c['serial'], trace=trace) as client:
+            try:
+                while not self.stop.is_set():
+                    try:
+                        snapshot = client.snapshot()
+                        settings = client.backup()
+                        if self.stop.is_set():
+                            break
+                        health.add(snapshot)
+                        device = snapshot["device"]
+                        diagnostics = dict(client.diagnostics(), trace=list(trace_rows))
+                        self.publish(f"Ouman {device['model']} · {device['firmware']}",
+                                     ouman_native.rows_from(snapshot),
+                                     ouman_native=dict(device=device, serial=diagnostics,
+                                                       sensor_faults=snapshot["sensor_faults"],
+                                                       settings=settings, poll_errors=snapshot["errors"],
+                                                       health=health.report()))
+                    except ouman_native.IO_ERRORS as error:
+                        health.gap()
+                        with self.lock:
+                            self.hist = (self.hist + [{'time': time.time(), 'values': {}}])[-360:]
+                            self.latest = dict(status='error', mode='ouman_native', error=str(error), rows=[],
+                                               ouman_native=dict(serial=dict(client.diagnostics(), trace=list(trace_rows))))
+                    self.stop.wait(self.c['interval'])
+            finally:
+                with self.lock:
+                    self.latest = dict(status='stopped', mode='ouman_native', rows=[])
+
     def mango_loop(self, *, ha_token):
         c = self.c
         if c['transport'] == 'mirror':
@@ -680,7 +721,7 @@ class Engine:
 
     def parameters(self, request):
         profile, firmware = request.get('profile'), request.get('firmware','')
-        if profile not in ('nibe','nibe_tcp','thermia','mango','ouman'):
+        if profile not in ('nibe','nibe_tcp','thermia','mango','ouman','ouman_native'):
             raise ValueError('Valitse parametriprofiili')
         definitions = engineering.catalog(profile, firmware, NIBE, LABELS)
         state = self.state()
@@ -707,6 +748,10 @@ class Engine:
                     now = time.time()
                     current = {key: value for key, value in self.ha_parameter_values.items()
                                if -10 <= now - value['time'] <= 300}
+        if profile=='ouman_native' and active:
+            settings = (state.get('ouman_native') or {}).get('settings', {})
+            current.update({key: dict(value=payload, time=state['time'], quality='raw')
+                            for key, payload in settings.get('settings_blocks', {}).items()})
         if profile=='thermia' and active:
             current.update({key: value for key, value in self.parameter_values.items() if '/' in key})
         return dict(parameters=definitions, values=current, changes=self.journal.changes(),
@@ -763,7 +808,13 @@ class Engine:
             profile = request.get('profile')
             firmware = request.get('firmware','')
             data = self.parameters(request)
-            self.journal.backup(request.get('label'), f'{profile}/{firmware}', data['values'])
+            values = data['values']
+            if profile == 'ouman_native':
+                values = {key: value for key, value in values.items()
+                          if key in {str(address) for address in ouman_native.EH201V.settings_ids}}
+                if not values:
+                    raise ValueError('EH-201/V:n asetuslohkosta tarvitaan onnistunut luku')
+            self.journal.backup(request.get('label'), f'{profile}/{firmware}', values)
         return {'message':'Luetut arvot tallennettu paikallisesti'}
 
 E=Engine()
@@ -786,6 +837,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('X-OpenHVAC-Token')!=TOKEN:return self.reply(403,{'error':'Forbidden'})
         if self.path=='/api/mango/profile':return self.reply(200,{'rows':[measurement(r) for r in MANGO_REGISTERS],'notes':MANGO_PROFILE['notes']})
         if self.path=='/api/state':return self.reply(200,E.state())
+        if self.path=='/api/ouman-native-report':
+            state = E.state()
+            native = state.get('ouman_native')
+            if state.get('status')!='live' or not native:
+                return self.reply(409, {'error':'EH-201/V:n ajantasaista lukua ei ole'})
+            return self.reply(200, {'time': state['time'], **native},
+                              download='ouman_eh201v_health_report.json')
         try:
             if self.path=='/api/ports':return self.reply(200,usb_ports())
             if self.path=='/api/profiles':return self.reply(200,profiles(database))

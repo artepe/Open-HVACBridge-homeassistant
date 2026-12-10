@@ -52,6 +52,9 @@
     }
   },
   "options": {
+    "abort": {
+      "native_options_unavailable": "Połączenie szeregowe EH-201/V jest tylko do odczytu."
+    },
     "step": {
       "init": {
         "title": "Lokalny asystent AI po angielsku",

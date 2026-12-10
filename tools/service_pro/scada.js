@@ -432,6 +432,7 @@ window.scada=(()=>{
     $('protocolTable').replaceChildren(...[
         ['Mango HA WebSocket','Read Verified · käyttäjän fyysinen mittausyhteys'],['Mango HTTP Mirror','Hardware Verified · fyysinen HAOS HTTP'],
         ['NIBE EMMY 47007','Write Verified · aiempi F1355-28 / 9445R7 kenttänäyttö'],['Thermia kirjoitukset','Simulated · fyysinen TCP vain luku'],
+        ['Ouman EH-201/V 1.28','Read Verified · natiivi RS232 4800 8N1'],
         ['Tuya 3.5 / NIBE S / EH-800','Research · työpöydän fyysinen varmennus avoin']
     ].map(fields=>{const tr=document.createElement('tr');tr.append(...fields.map(x=>text('td',x)));return tr;}));
     setInterval(()=>refresh(),2600);setInterval(()=>{if(active==='alarms')refreshAlarms();checkNotifications();},5500);

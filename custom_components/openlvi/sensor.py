@@ -1,7 +1,8 @@
 """Sensor entities for model-specific Ouman points."""
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
+from homeassistant.const import EntityCategory
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from .const import DOMAIN, CONF_MODEL, CONF_VENDOR, CONF_ALLOW_WRITES
+from .const import DOMAIN, CONF_MODEL, CONF_VENDOR, CONF_ALLOW_WRITES, NATIVE_OUMAN
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = entry.runtime_data
@@ -26,7 +27,8 @@ async def async_setup_entry(hass, entry, async_add_entities):
         if key in (coordinator.data or {}):
             entities.append(DerivedSensor(coordinator, key, name, unit))
     entities.append(DiagnosticSensor(coordinator))
-    entities.append(AIGuideSensor(coordinator))
+    if entry.data["transport"] != NATIVE_OUMAN:
+        entities.append(AIGuideSensor(coordinator))
     async_add_entities(entities)
 
 class OumanSensor(CoordinatorEntity, SensorEntity):
@@ -44,6 +46,22 @@ class OumanSensor(CoordinatorEntity, SensorEntity):
             self._attr_translation_key = f"eh800b_{point.key}"
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_{point.key}_sensor"
         self._attr_native_unit_of_measurement = point.unit
+        if coordinator.config_entry.data["transport"] == NATIVE_OUMAN:
+            self._attr_has_entity_name = True
+            self._attr_unique_id = f"{coordinator.config_entry.unique_id}_{point.key}"
+            if point.unit == "°C":
+                self._attr_device_class = SensorDeviceClass.TEMPERATURE
+                self._attr_state_class = SensorStateClass.MEASUREMENT
+            elif point.unit == "%":
+                self._attr_state_class = SensorStateClass.MEASUREMENT
+            else:
+                self._attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    @property
+    def available(self):
+        if self.coordinator.config_entry.data["transport"] == NATIVE_OUMAN:
+            return super().available and self.native_value is not None
+        return super().available
 
     @property
     def native_value(self):
@@ -57,6 +75,8 @@ class OumanSensor(CoordinatorEntity, SensorEntity):
             "name": f"{entry.data[CONF_VENDOR]} {entry.data[CONF_MODEL]}",
             "manufacturer": entry.data[CONF_VENDOR],
             "model": entry.data[CONF_MODEL],
+            **({"sw_version": self.coordinator.driver.client.device.firmware}
+               if entry.data["transport"] == NATIVE_OUMAN else {}),
         }
 
 class DerivedSensor(CoordinatorEntity, SensorEntity):
@@ -92,6 +112,9 @@ class DiagnosticSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
+        if self.coordinator.config_entry.data["transport"] == NATIVE_OUMAN:
+            return {"findings": self.coordinator.diagnostic_messages,
+                    **self.coordinator.driver.diagnostic_payload()}
         return {"findings": self.coordinator.diagnostic_messages,
                 "analysis": "rules only; not an AI diagnosis"}
 
