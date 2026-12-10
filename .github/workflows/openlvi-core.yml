@@ -7,6 +7,9 @@ on:
       - 'tests/test_ouman_universal_profiles.py'
       - 'tests/test_ouman_native.py'
       - 'tests/test_ouman_diagnostic_rules.py'
+      - 'tests/test_ouman_reference_profiles.py'
+      - 'research/upstream-hvac/ouman_legacy_candidate_points.json'
+      - 'tools/ouman_profile_inspect.py'
       - 'tools/ouman_diagnostics.py'
       - 'tests/fixtures/ouman_eh201v/**'
       - 'tests/test_openlvi_vendor_profiles.py'
@@ -32,6 +35,9 @@ on:
       - 'tests/test_ouman_universal_profiles.py'
       - 'tests/test_ouman_native.py'
       - 'tests/test_ouman_diagnostic_rules.py'
+      - 'tests/test_ouman_reference_profiles.py'
+      - 'research/upstream-hvac/ouman_legacy_candidate_points.json'
+      - 'tools/ouman_profile_inspect.py'
       - 'tools/ouman_diagnostics.py'
       - 'tests/fixtures/ouman_eh201v/**'
       - 'tests/test_openlvi_vendor_profiles.py'
@@ -64,6 +70,8 @@ jobs:
           python -m pip install pyserial==3.5
           python -m unittest discover -s tests -p test_ouman_native.py -v
           python -m unittest discover -s tests -p test_ouman_diagnostic_rules.py -v
+          python -m unittest discover -s tests -p test_ouman_reference_profiles.py -v
+          python tools/ouman_profile_inspect.py list
       - name: Test register decoding and write allowlist
         run: |
           python -m unittest discover -s tests -p 'test_*profiles.py' -v
