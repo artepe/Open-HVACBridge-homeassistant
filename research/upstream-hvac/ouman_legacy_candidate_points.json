@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "source": "https://olammi.iki.fi/sw/taloLogger/oumanSerial.php",
+  "source_module_version": "0.9e",
+  "source_distribution": "1.0c",
+  "review_date": "2026-12-10",
+  "scope": "Factual numerical point IDs and normalized English semantic keys; not copied software; no runtime configuration or wire identity asserted.",
+  "warnings": [
+    "Model profile labels are not necessarily on-wire model identifiers.",
+    "Do not infer byte order, firmware compatibility, status-bit polarity or missing-sensor behavior solely from this catalog.",
+    "EH201V has separate hardware evidence in OpenHVAC; this catalog does not change support status.",
+    "Same ID may represent different physical points in different profiles.",
+    "No writes or scanning enabled."
+  ],
+  "profile_count": 8,
+  "point_count": 72,
+  "profiles": [
+    {
+      "source_profile": "EH202S",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 18,
+          "key": "outdoor_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 20,
+          "key": "h1_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 21,
+          "key": "h1_room_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 23,
+          "key": "tank_middle_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 24,
+          "key": "tank_upper_inlet_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 25,
+          "key": "brine_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 26,
+          "key": "h2_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 27,
+          "key": "auxiliary_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "tank_top_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "tank_bottom_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ],
+      "reported_equipment": "GeoPro SH",
+      "status_masks": [
+        {
+          "mask": 8,
+          "key": "electric_heater_state"
+        },
+        {
+          "mask": 16,
+          "key": "compressor_command_state"
+        }
+      ]
+    },
+    {
+      "source_profile": "EH202G",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 18,
+          "key": "outdoor_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 20,
+          "key": "h1_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 21,
+          "key": "h1_room_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 23,
+          "key": "h1_return_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 24,
+          "key": "tank_bottom_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 25,
+          "key": "brine_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 26,
+          "key": "h2_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 27,
+          "key": "auxiliary_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "tank_top_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "heating_buffer_bottom_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ],
+      "reported_equipment": "GeoPro GS",
+      "status_masks": [
+        {
+          "mask": 8,
+          "key": "electric_heater_state"
+        },
+        {
+          "mask": 16,
+          "key": "compressor_command_state"
+        }
+      ]
+    },
+    {
+      "source_profile": "EH203G",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 18,
+          "key": "outdoor_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 20,
+          "key": "h1_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 21,
+          "key": "h1_room_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 24,
+          "key": "dhw_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 25,
+          "key": "brine_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 26,
+          "key": "h2_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 27,
+          "key": "auxiliary_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "tank_top_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "tank_bottom_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 41,
+          "key": "hot_gas_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ]
+    },
+    {
+      "source_profile": "EH203T",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 18,
+          "key": "outdoor_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 20,
+          "key": "h1_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 21,
+          "key": "h1_room_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 24,
+          "key": "dhw_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 25,
+          "key": "brine_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 27,
+          "key": "auxiliary_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "tank_top_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "tank_bottom_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 41,
+          "key": "hot_gas_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ]
+    },
+    {
+      "source_profile": "EH201T",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 18,
+          "key": "outdoor_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 20,
+          "key": "h1_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 21,
+          "key": "h1_room_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "tank_top_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "tank_bottom_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 41,
+          "key": "hot_gas_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ]
+    },
+    {
+      "source_profile": "EH201L",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 18,
+          "key": "outdoor_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 20,
+          "key": "h1_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 21,
+          "key": "h1_room_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 23,
+          "key": "h1_return_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "measurement_9",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "measurement_10",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 41,
+          "key": "measurement_11",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ]
+    },
+    {
+      "source_profile": "EH201V",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 24,
+          "key": "dhw_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 25,
+          "key": "dhw_circulation_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "measurement_9",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "measurement_10",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 41,
+          "key": "measurement_11",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ]
+    },
+    {
+      "source_profile": "EH201G",
+      "validation": "external_reference_only",
+      "runtime_enabled": false,
+      "points": [
+        {
+          "id": 18,
+          "key": "outdoor_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 20,
+          "key": "h1_supply_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 21,
+          "key": "h1_room_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 27,
+          "key": "auxiliary_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 33,
+          "key": "tank_top_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 34,
+          "key": "tank_bottom_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 41,
+          "key": "hot_gas_temperature",
+          "type": "int16",
+          "divisor": 100,
+          "unit": "°C",
+          "writable": false
+        },
+        {
+          "id": 45,
+          "key": "status_word",
+          "type": "uint16",
+          "divisor": 1,
+          "unit": null,
+          "writable": false
+        }
+      ]
+    }
+  ]
+}
