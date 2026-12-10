@@ -6,7 +6,7 @@ Shelly 0-10 V supplemental ventilation and sustained CO2 alert blueprints.
 
 **Validation:** experimental  
 **Module:** co2-blueprints  
-**Source commit:** 6bb11f7c182c58192896dce48de349db8a0564c6
+**Source commit:** 94d6dfbb5e9fb83eabcc6b32e6e7e6ae72c3218b
 
 ## Install
 
