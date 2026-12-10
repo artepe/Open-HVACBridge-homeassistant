@@ -25,6 +25,10 @@ Research is not a supported device list. This index separates unverified device 
 | BACnet/IP, M-Bus | Experimental read-only discovery / telemetry | [OpenLVI guide](../docs/OPENLVI_BRIDGE.md) |
 | Vallox, Siemens, Honeywell, Uponor, Tosibox and other candidates | Site-specific or external research only | [Manufacturer catalog](../docs/FINLAND_BUILDING_AUTOMATION_CATALOG.md) |
 
+## External hardware evidence
+
+[Externally tested device implementations](UPSTREAM_HARDWARE_EVIDENCE.md) lists model-specific upstream reports, licensing limits and interoperability requirements. These are not OpenHVAC-verified drivers.
+
 ## Experimental software and external references
 
 | Project | Status |
