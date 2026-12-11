@@ -1,5 +1,8 @@
 # Ouman Ouflex: tutkimus ja kokeellinen OpenHVAC-moduuli
 
+[Terminal-ohje ja kopioitava GPT-pyyntö](TERMINAL-GPT.md).
+[Ethernet-jatkotutkimus 11.12.2026](ETHERNET-2026-12-11.md).
+
 Uusin laiteajo: [ADVANCED.md](ADVANCED.md). FTP-kuvaukset ja versiot sekä
 240/240 pisteen ja 720 kalenterirekisterin FC03-luvut on nyt varmennettu.
 Kirjoituksia ja fyysisen LCD:n muutoksia ei ole vahvistettu.
