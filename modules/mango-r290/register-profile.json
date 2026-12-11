@@ -1,0 +1,1471 @@
+{
+  "schema_version": 1,
+  "model": "Mango R290",
+  "protocol": "Modbus TCP",
+  "address_base": 0,
+  "source": "Home Assistant Mango Modbus YAML",
+  "registers": [
+    {
+      "id": "invt_pout_power_kw",
+      "name": "INVT Pout Power",
+      "function": 4,
+      "address": 1326,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_running_speed",
+      "name": "HP Running speed",
+      "function": 4,
+      "address": 1034,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "rps",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_inverter_temperature",
+      "name": "HP Inverter Temperature",
+      "function": 4,
+      "address": 1035,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_power_modbus",
+      "name": "HP Compressor Power Modbus",
+      "function": 4,
+      "address": 1036,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_target_speed",
+      "name": "HP Compressor Target Speed",
+      "function": 4,
+      "address": 1037,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "rps",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_output_current",
+      "name": "HP Output current",
+      "function": 4,
+      "address": 1038,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "A",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_output_voltage",
+      "name": "HP Output voltage",
+      "function": 4,
+      "address": 1040,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "V",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_bus_voltage",
+      "name": "Bus Voltage",
+      "function": 4,
+      "address": 1041,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "V",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_code_inverter",
+      "name": "HP Fault code (inverter)",
+      "function": 4,
+      "address": 1042,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_inverter_input_current",
+      "name": "Inverter Input Current",
+      "function": 4,
+      "address": 1043,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "A",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_pfc_temperature",
+      "name": "HP PFC temperature",
+      "function": 4,
+      "address": 1044,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_code_2_inverter",
+      "name": "HP Inverter Frequency Limit Info",
+      "function": 4,
+      "address": 1046,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_current",
+      "name": "HP Fixed-frequency Compressor Current",
+      "function": 4,
+      "address": 1300,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "A",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_eev_main_opening",
+      "name": "EEV Main Opening",
+      "function": 4,
+      "address": 1301,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_eev_aux_opening",
+      "name": "EEV Aux Opening",
+      "function": 4,
+      "address": 1302,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fin_temperature",
+      "name": "Kylmäaine: Lamellilämpö (Fin)",
+      "function": 4,
+      "address": 1303,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_discharge_temperature",
+      "name": "Kylmäaine: Puristuskaasu (Discharge)",
+      "function": 4,
+      "address": 1304,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_suction_temperature",
+      "name": "Kylmäaine: Imukaasu (Suction)",
+      "function": 4,
+      "address": 1305,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_valve_rear_temperature",
+      "name": "Kylmäaine: Nestelinja venttiilin jälkeen (Valve rear)",
+      "function": 4,
+      "address": 1306,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_refrigerant_temp_1307",
+      "name": "Kylmäaine: Kompressorin yläosan lämpö",
+      "function": 4,
+      "address": 1307,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_evap_sat_temperature",
+      "name": "Kylmäaine: Haihdutuksen kyllästyslämpö (Evap sat)",
+      "function": 4,
+      "address": 1308,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_cond_sat_temperature",
+      "name": "Kylmäaine: Lauhdutuksen kyllästyslämpö (Cond sat)",
+      "function": 4,
+      "address": 1309,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_low_pressure",
+      "name": "Kylmäaine Paine Low",
+      "function": 4,
+      "address": 1310,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "bar",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_high_pressure",
+      "name": "Kylmäaine Paine High",
+      "function": 4,
+      "address": 1311,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "bar",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_subcool_superheat_controller",
+      "name": "HP Main EEV Superheat Target",
+      "function": 4,
+      "address": 1312,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_main_eev_superheat_actual",
+      "name": "HP Main EEV Superheat Actual",
+      "function": 4,
+      "address": 1313,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_evi_superheat_target",
+      "name": "HP EVI Superheat Target",
+      "function": 4,
+      "address": 1314,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_evi_superheat_actual",
+      "name": "HP EVI Superheat Actual",
+      "function": 4,
+      "address": 1315,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fan_1_speed_set",
+      "name": "HP Module Compressor Target Speed",
+      "function": 4,
+      "address": 1319,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "rps",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fan_1_speed_actual",
+      "name": "HP Module Compressor Actual Speed",
+      "function": 4,
+      "address": 1320,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "rps",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_dc_voltage",
+      "name": "HP Compressor Voltage",
+      "function": 4,
+      "address": 1321,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_current",
+      "name": "HP Compressor Current (module)",
+      "function": 4,
+      "address": 1322,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "A",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_temperature",
+      "name": "HP Inverter Temperature (module)",
+      "function": 4,
+      "address": 1323,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_current_2",
+      "name": "HP Inverter Input Current (module)",
+      "function": 4,
+      "address": 1325,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "A",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fan_1_rpm_target",
+      "name": "HP Fan 1 RPM Target",
+      "function": 4,
+      "address": 1327,
+      "type": "uint16",
+      "scale": 1,
+      "unit": "rpm",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fan_1_rpm_actual",
+      "name": "HP Fan 1 RPM Actual",
+      "function": 4,
+      "address": 1328,
+      "type": "uint16",
+      "scale": 1,
+      "unit": "rpm",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fan_2_rpm_target",
+      "name": "HP Fan 2 RPM Target",
+      "function": 4,
+      "address": 1329,
+      "type": "uint16",
+      "scale": 1,
+      "unit": "rpm",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fan_2_rpm_actual",
+      "name": "HP Fan 2 RPM Actual",
+      "function": 4,
+      "address": 1330,
+      "type": "uint16",
+      "scale": 1,
+      "unit": "rpm",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_ec_fan_1",
+      "name": "HP EC Fan 1 Warning Info",
+      "function": 4,
+      "address": 1331,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_ec_fan_2",
+      "name": "HP EC Fan 2 Warning Info",
+      "function": 4,
+      "address": 1332,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_total_power",
+      "name": "HP Module Power",
+      "function": 4,
+      "address": 1333,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_heat_output",
+      "name": "HP System Heat Output",
+      "function": 4,
+      "address": 3357,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_cool_output",
+      "name": "HP System Cool Output",
+      "function": 4,
+      "address": 3356,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_dc_voltage_2",
+      "name": "HP Inverter Input Voltage",
+      "function": 4,
+      "address": 1337,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "V",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_water_outlet_temp",
+      "name": "HP Module Return Water Temp",
+      "function": 4,
+      "address": 1348,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_water_temp",
+      "name": "HP Anti-freeze Temperature",
+      "function": 4,
+      "address": 1351,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_pump_speed_rps",
+      "name": "HP Pump Speed",
+      "function": 4,
+      "address": 1352,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "rps",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_water_pump_flow",
+      "name": "Module 0 VF Water Pump Flow",
+      "function": 4,
+      "address": 1353,
+      "type": "uint16",
+      "scale": 1,
+      "unit": "L/h",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_water_pump_pwm",
+      "name": "HP Water Pump PWM",
+      "function": 4,
+      "address": 1354,
+      "type": "uint16",
+      "scale": 0.001,
+      "unit": null,
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_pump_pwm_output",
+      "name": "HP Pump PWM Output",
+      "function": 4,
+      "address": 1355,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_power_kw",
+      "name": "HP Water Pump Power",
+      "function": 4,
+      "address": 1357,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_efficiency_pct",
+      "name": "HP Refrigerant Leak Concentration",
+      "function": 4,
+      "address": 1358,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "%",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_pyyntilampotila_modbus",
+      "name": "Lämpöpumpun pyyntilämpötila",
+      "function": 4,
+      "address": 772,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_ohjauslampotila_modbus",
+      "name": "Lämpöpumpun ohjauslämpötila",
+      "function": 4,
+      "address": 773,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_asetettu_moodi",
+      "name": "Lämpöpumpun asetettu moodi",
+      "function": 4,
+      "address": 770,
+      "type": "int16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_nykyinen_moodi",
+      "name": "Lämpöpumpun nykyinen moodi",
+      "function": 4,
+      "address": 771,
+      "type": "int16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_kayntitila",
+      "name": "Lämpöpumpun käyntitila",
+      "function": 4,
+      "address": 794,
+      "type": "int16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_paluuvesi",
+      "name": "Lämpöpumppu Paluuvesi",
+      "function": 4,
+      "address": 3348,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_menovesi",
+      "name": "Lämpöpumppu Menovesi",
+      "function": 4,
+      "address": 3349,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_ulkolampotila",
+      "name": "Ulkolämpötila",
+      "function": 4,
+      "address": 3350,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_varaaja_lampotila",
+      "name": "Varaajan lämpötila",
+      "function": 4,
+      "address": 3351,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_puskuri_lampotila",
+      "name": "Puskurivaraajan lämpötila",
+      "function": 4,
+      "address": 3352,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_temp_3353",
+      "name": "HP Cooling Power",
+      "function": 4,
+      "address": 3353,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_heating_power_3354",
+      "name": "HP Heating Power",
+      "function": 4,
+      "address": 3354,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_temp_3355",
+      "name": "HP DHW Heating Power",
+      "function": 4,
+      "address": 3355,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_temp_3356",
+      "name": "HP Cooling Capacity",
+      "function": 4,
+      "address": 3356,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_temp_3357",
+      "name": "HP Heating Capacity",
+      "function": 4,
+      "address": 3357,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_temp_3358",
+      "name": "HP DHW Heating Capacity",
+      "function": 4,
+      "address": 3358,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_total_outlet_temp",
+      "name": "Järjestelmä menovesi yhteensä",
+      "function": 4,
+      "address": 3359,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_water_pump_current",
+      "name": "HP Smart Meter Current",
+      "function": 4,
+      "address": 3366,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "A",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_load_pct",
+      "name": "HP Inverter Output Torque",
+      "function": 4,
+      "address": 1039,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "%",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_inverter_status_bits",
+      "name": "HP Inverter Status Bits",
+      "function": 4,
+      "address": 1033,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_speed_1045",
+      "name": "HP Speed Register 1045",
+      "function": 4,
+      "address": 1045,
+      "type": "uint16",
+      "scale": 0.1,
+      "unit": "rps",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_economizer_inlet_temperature",
+      "name": "HP Economizer Inlet Temperature",
+      "function": 4,
+      "address": 1316,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_economizer_outlet_temperature",
+      "name": "HP Economizer Outlet Temperature",
+      "function": 4,
+      "address": 1317,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_frost_free_coil_ambient_delta",
+      "name": "HP Frost-free Coil/Ambient Delta",
+      "function": 4,
+      "address": 1318,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_inverter_frequency_limit_info",
+      "name": "HP Module Inverter Frequency Limit Info",
+      "function": 4,
+      "address": 1324,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_rated_capacity_kw",
+      "name": "HP Rated Capacity",
+      "function": 4,
+      "address": 1334,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_current_capacity_kw",
+      "name": "HP Current Capacity",
+      "function": 4,
+      "address": 1335,
+      "type": "uint16",
+      "scale": 0.01,
+      "unit": "kW",
+      "precision": 2,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_outlet_water_temp",
+      "name": "HP Module Outlet Water Temp",
+      "function": 4,
+      "address": 1349,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_ambient_temperature",
+      "name": "HP Module Ambient Temperature",
+      "function": 4,
+      "address": 1350,
+      "type": "int16",
+      "scale": 0.1,
+      "unit": "°C",
+      "precision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_water_pump_fault_code",
+      "name": "HP Water Pump Fault Code",
+      "function": 4,
+      "address": 1356,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_unit_status_word",
+      "name": "HP Unit Status Word",
+      "function": 4,
+      "address": 768,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_count",
+      "name": "HP Compressor Count",
+      "function": 4,
+      "address": 769,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_enable_word",
+      "name": "HP Module Enable Word",
+      "function": 4,
+      "address": 791,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_runtime_hours",
+      "name": "HP Compressor Runtime",
+      "function": 4,
+      "address": 1025,
+      "type": "uint16",
+      "scale": 1,
+      "unit": "h",
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_relay_output_word",
+      "name": "HP Compressor Relay Output Word",
+      "function": 4,
+      "address": 1283,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_unit_relay_output_word",
+      "name": "HP Unit Relay Output Word",
+      "function": 4,
+      "address": 1285,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_digital_input_word",
+      "name": "HP Compressor Digital Input Word",
+      "function": 4,
+      "address": 1286,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_unit_digital_input_word",
+      "name": "HP Unit Digital Input Word",
+      "function": 4,
+      "address": 1288,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_fault_word_1",
+      "name": "HP Compressor Fault Word 1",
+      "function": 4,
+      "address": 1294,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_compressor_fault_word_2",
+      "name": "HP Compressor Fault Word 2",
+      "function": 4,
+      "address": 1295,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_unit_fault_word_1",
+      "name": "HP Unit Fault Word 1",
+      "function": 4,
+      "address": 1298,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_unit_fault_word_2",
+      "name": "HP Unit Fault Word 2",
+      "function": 4,
+      "address": 1299,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_relay_output_word",
+      "name": "HP System Relay Output Word",
+      "function": 4,
+      "address": 3331,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_digital_input_word",
+      "name": "HP System Digital Input Word",
+      "function": 4,
+      "address": 3334,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_system_fault_word_1",
+      "name": "HP System Fault Word 1",
+      "function": 4,
+      "address": 3342,
+      "type": "uint16",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_kylmaine_vuoto",
+      "name": "Kylmäaine vuoto",
+      "function": 2,
+      "address": 1033,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_m0_kompressori_rele",
+      "name": "HP M0 Kompressori (rele)",
+      "function": 2,
+      "address": 768,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_m0_defrost_venttiili",
+      "name": "HP M0 Defrost-venttiili",
+      "function": 2,
+      "address": 775,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_onoff_1",
+      "name": "HP Low Pressure Switch",
+      "function": 2,
+      "address": 816,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_module_onoff_2",
+      "name": "HP High Pressure Switch",
+      "function": 2,
+      "address": 817,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_3way_valve",
+      "name": "HP 3-Way Valve",
+      "function": 2,
+      "address": 5,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_electric_heater",
+      "name": "HP Auxiliary Electric Heater",
+      "function": 2,
+      "address": 802,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_circulation_pump",
+      "name": "HP Variable Water Pump",
+      "function": 2,
+      "address": 801,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_low_pressure",
+      "name": "HP Fault Low Pressure",
+      "function": 2,
+      "address": 944,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_high_pressure",
+      "name": "HP Fault High Pressure",
+      "function": 2,
+      "address": 945,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_eeprom",
+      "name": "HP Fault Compressor Overcurrent",
+      "function": 2,
+      "address": 946,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_fin_temperature",
+      "name": "HP Fault Fin Temperature Sensor",
+      "function": 2,
+      "address": 948,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_discharge_temperature",
+      "name": "HP Fault Discharge Temperature Sensor",
+      "function": 2,
+      "address": 949,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_overheat",
+      "name": "HP Fault Discharge Temperature High",
+      "function": 2,
+      "address": 950,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_suction_temperature",
+      "name": "HP Fault Suction Temperature Sensor",
+      "function": 2,
+      "address": 955,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_subcool_temp",
+      "name": "HP Fault Valve Rear Temperature Sensor",
+      "function": 2,
+      "address": 956,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_compressor_start",
+      "name": "HP Frequency Reduction Switch Active",
+      "function": 2,
+      "address": 961,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_temp_sensor_4",
+      "name": "HP Fault Return Water Temperature Low",
+      "function": 2,
+      "address": 963,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_temp_sensor_5",
+      "name": "HP Fault Return Water Temperature High",
+      "function": 2,
+      "address": 964,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_fan_1",
+      "name": "HP Fault Fan 1 Speed",
+      "function": 2,
+      "address": 965,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_fan_2",
+      "name": "HP Fault Fan 2 Speed",
+      "function": 2,
+      "address": 966,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_ec1_error",
+      "name": "HP Fault EC1 Communication",
+      "function": 2,
+      "address": 967,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_ec1_overcurrent",
+      "name": "HP Fault EC1",
+      "function": 2,
+      "address": 968,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_ec2_error",
+      "name": "HP Fault EC2 Communication",
+      "function": 2,
+      "address": 969,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_ec2_overcurrent",
+      "name": "HP Fault EC2",
+      "function": 2,
+      "address": 970,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_high_temp_protection",
+      "name": "HP Fault Economizer Inlet Temperature",
+      "function": 2,
+      "address": 974,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    },
+    {
+      "id": "hp_fault_low_temp_protection",
+      "name": "HP Fault Economizer Outlet Temperature",
+      "function": 2,
+      "address": 975,
+      "type": "bool",
+      "scale": 1,
+      "unit": null,
+      "precision": 0,
+      "status": "unverified"
+    }
+  ],
+  "notes": [
+    {
+      "function": 4,
+      "address": 1045,
+      "note": "Speed signal identified by address in the source. Its relationship to the other speed signals is open."
+    },
+    {
+      "function": 4,
+      "address": 1046,
+      "note": "Frequency limit in the display name and fault code in the identifier. Interpretation is open."
+    },
+    {
+      "function": 4,
+      "address": 1319,
+      "note": "Display name indicates compressor target speed, while the source identifier indicates fan 1."
+    },
+    {
+      "function": 4,
+      "address": 1320,
+      "note": "Source name indicates compressor speed, while source identifier indicates fan 1. FC04/1319 has the same naming conflict."
+    },
+    {
+      "function": 4,
+      "address": 1325,
+      "note": "Display name indicates inverter input current, while the source identifier indicates compressor current."
+    },
+    {
+      "function": 4,
+      "address": 1337,
+      "note": "Display name indicates inverter input voltage, while the source identifier indicates module DC voltage."
+    },
+    {
+      "function": 4,
+      "address": 1348,
+      "note": "Anti-freeze temperature in the display name and module water outlet in the identifier. Keep separate from FC04/1349."
+    },
+    {
+      "function": 4,
+      "address": 1357,
+      "note": "Display name indicates water pump power, while the source identifier indicates system power."
+    },
+    {
+      "function": 4,
+      "address": 1358,
+      "note": "Refrigerant leak concentration in the display name and system efficiency in the identifier. Percent has no confirmed interpretation."
+    },
+    {
+      "function": 4,
+      "address": 3353,
+      "note": "Cooling power display name differs from a temperature-like source identifier. The YAML specifies kW. The same issue applies to FC04/3355, 3356, 3357 and 3358."
+    },
+    {
+      "function": 4,
+      "address": 3356,
+      "note": "Two source names share FC04/3356: system cool output and cooling capacity."
+    },
+    {
+      "function": 4,
+      "address": 3357,
+      "note": "Two source names share FC04/3357: system heat output and heating capacity."
+    },
+    {
+      "function": 2,
+      "address": 816,
+      "note": "Low pressure switch display name differs from the module on/off source identifier. FC02/817 has the same conflict for the high pressure switch."
+    },
+    {
+      "function": 2,
+      "address": 946,
+      "note": "Compressor overcurrent in the display name and EEPROM in the identifier."
+    },
+    {
+      "function": 2,
+      "address": 956,
+      "note": "Valve rear sensor fault in the display name and subcool temperature in the identifier."
+    },
+    {
+      "function": 2,
+      "address": 961,
+      "note": "Frequency reduction switch display name differs from the compressor start fault source identifier."
+    },
+    {
+      "function": 2,
+      "address": 963,
+      "note": "Return water temperature limit fault display names at FC02/963 and 964 differ from generic temperature sensor fault identifiers."
+    },
+    {
+      "function": 2,
+      "address": 967,
+      "note": "EC fan communication/error display names at FC02/967–970 differ from error/overcurrent identifiers."
+    },
+    {
+      "function": 2,
+      "address": 974,
+      "note": "Economizer sensor fault display names at FC02/974 and 975 differ from high/low temperature protection identifiers."
+    }
+  ],
+  "validation": "All mappings are imported candidates. Matching address numbers across FC02 and FC04 are independent. Hardware measurement validation is pending."
+}
