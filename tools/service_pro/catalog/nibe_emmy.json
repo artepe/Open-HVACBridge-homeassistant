@@ -1,0 +1,43 @@
+{
+  "model": "F1355-28",
+  "display_firmware": "9445R7",
+  "definitions": [
+    {
+      "id": 47007,
+      "label": "Heat Curve S1",
+      "format": "NIBS",
+      "field_index": 0,
+      "verification": "historical EMMY readback corroborates exported setting field; prior WI verified on wire"
+    },
+    {
+      "id": 43001,
+      "label": "Version",
+      "format": "LOG",
+      "divisor": 1
+    },
+    {
+      "id": 44331,
+      "label": "Software release",
+      "format": "LOG",
+      "divisor": 1
+    },
+    {
+      "id": 40940,
+      "label": "Degree Minutes (32 bit)",
+      "format": "LOG",
+      "divisor": 10
+    },
+    {
+      "id": 43136,
+      "label": "Actual compressor frequency",
+      "format": "LOG",
+      "divisor": 10
+    },
+    {
+      "id": 43514,
+      "label": "Relay observations",
+      "format": "LOG",
+      "note": "two observed columns; retain position"
+    }
+  ]
+}
