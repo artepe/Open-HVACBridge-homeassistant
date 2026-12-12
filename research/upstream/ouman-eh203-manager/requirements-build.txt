@@ -1,0 +1,4 @@
+# Candidate binary build toolchain; update only with full package retest.
+pyserial==3.5
+PySide6==6.10.3
+Nuitka==4.4

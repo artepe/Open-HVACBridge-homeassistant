@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ouman EH-203 Manager
+Comment=Local heating controller monitoring and maintenance
+Exec=OumanEH203Manager
+Icon=eh203
+Terminal=false
+Categories=Utility;
